@@ -133,6 +133,12 @@ test("scores from a scan that ended on a bot check or a PeopleSoft sign-in page 
   // A page whose path only contains the words still counts.
   const elsewhere = { [posting]: { ...pages[posting], finalUrl: new URL("/browser_check/help/bids", posting).href } };
   assert.equal(yaml.load(applyScores(dataText, elsewhere, criteria)).find(o => o.Government === r.Government)[field("P7")], 81);
+
+  // Radware Bot Manager's check is on its own site.
+  const radware = { [posting]: { ...pages[posting], finalUrl: `https://validate.perfdrive.com/?ssa=1&ssc=${encodeURIComponent(posting)}` } };
+  assert.equal(yaml.load(applyScores(dataText, radware, criteria)).find(o => o.Government === r.Government)[field("P7")], "");
+  const lookalike = { [posting]: { ...pages[posting], finalUrl: "https://notperfdrive.com/bids" } };
+  assert.equal(yaml.load(applyScores(dataText, lookalike, criteria)).find(o => o.Government === r.Government)[field("P7")], 81, "only perfdrive.com and its subdomains");
 });
 
 test("an untested page stays \"\", and a real 0 stays 0", () => {
