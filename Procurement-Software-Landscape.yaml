@@ -1331,8 +1331,8 @@
     'Notices list has a direct URL': Yes
     'Includes local listings': No
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 72
-    'Lighthouse accessibility, notices list': 97
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': No
@@ -1555,8 +1555,8 @@
     'Notices list has a direct URL': Yes
     'Includes local listings': No
     'Data export of notices list': Yes
-    'Lighthouse performance, notices list': 64
-    'Lighthouse accessibility, notices list': 100
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
