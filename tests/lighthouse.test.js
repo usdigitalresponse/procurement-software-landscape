@@ -136,10 +136,69 @@ test("merge keeps the last good scores when a scan fails", () => {
     try { merge(scoresFile, [results]); } finally { console.log = log; }
     const { pages } = JSON.parse(fs.readFileSync(scoresFile, "utf8"));
     assert.deepEqual(pages["https://a.gov/"], { performance: 70, accessibility: 80, measured: "2026-11-03T06:00:00Z", checked: "2026-11-10T06:00:00Z", error: "timed out" });
-    assert.deepEqual(pages["https://b.gov/"], { performance: 91, accessibility: 88, finalUrl: "https://b.gov/login", measured: "2026-11-10T06:00:00Z", checked: "2026-11-10T06:00:00Z", error: null });
+    assert.deepEqual(pages["https://b.gov/"], {
+      performance: 91, accessibility: 88, finalUrl: "https://b.gov/login", measured: "2026-11-10T06:00:00Z", checked: "2026-11-10T06:00:00Z", error: null,
+      recent: [{ performance: 91, accessibility: 88, measured: "2026-11-10T06:00:00Z" }],
+    });
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// Merges each week's results for one page in turn, and returns the stored entry after
+// each week. A week is [performance, accessibility, finalUrl], or an error message.
+function mergeWeeks(weeks, start = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lighthouse-test-"));
+  const log = console.log;
+  console.log = () => {};
+  try {
+    const scoresFile = path.join(dir, "scores.json");
+    fs.writeFileSync(scoresFile, JSON.stringify({ pages: start }));
+    return weeks.map((w, i) => {
+      const checked = `2026-11-${String(2 + 7 * i).padStart(2, "0")}T06:00:00Z`;
+      const result = typeof w === "string" ? { error: w, checked } : { performance: w[0], accessibility: w[1], finalUrl: w[2] || "https://a.gov/bids", checked };
+      const results = path.join(dir, `week-${i}.json`);
+      fs.writeFileSync(results, JSON.stringify({ "https://a.gov/bids": result }));
+      merge(scoresFile, [results]);
+      return JSON.parse(fs.readFileSync(scoresFile, "utf8")).pages["https://a.gov/bids"];
+    });
+  } finally {
+    console.log = log;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("a page's scores are the median of its last three scans", () => {
+  const after = mergeWeeks([[90, 100], [70, 80], [95, 85], [60, 90]]);
+  assert.deepEqual(after.map(p => [p.performance, p.accessibility]), [[90, 100], [80, 90], [90, 85], [70, 85]]);
+  assert.equal(after[3].recent.length, 3, "only the last three are kept");
+  assert.equal(after[3].measured, "2026-11-23T06:00:00Z", "the date is the latest scan's");
+});
+
+test("a failed scan doesn't change the recent scans", () => {
+  const after = mergeWeeks([[90, 100], [70, 80], "timed out"]);
+  assert.deepEqual([after[2].performance, after[2].accessibility], [80, 90]);
+  assert.deepEqual(after[2].recent, after[1].recent);
+  assert.equal(after[2].error, "timed out");
+});
+
+test("a page that ends somewhere new starts its recent scans over", () => {
+  const after = mergeWeeks([[90, 100], [88, 98], [40, 60, "https://a.gov/login"]]);
+  assert.deepEqual([after[2].performance, after[2].accessibility], [40, 60]);
+  assert.equal(after[2].recent.length, 1);
+});
+
+test("a final URL that only changes its query is the same page", () => {
+  const after = mergeWeeks([[90, 100, "https://a.gov/bids?session=1"], [70, 80, "https://a.gov/bids?session=2"]]);
+  assert.deepEqual([after[1].performance, after[1].accessibility], [80, 90]);
+  assert.equal(after[1].recent.length, 2);
+});
+
+test("scores stored before recent scans were kept count as one scan", () => {
+  const start = { "https://a.gov/bids": { performance: 90, accessibility: 100, finalUrl: "https://a.gov/bids", measured: "2026-10-26T06:00:00Z", checked: "2026-10-26T06:00:00Z", error: null } };
+  const [p] = mergeWeeks([[70, 80]], start);
+  assert.deepEqual([p.performance, p.accessibility], [80, 90]);
+  assert.equal(p.recent.length, 2);
 });
 
 test("median of the runs", () => {

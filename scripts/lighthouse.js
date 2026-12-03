@@ -4,8 +4,10 @@
 //
 // The scores live in a JSON file (scores.json on the lighthouse-scores branch, which
 // the workflow reads and saves), keyed by URL:
-//   { "pages": { "<url>": { performance, accessibility, finalUrl, measured, checked, error } } }
-// "finalUrl" is the page Chrome ended up on when the scores were measured.
+//   { "pages": { "<url>": { performance, accessibility, finalUrl, measured, checked, error, recent } } }
+// "recent" lists the page's last RECENT_SCANS successful scans, newest last, and
+// "performance" and "accessibility" are their medians.
+// "finalUrl" is the page Chrome ended up on in the latest successful scan.
 // "checked" is when the page was last scanned. "measured" is when the scores were
 // last collected successfully. A page is scanned at most once per calendar week
 // (Monday to Sunday, UTC), and a failed scan keeps the page's last good scores.
@@ -54,6 +56,10 @@ const PAGES = [
 ];
 
 const RUNS_PER_PAGE = 3;        // the median of these runs is kept
+// A page's scores are the median of its last few weekly scans, so one slow or fast week
+// doesn't move it between point bands. Each scan's scores are themselves the median of
+// RUNS_PER_PAGE runs.
+const RECENT_SCANS = 3;
 const RUN_TIMEOUT_MS = 180000;  // give up on a single run after 3 minutes
 const URLS_PER_GROUP = 6;       // about 6 minutes of scanning per group
 const MAX_GROUPS = 15;
@@ -164,6 +170,13 @@ function scan(resultsFile, urls) {
   }
 }
 
+// True if two final URLs are the same page: the same site and path. The query and
+// fragment are left out, since some sites add a session ID that changes every visit.
+function samePage(a, b) {
+  const page = u => { try { const x = new URL(u); return x.origin + x.pathname; } catch (e) { return null; } };
+  return !!a && !!b && page(a) !== null && page(a) === page(b);
+}
+
 function merge(scoresFile, resultsFiles) {
   const scores = loadScores(scoresFile);
   let ok = 0, failed = 0;
@@ -175,7 +188,22 @@ function merge(scoresFile, resultsFiles) {
         scores.pages[url] = { ...prev, checked: r.checked, error: r.error };
         failed++;
       } else {
-        scores.pages[url] = { performance: r.performance, accessibility: r.accessibility, finalUrl: r.finalUrl || null, measured: r.checked, checked: r.checked, error: null };
+        const finalUrl = r.finalUrl || null;
+        const scan = { performance: r.performance, accessibility: r.accessibility, measured: r.checked };
+        // Earlier scans of the same page, newest last. Scores stored before "recent" was
+        // kept count as one scan. A page that now ends somewhere else starts over, so a
+        // redirect, such as to a sign-in page, doesn't mix two pages' scores.
+        const earlier = !samePage(prev.finalUrl, finalUrl) ? []
+          : Array.isArray(prev.recent) ? prev.recent
+          : Number.isInteger(prev.performance) && Number.isInteger(prev.accessibility)
+            ? [{ performance: prev.performance, accessibility: prev.accessibility, measured: prev.measured }]
+            : [];
+        const recent = [...earlier, scan].slice(-RECENT_SCANS);
+        scores.pages[url] = {
+          performance: median(recent.map(s => s.performance)),
+          accessibility: median(recent.map(s => s.accessibility)),
+          finalUrl, measured: r.checked, checked: r.checked, error: null, recent,
+        };
         ok++;
       }
     }
