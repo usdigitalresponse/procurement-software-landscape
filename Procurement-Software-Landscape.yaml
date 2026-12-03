@@ -538,17 +538,17 @@
     'System type': ERP
     Vendor: 'PeopleSoft by Oracle'
     'Public site URL': 'https://smartweb.ks.gov/'
-    'Notices list URL': 'https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL?&'
+    'Notices list URL': N/A
     'Sample posting URL': 'https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0010956'
-    Note: 'Each event''s Share Bid Event link opens it directly. The events checked named a contact without an email, and most had no description, so Contact name and email and Project summary are No. The first visit to the site can show a cookie error; reloading fixes it (checked November 2026).'
-    'Answers checked': '2026-11-12'
+    Note: 'Each event''s Share Bid Event link opens it directly. The events checked named a contact without an email, and most had no description, so Contact name and email and Project summary are No. The notices list has no link that opens it directly: without a session, a link to it goes to a sign-in error page (checked December 2026).'
+    'Answers checked': '2026-12-03'
     'Web design system in use': No
     'Data standard is published': No
-    'Notices list has a direct URL': Yes
+    'Notices list has a direct URL': No
     'Includes local listings': No
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 59
-    'Lighthouse accessibility, notices list': 90
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': Yes
     'Individual posting page': Yes
