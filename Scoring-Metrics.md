@@ -24,7 +24,7 @@ Each yes-or-no metric is answered with one of these values. Only Yes earns point
 Each site's score comes from two kinds of checks, and each site's details on the landscape page show a date for each.
 
 - **Answers checked:** the yes-or-no answers, worth 80 points, are checked by a person visiting the site. They aren't rechecked on a schedule. They're updated when a site changes, such as when a government moves to a new system or a link stops working. The date shows when a person last checked them, or "Not recorded" if that date isn't known.
-- **Lighthouse scores measured:** the four Lighthouse scores, worth 20 points, are measured automatically once a week. The date shows when each page's current scores were measured. If a page can't be scanned, it keeps its last scores and their date.
+- **Lighthouse scores measured:** the four Lighthouse scores, worth 20 points, are measured automatically once a week. The date shows when each page's current scores were measured. If a page can't be scanned, it keeps its last scores and their date. If a page's last scan ended on a sign-in page, which usually means a sample posting has closed, it shows "Not tested" and earns no Lighthouse points until the link is replaced with a current one.
 
 Every link is also checked automatically once a week. A broken link is reported so a person can recheck that site, but a link check doesn't change any answers.
 

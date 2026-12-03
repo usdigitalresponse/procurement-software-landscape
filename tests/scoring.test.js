@@ -48,7 +48,7 @@ test("Lighthouse metrics earn 0 without a direct URL to the page", () => {
 });
 
 test("a Lighthouse score that isn't a whole number earns 0", () => {
-  for (const score of ["95", 95.5, null, undefined]) {
+  for (const score of ["95", 95.5, "", null, undefined]) {
     const r = perfect();
     r[field("N4")] = score;
     assert.equal(scoreRecord(r, criteria).N4, 0, `score ${JSON.stringify(score)}`);

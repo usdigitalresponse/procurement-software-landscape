@@ -71,8 +71,8 @@
     'Notices list has a direct URL': No
     'Includes local listings': No
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 0
-    'Lighthouse accessibility, notices list': 0
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
@@ -80,8 +80,8 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: 'American Samoa'
@@ -99,8 +99,8 @@
     'Notices list has a direct URL': No
     'Includes local listings': N/A
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 0
-    'Lighthouse accessibility, notices list': 0
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': No
@@ -108,8 +108,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Arizona
@@ -211,8 +211,8 @@
     'Notices list has a direct URL': No
     'Includes local listings': No
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 0
-    'Lighthouse accessibility, notices list': 0
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
@@ -220,8 +220,8 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Connecticut
@@ -248,8 +248,8 @@
     'Project summary': Yes
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Delaware
@@ -388,8 +388,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Hawaii
@@ -500,8 +500,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Iowa
@@ -528,8 +528,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Kansas
@@ -556,8 +556,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Kentucky
@@ -575,8 +575,8 @@
     'Notices list has a direct URL': No
     'Includes local listings': No
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 0
-    'Lighthouse accessibility, notices list': 0
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
@@ -584,8 +584,8 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Louisiana
@@ -612,8 +612,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Maine
@@ -631,8 +631,8 @@
     'Notices list has a direct URL': No
     'Includes local listings': No
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 0
-    'Lighthouse accessibility, notices list': 0
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
@@ -640,8 +640,8 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Maryland
@@ -715,8 +715,8 @@
     'Notices list has a direct URL': No
     'Includes local listings': Yes
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 0
-    'Lighthouse accessibility, notices list': 0
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
@@ -724,8 +724,8 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Minnesota
@@ -752,8 +752,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Mississippi
@@ -808,8 +808,8 @@
     'Project summary': Yes
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Montana
@@ -836,8 +836,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Nebraska
@@ -976,8 +976,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: 'New York'
@@ -1004,8 +1004,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': No
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: 'North Carolina'
@@ -1088,8 +1088,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Ohio
@@ -1144,8 +1144,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Oregon
@@ -1256,8 +1256,8 @@
     'Project summary': Yes
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: 'South Carolina'
@@ -1340,8 +1340,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Texas
@@ -1480,8 +1480,8 @@
     'Project summary': Yes
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Washington
@@ -1499,8 +1499,8 @@
     'Notices list has a direct URL': Yes
     'Includes local listings': Yes
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 0
-    'Lighthouse accessibility, notices list': 0
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': No
@@ -1508,8 +1508,8 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': No
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: 'West Virginia'
@@ -1527,8 +1527,8 @@
     'Notices list has a direct URL': No
     'Includes local listings': No
     'Data export of notices list': No
-    'Lighthouse performance, notices list': 0
-    'Lighthouse accessibility, notices list': 0
+    'Lighthouse performance, notices list': ""
+    'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
@@ -1536,8 +1536,8 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Wisconsin
@@ -1564,8 +1564,8 @@
     'Project summary': Yes
     'Data export of posting': No
     'Documents without registration': Yes
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
 -
     Government: Wyoming
@@ -1592,6 +1592,6 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': No
-    'Lighthouse performance, posting page': 0
-    'Lighthouse accessibility, posting page': 0
+    'Lighthouse performance, posting page': ""
+    'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""

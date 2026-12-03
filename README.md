@@ -39,7 +39,7 @@ Edit `Procurement-Software-Landscape.yaml` directly. Each record has these kinds
 - **Dates:** `Answers checked` is the date a person last checked the record's yes-or-no answers, as a quoted date like `'2026-11-12'`, or `""` when it isn't known. Update it whenever you check a record's answers, even if none of them change. `Lighthouse measured, notices list` and `Lighthouse measured, posting page` are filled in when the site is built; see [Lighthouse scores](#lighthouse-scores). In a new record, use `""` for both. The site shows these dates in each entry's details, with a note on what each one covers.
 - **Benchmark:** `Benchmark: true` marks a site scored for comparison only, such as the United Kingdom. Benchmark sites appear in their own section and are left out of the rankings, the summary figures, the filters, and the CSV download. Leave the field out for every other record.
 - **Links:** `Public site URL`, `Notices list URL`, and `Sample posting URL`. Use `N/A` when there is none.
-- **Answers:** one field per metric, named for the metric, such as `Contact name and email: Yes`, or a Lighthouse score from 0 to 100. Lighthouse scores are collected automatically when the site is built; see [Lighthouse scores](#lighthouse-scores).
+- **Answers:** one field per metric, named for the metric, such as `Contact name and email: Yes`, or a Lighthouse score from 0 to 100, or `""` when the page hasn't been tested. Lighthouse scores are collected automatically when the site is built; see [Lighthouse scores](#lighthouse-scores).
 ### Points
 
 The data file has no points fields. The points are worked out from the answers by `assets/js/scoring.js`: by the landscape page when it loads, and by the build, which writes them into the published copy of the data file, `data.json`, and `data.csv`. Each record there has one points field per metric, `G1` through `P8`, plus `Total`.
@@ -92,12 +92,13 @@ When you add a government, give it an `Abbreviation` and add a position for it t
 
 ### Lighthouse scores
 
-The four Lighthouse scores and the two `Lighthouse measured` dates are not taken from the data file. When the site is built, `scripts/lighthouse.js` runs [Google Lighthouse](https://developer.chrome.com/docs/lighthouse) on each `Notices list URL` and `Sample posting URL` and writes the new scores, and the date (UTC) each page's scores were measured, into the published copy of the data file, along with every record's points and `Total`. The copy in this repository is not changed, so its Lighthouse scores and dates may not match the site. In a new record, enter 0 for each Lighthouse score.
+The four Lighthouse scores and the two `Lighthouse measured` dates are not taken from the data file. When the site is built, `scripts/lighthouse.js` runs [Google Lighthouse](https://developer.chrome.com/docs/lighthouse) on each `Notices list URL` and `Sample posting URL` and writes the new scores, and the date (UTC) each page's scores were measured, into the published copy of the data file, along with every record's points and `Total`. The copy in this repository is not changed, so its Lighthouse scores and dates may not match the site. In a new record, enter `""` for each Lighthouse score, which means not tested. Don't enter 0, which is a real score.
 
 - Each page is scanned three times with Lighthouse's desktop settings, and the median score is kept.
 - Each page is scanned at most once per calendar week (Monday to Sunday, UTC). Builds in between reuse the stored scores. A page whose URL changes is scanned at the next build.
 - The workflow also runs on a schedule: on Mondays to rescan every page, and on Thursdays to rebuild the site, which keeps the stored scores from expiring.
-- If a page can't be scanned, it keeps its last good score, and the run's summary lists it with the reason. A page that has never been scanned keeps the score in the data file, such as one from an earlier manual test. If that score is 0, the site shows "Not tested".
+- If a page can't be scanned, it keeps its last good score, and the run's summary lists it with the reason. A page that has never been scanned keeps the score in the data file, such as one from an earlier manual test. If that score is `""`, the site shows "Not tested", and the page earns no Lighthouse points.
+- If a page's last scan ended on a sign-in page, its scores don't count, since the scan scored the sign-in page instead of the notices list or posting. This usually means a sample posting has closed. The page shows "Not tested" and earns no Lighthouse points until the link is replaced, the build's log lists it, and the [link check](#link-check) reports the link as broken.
 - Pages are split into groups that are scanned at the same time, so a full rescan takes about 10 minutes.
 - After each publish, the workflow also scans the landscape's own two pages, the landscape and the scoring metrics, with the same settings. Their scores are listed in the run's summary, with a warning for any score below 90. They never fail the run.
 
@@ -140,7 +141,7 @@ Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page
 - every record has all of the fields above, with no misspelled or extra fields, no government appears twice, and each abbreviation is two capital letters used only once;
 - each link is a full `http://` or `https://` address, or `N/A`;
 - each date is a real date in quotes, like `'2026-11-12'`, and not in the future, or `""`;
-- each answer is `Yes`, `No`, `N/A`, or `Print`, and each Lighthouse score is a whole number from 0 to 100;
+- each answer is `Yes`, `No`, `N/A`, or `Print`, and each Lighthouse score is a whole number from 0 to 100, or `""` for not tested;
 - the records have no points fields, or, in the published copy, each points field and `Total` match what the answers earn;
 - each `anchor` in `index.html` matches a heading in `Scoring-Metrics.md`;
 - every government except a benchmark has a position on the map, in the `MAP_HEX` list in `index.html`;
