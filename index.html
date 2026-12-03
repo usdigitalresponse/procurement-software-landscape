@@ -447,8 +447,11 @@ function datesHtml(r) {
     const scored = p.scores.some(k => Number.isInteger(r[CRITERIA.find(c => c.key === k).field]));
     return `${p.label}: ${date ? date : scored ? "earlier manual test, date not recorded" : "not tested"}`;
   }).join("<br>");
+  // Answers checked over a year ago may be out of date (the data check warns about them too).
+  const checked = String(r["Answers checked"] || "");
+  const old = /^\d{4}-\d{2}-\d{2}$/.test(checked) && Date.now() - new Date(checked + "T00:00:00Z") > 365 * 86400000;
   return `<h3>Dates</h3><dl class="links dates">
-    <dt>Answers checked</dt><dd>${fmtDate(r["Answers checked"]) || "Not recorded"}
+    <dt>Answers checked</dt><dd>${fmtDate(checked) || "Not recorded"}${old ? " (over a year ago, so some answers may be out of date)" : ""}
       <span class="hint">When a person last checked the ${manual.length} yes-or-no answers, worth ${manual.reduce((a, c) => a + c.max, 0)} points. They aren't rechecked automatically.</span></dd>
     <dt>Lighthouse scores measured</dt><dd>${lighthouse}
       <span class="hint">Measured automatically each week when the page can be scanned.</span></dd>
@@ -744,14 +747,13 @@ function readHash() {
   if (p.get("state")) open.add(p.get("state"));
 }
 
-// Date of the last commit to the data file. GitHub Pages' Last-Modified header is the
-// deploy time for every file, so ask the GitHub API instead; show nothing if it fails.
-async function showLastUpdated() {
-  try {
-    const res = await fetch(`https://api.github.com/repos/usdigitalresponse/procurement-software-landscape/commits?path=${DATA_URL}&per_page=1`);
-    const date = new Date((await res.json())[0].commit.committer.date);
-    if (!isNaN(date)) $("#updated").textContent = `, last updated ${date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}`;
-  } catch (e) { /* leave the date out */ }
+// When the data was last published. The build writes the Lighthouse scores and points
+// into the data file each time, so its Last-Modified header, which GitHub Pages sets to
+// the deploy time, is when the scores were last updated, even without a commit. Shows
+// nothing if the header is missing.
+function showLastUpdated(res) {
+  const date = new Date(res.headers.get("Last-Modified") || "");
+  if (!isNaN(date)) $("#updated").textContent = `, last updated ${date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}`;
 }
 
 async function init() {
@@ -762,7 +764,7 @@ async function init() {
     const all = (Array.isArray(data) ? data : []).map(normalize).filter(d => d.state);
     rows = all.filter(d => !d.benchmark);
     benchmarks = all.filter(d => d.benchmark);
-    showLastUpdated();
+    showLastUpdated(res);
   } catch (e) {
     $("#main").innerHTML = `<div class="error" role="alert"><strong>Could not load the landscape.</strong> ${esc(e.message)}</div>`;
     return;

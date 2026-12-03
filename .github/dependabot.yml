@@ -1,0 +1,14 @@
+# Opens a pull request when a newer version of an action used in .github/workflows is
+# released, such as actions/checkout. Dependabot can't see the Lighthouse version, which
+# is set in .github/workflows/pages.yml (LIGHTHOUSE_VERSION), or js-yaml, which is
+# copied into assets/js; update those by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # One pull request for all the action updates each month.
+    groups:
+      actions:
+        patterns: ["*"]

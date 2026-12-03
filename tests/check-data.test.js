@@ -92,8 +92,24 @@ test("a direct URL answer without a link is a warning, not an error", () => {
   r["Sample posting URL"] = "N/A";
   const { errors, warnings } = run(records);
   assert.deepEqual(errors, []);
-  assert.equal(warnings.length, 1);
-  assert.match(warnings[0], /"Sample posting URL" has no link/);
+  const added = warnings.filter(w => !run(data()).warnings.includes(w));
+  assert.equal(added.length, 1);
+  assert.match(added[0], /"Sample posting URL" has no link/);
+});
+
+test("answers that are unrecorded or over a year old get a warning, not an error", () => {
+  const today = new Date("2027-12-01T12:00:00Z");
+  const warningsFor = date => {
+    const records = data();
+    for (const r of records) r["Answers checked"] = "2027-11-01";
+    records[0]["Answers checked"] = date;
+    const { errors, warnings } = check(records, criteria, metricsMd, mapTiles, today);
+    assert.deepEqual(errors, [], date);
+    return warnings.filter(w => /Answers checked/.test(w));
+  };
+  assert.match(warningsFor("").join(), /isn't recorded/);
+  assert.match(warningsFor("2026-11-12").join(), /last checked on 2026-11-12, over a year ago/);
+  assert.deepEqual(warningsFor("2027-01-15"), []);
 });
 
 test("each anchor must match a heading on the scoring metrics page", () => {
