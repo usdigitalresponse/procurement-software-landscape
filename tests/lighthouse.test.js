@@ -81,6 +81,45 @@ test("a failed scan with no earlier scores doesn't replace the data file's", () 
   assert.equal(out["Lighthouse measured, notices list"], r["Lighthouse measured, notices list"]);
 });
 
+test("scores from a scan that ended on a sign-in page don't count", () => {
+  const original = data();
+  const r = original.find(r => r[field("P1")] === "Yes" && /^https?:/.test(r["Sample posting URL"]));
+  const n = original.find(o => o !== r && o[field("N1")] === "Yes" && /^https?:/.test(o["Notices list URL"]));
+  const posting = r["Sample posting URL"];
+  const list = n["Notices list URL"];
+  const pages = {
+    // The posting closed and now goes to a sign-in page.
+    [posting]: { performance: 95, accessibility: 98, finalUrl: new URL("/login", posting).href, measured: "2026-11-10T06:30:00.000Z" },
+    // A redirect that doesn't go to a sign-in page still counts.
+    [list]: { performance: 95, accessibility: 98, finalUrl: new URL("/bids/current", list).href, measured: "2026-11-10T06:30:00.000Z" },
+  };
+  const out = yaml.load(applyScores(dataText, pages, criteria));
+
+  const rOut = out.find(o => o.Government === r.Government);
+  assert.equal(rOut[field("P7")], "", "shows as not tested");
+  assert.equal(rOut[field("P8")], "");
+  assert.equal(rOut["Lighthouse measured, posting page"], "");
+  assert.deepEqual([rOut.P7, rOut.P8], [0, 0]);
+  assert.equal(rOut.Total, scoreRecord({ ...r, [field("P7")]: "", [field("P8")]: "" }, criteria).Total);
+
+  const nOut = out.find(o => o.Government === n.Government);
+  assert.equal(nOut[field("N4")], 95);
+  assert.equal(nOut.N4, 5);
+  assert.deepEqual(check(out, criteria, metricsMd, mapTiles).errors, []);
+});
+
+test("an untested page stays \"\", and a real 0 stays 0", () => {
+  const original = data();
+  const untested = original.find(r => r[field("P7")] === "");
+  assert.ok(untested, "the data file has an untested page");
+  const scanned = original.find(r => /^https?:/.test(r["Notices list URL"]));
+  const out = yaml.load(applyScores(dataText, { [scanned["Notices list URL"]]: { performance: 0, accessibility: 0, measured: "2026-11-10T06:30:00.000Z" } }, criteria));
+  assert.equal(out.find(o => o.Government === untested.Government)[field("P7")], "");
+  const sOut = out.find(o => o.Government === scanned.Government);
+  assert.deepEqual([sOut[field("N4")], sOut[field("N5")]], [0, 0]);
+  assert.equal(sOut["Lighthouse measured, notices list"], "2026-11-10");
+});
+
 test("merge keeps the last good scores when a scan fails", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lighthouse-test-"));
   try {

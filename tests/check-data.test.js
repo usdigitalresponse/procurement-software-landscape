@@ -47,10 +47,13 @@ test("answers must be one of the allowed values", () => {
   assert.match(errors[0], /"Contact name and email" is "Maybe"/);
 });
 
-test("Lighthouse scores must be whole numbers from 0 to 100", () => {
-  for (const score of [101, -1, 95.5, "95"]) {
+test("Lighthouse scores must be whole numbers from 0 to 100, or \"\" for not tested", () => {
+  for (const score of [101, -1, 95.5, "95", "0", null]) {
     const errors = errorsAfter(r => { r[field("N4")] = score; });
     assert.equal(errors.length, 1, `score ${JSON.stringify(score)}`);
+  }
+  for (const score of [0, 100, ""]) {
+    assert.deepEqual(errorsAfter(r => { r[field("N4")] = score; }), [], `score ${JSON.stringify(score)}`);
   }
 });
 

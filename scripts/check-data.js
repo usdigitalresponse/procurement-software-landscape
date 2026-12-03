@@ -115,7 +115,8 @@ function check(data, criteria, metricsMd, mapTiles) {
       const answer = r[c.field];
       if (!(c.field in r)) { err(`"${c.field}" is missing.`); answersOk = false; }
       else if (isLighthouse(c)) {
-        if (!Number.isInteger(answer) || answer < 0 || answer > 100) { err(`"${c.field}" is ${JSON.stringify(answer)}; it should be a whole number from 0 to 100.`); answersOk = false; }
+        // "" means the page hasn't been tested. 0 is a real score.
+        if (answer !== "" && (!Number.isInteger(answer) || answer < 0 || answer > 100)) { err(`"${c.field}" is ${JSON.stringify(answer)}; it should be a whole number from 0 to 100, or "" when the page hasn't been tested.`); answersOk = false; }
       } else if (!ANSWERS.includes(answer)) { err(`"${c.field}" is ${JSON.stringify(answer)}; it should be one of ${ANSWERS.join(", ")}.`); answersOk = false; }
     }
 

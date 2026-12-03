@@ -22,7 +22,8 @@
 //       with the stored ones, then write in every record's points (G1 to P8) and Total,
 //       worked out from its answers by assets/js/scoring.js. Pages without a stored
 //       score keep the score and date already in the data file, such as a score from an
-//       earlier manual test.
+//       earlier manual test, or "" for not tested. A page whose last scan ended on a
+//       sign-in page gets "" too, since the scan scored the sign-in page instead.
 //   node scripts/lighthouse.js report <results.json>
 //       Report the results of scanning the landscape's own pages, and warn about any
 //       score below 90. The workflow runs this after each publish.
@@ -33,6 +34,7 @@ const { spawnSync } = require("child_process");
 const yaml = require("../assets/js/js-yaml.min.js");
 const { scoreRecord } = require("../assets/js/scoring.js");
 const { readCriteria } = require("./check-data.js");
+const { isSignInRedirect } = require("./check-links.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_FILE = path.join(ROOT, "Procurement-Software-Landscape.yaml");
@@ -62,6 +64,8 @@ const writeJson = (file, value) => {
   fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n");
 };
 const loadScores = file => readJson(file, { pages: {} });
+// True if the stored scores for url are from a scan that ended on a sign-in page.
+const endedOnSignIn = (url, stored) => Number.isInteger(stored?.performance) && !!stored.finalUrl && isSignInRedirect(url, stored.finalUrl);
 
 // Start of the current calendar week: Monday 00:00 UTC.
 function weekStart(now = new Date()) {
@@ -190,10 +194,19 @@ function applyScores(text, pages, criteria) {
   const updates = data.map(r => {
     const u = {};
     for (const p of PAGES) {
-      const stored = pages[String(r[p.url] ?? "").trim()] || {};
+      const url = String(r[p.url] ?? "").trim();
+      const stored = pages[url] || {};
+      // A scan that ended on a sign-in page scored the sign-in page, not this one, which
+      // has usually closed. Its scores don't count, and the page shows as not tested
+      // until the link is replaced. The link check reports the link.
+      if (endedOnSignIn(url, stored)) {
+        u[p.performance] = u[p.accessibility] = u[p.measured] = "";
+        continue;
+      }
       for (const kind of ["performance", "accessibility"]) {
-        // A page that has never been scanned keeps the data file's score.
-        u[p[kind]] = Number.isInteger(stored[kind]) ? stored[kind] : Number.isInteger(r[p[kind]]) ? r[p[kind]] : 0;
+        // A page that has never been scanned keeps the data file's score, or "" for
+        // not tested.
+        u[p[kind]] = Number.isInteger(stored[kind]) ? stored[kind] : Number.isInteger(r[p[kind]]) ? r[p[kind]] : "";
       }
       // The date (UTC) of the scan that produced the stored scores. A page that has never
       // been scanned keeps the data file's date, which is usually "".
@@ -253,8 +266,10 @@ function apply(scoresFile) {
   const records = yaml.load(text).length;
   const scored = new Set(Object.entries(pages).filter(([, p]) => Number.isInteger(p.performance)).map(([u]) => u));
   const missing = dataUrls().filter(u => !scored.has(u));
+  const signIn = dataUrls().filter(u => endedOnSignIn(u, pages[u]));
   console.log(`Wrote Lighthouse scores for ${records} records.`);
   if (missing.length) console.log(`${missing.length} pages have no Lighthouse scan yet and kept the scores in the data file:\n${missing.map(u => `- ${u}`).join("\n")}`);
+  if (signIn.length) console.log(`${signIn.length} pages ended on a sign-in page in their last scan, so they show as not tested:\n${signIn.map(u => `- ${u} (${pages[u].finalUrl})`).join("\n")}`);
 }
 
 // Reports scan results for the landscape's own pages: prints each page's scores, adds a

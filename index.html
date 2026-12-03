@@ -338,7 +338,7 @@
 
 <footer>
   <p>A <a href="https://www.usdigitalresponse.org/">U.S. Digital Response</a> project. Data: <a href="data.json">data.json</a>, <a href="data.csv">data.csv</a>, or the source, <a href="Procurement-Software-Landscape.yaml">Procurement-Software-Landscape.yaml</a><span id="updated"></span>. Each has every government, with the current scores.</p>
-  <p>Yes-or-no answers are checked by hand, and each site's details show when they were last checked. Lighthouse scores are 0–100 from <a href="https://developer.chrome.com/docs/lighthouse/overview">Google Lighthouse</a>, measured automatically each week; "Not tested" means the page could not be tested. See <a href="Scoring-Metrics.html#how-current-the-scores-are">how current the scores are</a>.</p>
+  <p>Yes-or-no answers are checked by hand, and each site's details show when they were last checked. Lighthouse scores are 0–100 from <a href="https://developer.chrome.com/docs/lighthouse/overview">Google Lighthouse</a>, measured automatically each week; "Not tested" means the page hasn't been scanned, or its last scan ended on a sign-in page, which usually means a sample posting has closed. See <a href="Scoring-Metrics.html#how-current-the-scores-are">how current the scores are</a>.</p>
   <p>See something wrong? <a href="https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml">Report a correction on GitHub</a>.</p>
 </footer>
 
@@ -377,7 +377,6 @@ const groupMax = g => CRITERIA.filter(c => c.group === g).reduce((a, c) => a + c
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const num = v => (typeof v === "number" ? v : parseFloat(v)) || 0;
 const isUrl = v => /^https?:\/\//i.test(String(v || "").trim());
 const color = pct => pct >= 75 ? "var(--score-good)" : pct >= 50 ? "var(--score-mid)" : "var(--score-bad-bar)";
 const extLink = u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}<span class="sr-only"> (opens in a new tab)</span></a>`;
@@ -417,9 +416,15 @@ function scoreCell(v, max) {
     `<span class="bar" aria-hidden="true"><span style="width:${pct}%;background:${color(pct)}"></span></span></div>`;
 }
 
-function answerPill(val, pts, max) {
+// lighthouse is true for a Lighthouse score, which is a whole number, or "" when the page
+// hasn't been tested.
+function answerPill(val, pts, max, lighthouse) {
   const v = String(val ?? "").trim();
-  if (typeof val === "number") return `<span class="pill ${pts >= max ? "yes" : pts > 0 ? "part" : "no"}">${val === 0 ? "Not tested" : val + "/100"}</span>`;
+  if (lighthouse) {
+    return Number.isInteger(val)
+      ? `<span class="pill ${pts >= max ? "yes" : pts > 0 ? "part" : "no"}">${val}/100</span>`
+      : `<span class="pill na">Not tested</span>`;
+  }
   const cls = /^yes$/i.test(v) ? "yes" : /^n\/a$/i.test(v) ? "na" : /^(no|print)$/i.test(v) || !v ? "no" : "part";
   return `<span class="pill ${cls}">${esc(v || "—")}</span>`;
 }
@@ -439,7 +444,7 @@ function datesHtml(r) {
   const manual = CRITERIA.filter(c => !LIGHTHOUSE.has(c.key));
   const lighthouse = LIGHTHOUSE_PAGES.map(p => {
     const date = fmtDate(r[p.measured]);
-    const scored = p.scores.some(k => num(r[CRITERIA.find(c => c.key === k).field]) > 0);
+    const scored = p.scores.some(k => Number.isInteger(r[CRITERIA.find(c => c.key === k).field]));
     return `${p.label}: ${date ? date : scored ? "earlier manual test, date not recorded" : "not tested"}`;
   }).join("<br>");
   return `<h3>Dates</h3><dl class="links dates">
@@ -456,7 +461,7 @@ function detail(d) {
   const section = g => {
     const items = CRITERIA.filter(c => c.group === g).map(c => {
       const pts = d.points[c.key];
-      return `<li><span>${critLink(c)}</span><span>${answerPill(r[c.field], pts, c.max)} <strong>${pts}</strong>/${c.max}</span></li>`;
+      return `<li><span>${critLink(c)}</span><span>${answerPill(r[c.field], pts, c.max, LIGHTHOUSE.has(c.key))} <strong>${pts}</strong>/${c.max}</span></li>`;
     }).join("");
     return `<h3>${GROUPS[g]} <small>${d[g + "Score"]} / ${groupMax(g)} pts</small></h3><ul class="crit">${items}</ul>`;
   };
@@ -643,8 +648,8 @@ function mapAnswer(d, c) {
   }
   const v = d.raw[c.field];
   if (LIGHTHOUSE.has(c.key)) {
-    const n = num(v);
-    if (!n) return ["na", "Not tested"];
+    if (!Number.isInteger(v)) return ["na", "Not tested"];
+    const n = v;
     return n >= 90 ? ["yes", "90–100"] : n >= 50 ? ["part", "50–89"] : ["no", "0–49"];
   }
   if (/^yes$/i.test(v)) return ["yes", "Yes"];
