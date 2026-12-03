@@ -4,7 +4,7 @@
   "site": "https://usdigitalresponse.github.io/procurement-software-landscape/",
   "methodology": "https://usdigitalresponse.github.io/procurement-software-landscape/Scoring-Metrics.html",
   "source": "https://github.com/usdigitalresponse/procurement-software-landscape",
-  "generated": "2026-12-03T22:48:27.968Z",
+  "generated": "2026-12-03T23:04:22.025Z",
   "metrics": [
     {
       "points": "G1",
@@ -193,7 +193,7 @@
       "Total": 50
     },
     {
-      "Rank": 47,
+      "Rank": 48,
       "Government": "Alaska",
       "Abbreviation": "AK",
       "Benchmark": false,
@@ -428,7 +428,7 @@
       "Total": 75
     },
     {
-      "Rank": 47,
+      "Rank": 48,
       "Government": "Colorado",
       "Abbreviation": "CO",
       "Benchmark": false,
@@ -710,7 +710,7 @@
       "Total": 79
     },
     {
-      "Rank": 44,
+      "Rank": 45,
       "Government": "Guam",
       "Abbreviation": "GU",
       "Benchmark": false,
@@ -898,7 +898,7 @@
       "Total": 75
     },
     {
-      "Rank": 37,
+      "Rank": 38,
       "Government": "Indiana",
       "Abbreviation": "IN",
       "Benchmark": false,
@@ -945,7 +945,7 @@
       "Total": 30
     },
     {
-      "Rank": 42,
+      "Rank": 43,
       "Government": "Iowa",
       "Abbreviation": "IA",
       "Benchmark": false,
@@ -992,7 +992,7 @@
       "Total": 24
     },
     {
-      "Rank": 47,
+      "Rank": 31,
       "Government": "Kansas",
       "Abbreviation": "KS",
       "Benchmark": false,
@@ -1001,8 +1001,8 @@
       "Vendor": "PeopleSoft by Oracle",
       "Public site URL": "https://smartweb.ks.gov/",
       "Notices list URL": "N/A",
-      "Sample posting URL": "N/A",
-      "Note": "Most events checked had no description, so Project summary is No. Links to the notices list and to individual events don't open them directly: without a session, they go to a sign-in error page (checked December 2026).",
+      "Sample posting URL": "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0011007",
+      "Note": "Some events have no description, so Project summary is No. The notices list has no link that opens it directly: without a session, a link to it goes to a sign-in error page. A closed event's link shows an error, so the sample posting URL has to be replaced after it closes (checked December 2026).",
       "Answers checked": "2026-12-03",
       "Web design system in use": "No",
       "Data standard is published": "No",
@@ -1012,15 +1012,15 @@
       "Lighthouse performance, notices list": "",
       "Lighthouse accessibility, notices list": "",
       "Lighthouse measured, notices list": "",
-      "Direct URL to an individual posting": "No",
+      "Direct URL to an individual posting": "Yes",
       "Individual posting page": "Yes",
       "Contact name and email": "Yes",
       "Project summary": "No",
       "Data export of posting": "No",
       "Documents without registration": "Yes",
-      "Lighthouse performance, posting page": "",
-      "Lighthouse accessibility, posting page": "",
-      "Lighthouse measured, posting page": "",
+      "Lighthouse performance, posting page": 60,
+      "Lighthouse accessibility, posting page": 100,
+      "Lighthouse measured, posting page": "2026-12-03",
       "G1": 0,
       "G2": 0,
       "N1": 0,
@@ -1028,18 +1028,18 @@
       "N3": 0,
       "N4": 0,
       "N5": 0,
-      "P1": 0,
+      "P1": 25,
       "P2": 5,
       "P3": 5,
       "P4": 0,
       "P5": 0,
       "P6": 5,
-      "P7": 0,
-      "P8": 0,
-      "Total": 15
+      "P7": 2,
+      "P8": 5,
+      "Total": 47
     },
     {
-      "Rank": 47,
+      "Rank": 48,
       "Government": "Kentucky",
       "Abbreviation": "KY",
       "Benchmark": false,
@@ -1086,7 +1086,7 @@
       "Total": 15
     },
     {
-      "Rank": 37,
+      "Rank": 38,
       "Government": "Louisiana",
       "Abbreviation": "LA",
       "Benchmark": false,
@@ -1133,7 +1133,7 @@
       "Total": 30
     },
     {
-      "Rank": 47,
+      "Rank": 48,
       "Government": "Maine",
       "Abbreviation": "ME",
       "Benchmark": false,
@@ -1274,7 +1274,7 @@
       "Total": 74
     },
     {
-      "Rank": 46,
+      "Rank": 47,
       "Government": "Michigan",
       "Abbreviation": "MI",
       "Benchmark": false,
@@ -1321,7 +1321,7 @@
       "Total": 20
     },
     {
-      "Rank": 36,
+      "Rank": 37,
       "Government": "Minnesota",
       "Abbreviation": "MN",
       "Benchmark": false,
@@ -1415,7 +1415,7 @@
       "Total": 72
     },
     {
-      "Rank": 34,
+      "Rank": 35,
       "Government": "Missouri",
       "Abbreviation": "MO",
       "Benchmark": false,
@@ -1462,7 +1462,7 @@
       "Total": 40
     },
     {
-      "Rank": 42,
+      "Rank": 43,
       "Government": "Montana",
       "Abbreviation": "MT",
       "Benchmark": false,
@@ -1697,7 +1697,7 @@
       "Total": 69
     },
     {
-      "Rank": 40,
+      "Rank": 41,
       "Government": "New Mexico",
       "Abbreviation": "NM",
       "Benchmark": false,
@@ -1744,7 +1744,7 @@
       "Total": 25
     },
     {
-      "Rank": 40,
+      "Rank": 41,
       "Government": "New York",
       "Abbreviation": "NY",
       "Benchmark": false,
@@ -1979,7 +1979,7 @@
       "Total": 50
     },
     {
-      "Rank": 34,
+      "Rank": 35,
       "Government": "Oklahoma",
       "Abbreviation": "OK",
       "Benchmark": false,
@@ -2214,7 +2214,7 @@
       "Total": 74
     },
     {
-      "Rank": 31,
+      "Rank": 32,
       "Government": "South Carolina",
       "Abbreviation": "SC",
       "Benchmark": false,
@@ -2308,7 +2308,7 @@
       "Total": 65
     },
     {
-      "Rank": 47,
+      "Rank": 48,
       "Government": "Tennessee",
       "Abbreviation": "TN",
       "Benchmark": false,
@@ -2496,7 +2496,7 @@
       "Total": 74
     },
     {
-      "Rank": 31,
+      "Rank": 32,
       "Government": "Vermont",
       "Abbreviation": "VT",
       "Benchmark": false,
@@ -2543,7 +2543,7 @@
       "Total": 45
     },
     {
-      "Rank": 33,
+      "Rank": 34,
       "Government": "Virginia",
       "Abbreviation": "VA",
       "Benchmark": false,
@@ -2590,7 +2590,7 @@
       "Total": 42
     },
     {
-      "Rank": 45,
+      "Rank": 46,
       "Government": "Washington",
       "Abbreviation": "WA",
       "Benchmark": false,
@@ -2637,7 +2637,7 @@
       "Total": 21
     },
     {
-      "Rank": 47,
+      "Rank": 48,
       "Government": "West Virginia",
       "Abbreviation": "WV",
       "Benchmark": false,
@@ -2684,7 +2684,7 @@
       "Total": 15
     },
     {
-      "Rank": 37,
+      "Rank": 38,
       "Government": "Wisconsin",
       "Abbreviation": "WI",
       "Benchmark": false,
@@ -2731,7 +2731,7 @@
       "Total": 30
     },
     {
-      "Rank": 47,
+      "Rank": 48,
       "Government": "Wyoming",
       "Abbreviation": "WY",
       "Benchmark": false,

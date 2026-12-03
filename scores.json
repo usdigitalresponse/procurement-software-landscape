@@ -663,6 +663,21 @@
       "measured": "2026-12-03T07:51:31.428Z",
       "checked": "2026-12-03T07:51:31.428Z",
       "error": null
+    },
+    "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0011007": {
+      "performance": 60,
+      "accessibility": 100,
+      "finalUrl": "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0011007&",
+      "measured": "2026-12-03T23:04:00.923Z",
+      "checked": "2026-12-03T23:04:00.923Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 60,
+          "accessibility": 100,
+          "measured": "2026-12-03T23:04:00.923Z"
+        }
+      ]
     }
   }
 }
