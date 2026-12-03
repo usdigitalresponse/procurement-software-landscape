@@ -55,8 +55,12 @@ function dateProblem(value, present, today = new Date()) {
   return null;
 }
 
+// Answers checked longer ago than this get a warning, so old records get rechecked.
+const STALE_DAYS = 365;
+
 // mapTiles is optional: when given, every government except a benchmark needs a map position.
-function check(data, criteria, metricsMd, mapTiles) {
+// today is for the tests; it defaults to now.
+function check(data, criteria, metricsMd, mapTiles, today = new Date()) {
   const errors = [];
   const warnings = [];
   const isLighthouse = c => c.key in LIGHTHOUSE_NEEDS;
@@ -105,8 +109,15 @@ function check(data, criteria, metricsMd, mapTiles) {
     if (!("Note" in r)) err(`"Note" is missing. Use "" when there is no note.`);
     else if (typeof r.Note !== "string") err(`"Note" should be text.`);
     for (const f of DATE_FIELDS) {
-      const problem = dateProblem(r[f], f in r);
+      const problem = dateProblem(r[f], f in r, today);
       if (problem) err(`"${f}" ${problem}`);
+    }
+    // The yes-or-no answers aren't rechecked on a schedule, so flag the ones to recheck.
+    const checkedOn = r["Answers checked"];
+    if (checkedOn === "") warn(`"Answers checked" isn't recorded. Recheck the answers and add the date.`);
+    else if (typeof checkedOn === "string" && !dateProblem(checkedOn, true, today) &&
+      (today - new Date(checkedOn + "T00:00:00Z")) / 86400000 > STALE_DAYS) {
+      warn(`the answers were last checked on ${checkedOn}, over a year ago. Recheck them and update "Answers checked".`);
     }
     if ("Benchmark" in r && r.Benchmark !== true) err(`"Benchmark" should be true, or left out.`);
 

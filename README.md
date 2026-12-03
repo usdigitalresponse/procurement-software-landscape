@@ -25,6 +25,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `.github/workflows/check-data.yml` | Checks the data, runs the tests, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/pages.yml` | Builds and publishes the site, with fresh Lighthouse scores, saves the scores and a dated copy of `data.json` to the `lighthouse-scores` branch, checks links weekly, and scores the site's own pages with Lighthouse. |
 | `.github/actions/restore-scores/` | Reads the stored Lighthouse scores from the `lighthouse-scores` branch, for both workflows. See [Lighthouse scores](#lighthouse-scores). |
+| `.github/dependabot.yml` | Opens a pull request each month when the actions the workflows use have new versions. It can't see `LIGHTHOUSE_VERSION` in `pages.yml` or `assets/js/js-yaml.min.js`, so update those by hand. |
 | `.github/ISSUE_TEMPLATE/correction.yml` | The correction form for reporting a wrong answer, link, or system detail. See [Reporting a correction](#reporting-a-correction). |
 | `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.1.0 (MIT license), used to read the data file. |
 | `assets/fonts/` | [Inter](https://github.com/rsms/inter) and [Lora](https://github.com/cyrealtype/Lora-Cyrillic), the site's fonts, Latin characters only, from Google Fonts. Both are under the SIL Open Font License; the license files are in the same folder. |
@@ -154,7 +155,10 @@ Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page
 - every government except a benchmark has a position on the map, in the `MAP_HEX` list in `index.html`;
 - every metric is an option in the correction form, `.github/ISSUE_TEMPLATE/correction.yml`.
 
-If a check fails, GitHub marks the commit or pull request with a red X, and the run's details list each problem. It also warns, without failing, when a direct URL answer is `Yes` but the record has no link for that page.
+If a check fails, GitHub marks the commit or pull request with a red X, and the run's details list each problem. It also warns, without failing:
+
+- when a direct URL answer is `Yes` but the record has no link for that page;
+- when a record's `Answers checked` date is `""`, or more than a year ago, so the answers are due for a recheck. Each site's details on the landscape page also note answers checked over a year ago.
 
 To run the checks and the tests yourself, install [Node.js](https://nodejs.org/) 22 or later and run these from the repository folder:
 

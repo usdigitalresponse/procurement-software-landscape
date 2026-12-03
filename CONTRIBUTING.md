@@ -7,7 +7,7 @@ Everyone who takes part is expected to follow [U.S. Digital Response's Code of C
 ## Ways to help
 
 - **[Report a correction](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml)** when an answer, link, or system detail looks wrong. This is the most helpful thing you can do, and it doesn't need a GitHub pull request.
-- **Recheck a government's answers.** The yes-or-no answers, worth 80 of the 100 points, are checked by hand and aren't rechecked on a schedule. Records whose `Answers checked` date says "Not recorded" or is old are good places to start. See [Checking a government's answers](#checking-a-governments-answers).
+- **Recheck a government's answers.** The yes-or-no answers, worth 80 of the 100 points, are checked by hand and aren't rechecked on a schedule. Records whose `Answers checked` date says "Not recorded" or is more than a year old are good places to start; the data check lists them as warnings in each run's details. See [Checking a government's answers](#checking-a-governments-answers).
 - **Fix a broken link.** Every Monday, the link check opens an issue labeled [broken links](https://github.com/usdigitalresponse/procurement-software-landscape/labels/broken%20links) for each government with links that stopped working. A broken link often means the government changed systems, so its answers may need a recheck too.
 - **Improve the site or the scripts.** See [Changing the site or the scripts](#changing-the-site-or-the-scripts).
 
