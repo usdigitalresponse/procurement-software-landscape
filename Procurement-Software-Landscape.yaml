@@ -539,8 +539,8 @@
     Vendor: 'PeopleSoft by Oracle'
     'Public site URL': 'https://smartweb.ks.gov/'
     'Notices list URL': N/A
-    'Sample posting URL': 'https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0010956'
-    Note: 'Each event''s Share Bid Event link opens it directly. The events checked named a contact without an email, and most had no description, so Contact name and email and Project summary are No. The notices list has no link that opens it directly: without a session, a link to it goes to a sign-in error page (checked December 2026).'
+    'Sample posting URL': N/A
+    Note: 'The events checked named a contact without an email, and most had no description, so Contact name and email and Project summary are No. Links to the notices list and to individual events don''t open them directly: without a session, they go to a sign-in error page (checked December 2026).'
     'Answers checked': '2026-12-03'
     'Web design system in use': No
     'Data standard is published': No
@@ -550,7 +550,7 @@
     'Lighthouse performance, notices list': ""
     'Lighthouse accessibility, notices list': ""
     'Lighthouse measured, notices list': ""
-    'Direct URL to an individual posting': Yes
+    'Direct URL to an individual posting': No
     'Individual posting page': Yes
     'Contact name and email': No
     'Project summary': No
