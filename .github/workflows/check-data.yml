@@ -21,6 +21,7 @@ on:
       - tests/**
       - .github/ISSUE_TEMPLATE/correction.yml
       - .github/workflows/check-data.yml
+      - .github/actions/**
   pull_request:
     paths:
       - Procurement-Software-Landscape.yaml
@@ -32,6 +33,7 @@ on:
       - tests/**
       - .github/ISSUE_TEMPLATE/correction.yml
       - .github/workflows/check-data.yml
+      - .github/actions/**
   workflow_dispatch:
 
 permissions:
@@ -64,13 +66,10 @@ jobs:
         with:
           node-version: 22
       # The latest stored Lighthouse scores, if there are any, so the build uses real
-      # ones. It only reads the cache; nothing here changes the stored scores.
-      - name: Restore cached Lighthouse scores
-        uses: actions/cache/restore@v6
+      # ones. It only reads the lighthouse-scores branch; nothing here changes it.
+      - uses: ./.github/actions/restore-scores
         with:
-          path: ${{ runner.temp }}/lighthouse-scores
-          key: lighthouse-scores-${{ github.run_id }}
-          restore-keys: lighthouse-scores-
+          path: ${{ runner.temp }}/lighthouse-scores/scores.json
       - name: List pages due for a Lighthouse scan
         run: node scripts/lighthouse.js plan "$RUNNER_TEMP/lighthouse-scores/scores.json"
       - name: Write Lighthouse scores into the data file

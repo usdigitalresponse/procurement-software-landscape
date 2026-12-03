@@ -2,7 +2,8 @@
 // and writes them into Procurement-Software-Landscape.yaml for the published site.
 // The GitHub Actions workflow in .github/workflows/pages.yml runs each step in turn.
 //
-// The scores live in a JSON file (kept in the GitHub Actions cache), keyed by URL:
+// The scores live in a JSON file (scores.json on the lighthouse-scores branch, which
+// the workflow reads and saves), keyed by URL:
 //   { "pages": { "<url>": { performance, accessibility, finalUrl, measured, checked, error } } }
 // "finalUrl" is the page Chrome ended up on when the scores were measured.
 // "checked" is when the page was last scanned. "measured" is when the scores were
