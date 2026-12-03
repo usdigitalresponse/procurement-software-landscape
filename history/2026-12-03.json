@@ -4,7 +4,7 @@
   "site": "https://usdigitalresponse.github.io/procurement-software-landscape/",
   "methodology": "https://usdigitalresponse.github.io/procurement-software-landscape/Scoring-Metrics.html",
   "source": "https://github.com/usdigitalresponse/procurement-software-landscape",
-  "generated": "2026-12-03T22:46:06.348Z",
+  "generated": "2026-12-03T22:48:27.968Z",
   "metrics": [
     {
       "points": "G1",
@@ -898,7 +898,7 @@
       "Total": 75
     },
     {
-      "Rank": 36,
+      "Rank": 37,
       "Government": "Indiana",
       "Abbreviation": "IN",
       "Benchmark": false,
@@ -1086,7 +1086,7 @@
       "Total": 15
     },
     {
-      "Rank": 36,
+      "Rank": 37,
       "Government": "Louisiana",
       "Abbreviation": "LA",
       "Benchmark": false,
@@ -1321,7 +1321,7 @@
       "Total": 20
     },
     {
-      "Rank": 35,
+      "Rank": 36,
       "Government": "Minnesota",
       "Abbreviation": "MN",
       "Benchmark": false,
@@ -1979,7 +1979,7 @@
       "Total": 50
     },
     {
-      "Rank": 36,
+      "Rank": 34,
       "Government": "Oklahoma",
       "Abbreviation": "OK",
       "Benchmark": false,
@@ -1989,8 +1989,8 @@
       "Public site URL": "https://oklahoma.gov/omes/divisions/central-purchasing/suppliers-and-payees/supplier-portal.html",
       "Notices list URL": "https://financials.ok.gov/psc/SOKLFP1DS/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL",
       "Sample posting URL": "N/A",
-      "Note": "The events checked named a contact without an email and had no description, so Contact name and email and Project summary are No (checked November 2026).",
-      "Answers checked": "2026-11-12",
+      "Note": "",
+      "Answers checked": "2026-12-03",
       "Web design system in use": "No",
       "Data standard is published": "No",
       "Notices list has a direct URL": "Yes",
@@ -2001,8 +2001,8 @@
       "Lighthouse measured, notices list": "2026-12-03",
       "Direct URL to an individual posting": "No",
       "Individual posting page": "Yes",
-      "Contact name and email": "No",
-      "Project summary": "No",
+      "Contact name and email": "Yes",
+      "Project summary": "Yes",
       "Data export of posting": "No",
       "Documents without registration": "Yes",
       "Lighthouse performance, posting page": "",
@@ -2017,13 +2017,13 @@
       "N5": 5,
       "P1": 0,
       "P2": 5,
-      "P3": 0,
-      "P4": 0,
+      "P3": 5,
+      "P4": 5,
       "P5": 0,
       "P6": 5,
       "P7": 0,
       "P8": 0,
-      "Total": 30
+      "Total": 40
     },
     {
       "Rank": 4,
@@ -2684,7 +2684,7 @@
       "Total": 15
     },
     {
-      "Rank": 36,
+      "Rank": 37,
       "Government": "Wisconsin",
       "Abbreviation": "WI",
       "Benchmark": false,
