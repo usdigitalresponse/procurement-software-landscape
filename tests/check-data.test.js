@@ -1,9 +1,10 @@
 // Tests for scripts/check-data.js.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { check, readCriteria, slug, dateProblem, checkForm } = require("../scripts/check-data.js");
+const { check, checkCriteria, slug, dateProblem, checkForm } = require("../scripts/check-data.js");
 const { scoreRecord } = require("../assets/js/scoring.js");
-const { criteria, data, mapTiles, metricsMd, form } = require("./helpers.js");
+const { MAP_HEX } = require("../assets/js/map-layout.js");
+const { criteria, data, mapTiles, metricsMd, form, read } = require("./helpers.js");
 
 const run = records => check(records, criteria, metricsMd, mapTiles);
 const field = key => criteria.find(c => c.key === key).field;
@@ -23,8 +24,40 @@ test("the metric list has 15 metrics worth 100 points", () => {
   assert.equal(criteria.reduce((a, c) => a + c.max, 0), 100);
 });
 
-test("readCriteria fails when the list is missing", () => {
-  assert.throws(() => readCriteria("<script></script>"), /CRITERIA/);
+test("the metric list is complete and has no repeats", () => {
+  assert.deepEqual(checkCriteria(criteria), []);
+  const changed = change => { const copy = structuredClone(criteria); change(copy); return checkCriteria(copy); };
+  assert.match(changed(c => { delete c[0].anchor; }).join(), /G1 needs a "anchor"/);
+  assert.match(changed(c => { c[1].max = "5"; }).join(), /G2 has max "5"/);
+  assert.match(changed(c => { c[2].group = "notices"; }).join(), /N1 has group "notices"/);
+  assert.match(changed(c => { c[3].key = "N1"; }).join(), /key N1 is used more than once/);
+  assert.match(changed(c => { c[4].field = c[3].field; }).join(), /is used more than once/);
+  assert.match(checkCriteria([]).join(), /should be a list/);
+});
+
+test("a broken metric list stops the other checks", () => {
+  const broken = structuredClone(criteria);
+  delete broken[0].field;
+  const { errors } = check(data(), broken, metricsMd, mapTiles);
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /assets\/js\/metrics\.js: G1 needs a "field"/);
+});
+
+test("the landscape page loads the metric list and map layout instead of its own copies", () => {
+  const html = read("index.html");
+  for (const src of ["assets/js/scoring.js", "assets/js/metrics.js", "assets/js/map-layout.js"]) {
+    assert.ok(html.includes(`<script src="${src}"></script>`), src);
+  }
+  assert.doesNotMatch(html, /const CRITERIA = \[/);
+  assert.doesNotMatch(html, /const MAP_HEX = \{/);
+});
+
+test("every map position is a two-letter abbreviation and a whole or half step", () => {
+  for (const [abbr, [x, row]] of Object.entries(MAP_HEX)) {
+    assert.match(abbr, /^[A-Z]{2}$/);
+    assert.ok(Number.isInteger(row) && row >= 0, `${abbr} row`);
+    assert.equal(Number.isInteger(x * 2) && Number.isInteger(x) === (row % 2 === 0), true, `${abbr}: odd rows end in .5`);
+  }
 });
 
 test("points fields are optional, but must match the answers", () => {

@@ -1,7 +1,8 @@
 // Checks Procurement-Software-Landscape.yaml against the rules in the README.
 // Run from the repository folder with: node scripts/check-data.js
-// The metric list (fields, points fields, maximums and heading anchors) is read from
-// the CRITERIA list in index.html, so the site and this check always agree.
+// The metric list (fields, points fields, maximums and heading anchors) comes from
+// assets/js/metrics.js, and the map positions from assets/js/map-layout.js, which the
+// landscape page also uses, so the site and this check always agree.
 //
 // The data file holds only the answers. The points are worked out from them, by
 // assets/js/scoring.js, when the site is built and when the page loads. The published
@@ -9,6 +10,8 @@
 // this checks that they match its answers.
 
 const { LIGHTHOUSE_NEEDS, scoreRecord } = require("../assets/js/scoring.js");
+const { CRITERIA } = require("../assets/js/metrics.js");
+const { MAP_HEX } = require("../assets/js/map-layout.js");
 
 const ANSWERS = ["Yes", "No", "N/A", "Print"];
 const TEXT_FIELDS = ["Government", "Abbreviation", "System name", "System type", "Vendor"];
@@ -20,22 +23,30 @@ const DATE_FIELDS = ["Answers checked", "Lighthouse measured, notices list", "Li
 // because a link can be missing for a while, such as when a government changes systems.
 const DIRECT_URL_LINKS = { N1: "Notices list URL", P1: "Sample posting URL" };
 
-function readCriteria(indexHtml) {
-  const block = indexHtml.match(/const CRITERIA = \[([\s\S]*?)\];/);
-  if (!block) throw new Error("Could not find the CRITERIA list in index.html.");
-  const criteria = [...block[1].matchAll(/\{([^}]*)\}/g)].map(m => {
-    const get = k => (m[1].match(new RegExp(`${k}:\\s*"([^"]*)"`)) || [])[1];
-    return { key: get("key"), field: get("field"), anchor: get("anchor"), max: Number((m[1].match(/max:\s*(\d+)/) || [])[1]) };
-  });
-  if (criteria.some(c => !c.key || !c.field || !c.anchor || !c.max)) throw new Error("Could not read every CRITERIA entry in index.html.");
-  return criteria;
-}
+const METRICS_FILE = "assets/js/metrics.js";
+const GROUPS = ["general", "notice", "posting"];
 
-// The abbreviations that have a position on the map, from the MAP_HEX list in index.html.
-function readMapTiles(indexHtml) {
-  const block = indexHtml.match(/const MAP_HEX = \{([\s\S]*?)\n\};/);
-  if (!block) throw new Error("Could not find the MAP_HEX list in index.html.");
-  return new Set([...block[1].matchAll(/\b([A-Z]{2}): \[/g)].map(m => m[1]));
+// What's wrong with the metric list in assets/js/metrics.js: each metric needs a group,
+// a key, a field, a label, an anchor, and a whole number of points, and no key or field
+// can repeat.
+function checkCriteria(criteria) {
+  if (!Array.isArray(criteria) || !criteria.length) return [`${METRICS_FILE}: CRITERIA should be a list of metrics.`];
+  const errors = [];
+  const keys = new Set(), fields = new Set();
+  criteria.forEach((c, i) => {
+    const name = c && c.key ? c.key : `metric ${i + 1}`;
+    for (const k of ["key", "field", "label", "anchor"]) {
+      if (!c || typeof c[k] !== "string" || !c[k].trim()) errors.push(`${METRICS_FILE}: ${name} needs a "${k}".`);
+    }
+    if (!c) return;
+    if (!GROUPS.includes(c.group)) errors.push(`${METRICS_FILE}: ${name} has group ${JSON.stringify(c.group)}; it should be one of ${GROUPS.join(", ")}.`);
+    if (!Number.isInteger(c.max) || c.max <= 0) errors.push(`${METRICS_FILE}: ${name} has max ${JSON.stringify(c.max)}; it should be a whole number of points.`);
+    if (keys.has(c.key)) errors.push(`${METRICS_FILE}: the key ${c.key} is used more than once.`);
+    if (fields.has(c.field)) errors.push(`${METRICS_FILE}: the field "${c.field}" is used more than once.`);
+    keys.add(c.key);
+    fields.add(c.field);
+  });
+  return errors;
 }
 
 // The heading IDs GitHub Pages gives Scoring-Metrics.md headings.
@@ -65,12 +76,16 @@ function check(data, criteria, metricsMd, mapTiles, today = new Date()) {
   const warnings = [];
   const isLighthouse = c => c.key in LIGHTHOUSE_NEEDS;
 
+  // The rest of the checks rely on the metric list, so stop if it's broken.
+  const criteriaErrors = checkCriteria(criteria);
+  if (criteriaErrors.length) return { errors: criteriaErrors, warnings };
+
   const maxTotal = criteria.reduce((a, c) => a + c.max, 0);
-  if (maxTotal !== 100) errors.push(`index.html: the CRITERIA maximums add up to ${maxTotal}, not 100.`);
+  if (maxTotal !== 100) errors.push(`${METRICS_FILE}: the CRITERIA maximums add up to ${maxTotal}, not 100.`);
 
   const anchors = new Set([...metricsMd.matchAll(/^#{1,6} +(.+?) *$/gm)].map(m => slug(m[1])));
   for (const c of criteria) {
-    if (!anchors.has(c.anchor)) errors.push(`index.html: the ${c.key} anchor "${c.anchor}" doesn't match any heading in Scoring-Metrics.md.`);
+    if (!anchors.has(c.anchor)) errors.push(`${METRICS_FILE}: the ${c.key} anchor "${c.anchor}" doesn't match any heading in Scoring-Metrics.md.`);
   }
 
   if (!Array.isArray(data)) return { errors: errors.concat("The data file should be a list of records."), warnings };
@@ -98,7 +113,7 @@ function check(data, criteria, metricsMd, mapTiles, today = new Date()) {
       else if (seenAbbr.has(abbr)) err(`"Abbreviation" ${abbr} is also used by ${seenAbbr.get(abbr)}.`);
       else seenAbbr.set(abbr, name);
       if (mapTiles && r.Benchmark !== true && /^[A-Z]{2}$/.test(abbr) && !mapTiles.has(abbr)) {
-        err(`has no position on the map. Add ${abbr} to the MAP_HEX list in index.html.`);
+        err(`has no position on the map. Add ${abbr} to MAP_HEX in assets/js/map-layout.js.`);
       }
     }
 
@@ -170,9 +185,8 @@ function main() {
   let errors, warnings = [];
   try {
     const data = yaml.load(read("Procurement-Software-Landscape.yaml"));
-    const indexHtml = read("index.html");
-    const criteria = readCriteria(indexHtml);
-    ({ errors, warnings } = check(data, criteria, read("Scoring-Metrics.md"), readMapTiles(indexHtml)));
+    const criteria = CRITERIA;
+    ({ errors, warnings } = check(data, criteria, read("Scoring-Metrics.md"), new Set(Object.keys(MAP_HEX))));
     errors.push(...checkForm(yaml.load(read(FORM_FILE)), criteria));
   } catch (e) {
     errors = [e.message];
@@ -199,4 +213,4 @@ function main() {
 }
 
 if (typeof require !== "undefined" && require.main === module) main();
-if (typeof module !== "undefined") module.exports = { check, readCriteria, readMapTiles, slug, dateProblem, checkForm };
+if (typeof module !== "undefined") module.exports = { check, checkCriteria, slug, dateProblem, checkForm };

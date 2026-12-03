@@ -1,5 +1,5 @@
 # Checks the data and the scripts before a change reaches main, whenever the data file,
-# the metric list in index.html, the scoring rules, the scoring metrics page, the
+# the landscape page, the metric list and scoring rules (assets/js), the scoring metrics page, the
 # correction form, the scripts, or their tests change:
 # - "check" checks the data file against the scoring rules;
 # - "test" runs the tests in tests/;

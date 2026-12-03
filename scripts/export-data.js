@@ -67,12 +67,12 @@ function main() {
   const fs = require("fs");
   const path = require("path");
   const yaml = require("../assets/js/js-yaml.min.js");
-  const { readCriteria } = require("./check-data.js");
+  const { CRITERIA } = require("../assets/js/metrics.js");
   const root = path.join(__dirname, "..");
   const read = f => fs.readFileSync(path.join(root, f), "utf8");
 
   const data = yaml.load(read("Procurement-Software-Landscape.yaml"));
-  const { json, csv } = exportData(data, readCriteria(read("index.html")), process.argv[2] || DEFAULT_SITE);
+  const { json, csv } = exportData(data, CRITERIA, process.argv[2] || DEFAULT_SITE);
   fs.writeFileSync(path.join(root, "data.json"), json);
   fs.writeFileSync(path.join(root, "data.csv"), csv);
   console.log(`Wrote data.json and data.csv with ${data.length} records.`);

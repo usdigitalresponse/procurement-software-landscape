@@ -2,7 +2,7 @@
 # filling in the "government" field, so keep that field's id.
 #
 # The "problem" options list every metric by its answer field name, as in the CRITERIA
-# list in index.html. scripts/check-data.js fails if a metric is missing here.
+# list in assets/js/metrics.js. scripts/check-data.js fails if a metric is missing here.
 name: Report a correction
 description: Tell us about an answer, link, or system detail that looks wrong.
 title: "Correction: "
