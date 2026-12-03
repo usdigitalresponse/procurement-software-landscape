@@ -108,6 +108,33 @@ test("scores from a scan that ended on a sign-in page don't count", () => {
   assert.deepEqual(check(out, criteria, metricsMd, mapTiles).errors, []);
 });
 
+test("scores from a scan that ended on a bot check or a PeopleSoft sign-in page don't count", () => {
+  const original = data();
+  const r = original.find(r => r[field("P1")] === "Yes" && /^https?:/.test(r["Sample posting URL"]));
+  const n = original.find(o => o !== r && o[field("N1")] === "Yes" && /^https?:/.test(o["Notices list URL"]));
+  const posting = r["Sample posting URL"];
+  const list = n["Notices list URL"];
+  const pages = {
+    // The site showed its invisible CAPTCHA check, and the scan stopped on it.
+    [posting]: { performance: 81, accessibility: 100, finalUrl: new URL("/page.aspx/en/bas/browser_check", posting).href, measured: "2026-11-10T06:30:00.000Z" },
+    // PeopleSoft's sign-in page keeps the path and adds ?cmd=login.
+    [list]: { performance: 100, accessibility: 98, finalUrl: new URL("/psc/prd/?cmd=login&errorPg=ckreq", list).href, measured: "2026-11-10T06:30:00.000Z" },
+  };
+  const out = yaml.load(applyScores(dataText, pages, criteria));
+
+  const rOut = out.find(o => o.Government === r.Government);
+  assert.deepEqual([rOut[field("P7")], rOut[field("P8")], rOut["Lighthouse measured, posting page"]], ["", "", ""]);
+  assert.deepEqual([rOut.P7, rOut.P8], [0, 0]);
+  const nOut = out.find(o => o.Government === n.Government);
+  assert.deepEqual([nOut[field("N4")], nOut[field("N5")], nOut["Lighthouse measured, notices list"]], ["", "", ""]);
+  assert.deepEqual([nOut.N4, nOut.N5], [0, 0]);
+  assert.deepEqual(check(out, criteria, metricsMd, mapTiles).errors, []);
+
+  // A page whose path only contains the words still counts.
+  const elsewhere = { [posting]: { ...pages[posting], finalUrl: new URL("/browser_check/help/bids", posting).href } };
+  assert.equal(yaml.load(applyScores(dataText, elsewhere, criteria)).find(o => o.Government === r.Government)[field("P7")], 81);
+});
+
 test("an untested page stays \"\", and a real 0 stays 0", () => {
   const original = data();
   const untested = original.find(r => r[field("P7")] === "");

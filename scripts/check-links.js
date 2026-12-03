@@ -89,16 +89,24 @@ function collectLinks() {
 // site that is itself a sign-in page, aren't checked for this.
 const SIGN_IN_FIELDS = ["Notices list URL", "Sample posting URL"];
 const SIGN_IN_PATH = /log-?in|sign-?in|log-?on/i;
+// A PeopleSoft sign-in page keeps the site's path and adds "?cmd=login", as when a link
+// into the site needs a session the visitor doesn't have yet.
+const signInQuery = u => /^log-?in$/i.test(u.searchParams.get("cmd") || "");
+const isSignInPage = u => SIGN_IN_PATH.test(u.pathname) || signInQuery(u);
 // True if a link that wasn't a sign-in page ended up on one.
 function isSignInRedirect(original, final) {
   try {
     const a = new URL(original), b = new URL(final);
-    return a.href !== b.href && !SIGN_IN_PATH.test(a.pathname) && SIGN_IN_PATH.test(b.pathname);
+    return a.href !== b.href && !isSignInPage(a) && isSignInPage(b);
   } catch (e) {
     return false;
   }
 }
-const signInProblem = final => `goes to a sign-in page (${new URL(final).pathname})`;
+// Names the sign-in page by its path, and its query when that's what makes it one.
+const signInProblem = final => {
+  const u = new URL(final);
+  return `goes to a sign-in page (${SIGN_IN_PATH.test(u.pathname) ? u.pathname : u.pathname + u.search})`;
+};
 
 // A refusal from bot protection, rather than from the page itself.
 function isBotBlock(res) {
