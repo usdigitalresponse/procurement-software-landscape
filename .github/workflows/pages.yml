@@ -179,7 +179,9 @@ jobs:
 
   # Once the site is published, commits the scores to the lighthouse-scores branch, so
   # the next run can use them, along with a copy of the published data.json as
-  # history/<date>.json (UTC), so the scores can be compared over time. It's the only job
+  # history/<date>.json (UTC), so the scores can be compared over time, and updates
+  # history/sample-postings.json, each government's sample posting links over time
+  # (see scripts/posting-history.js). It's the only job
   # that can write to the repository, and it only writes to that branch. Pushes made
   # with the workflow's token don't start other workflow runs.
   save-scores:
@@ -198,6 +200,9 @@ jobs:
           path: ${{ runner.temp }}/to-save
       - name: Commit the scores and data.json to the lighthouse-scores branch
         run: |
+          # The branch has none of main's files, so keep a copy of the script that
+          # updates the sample posting history.
+          cp scripts/posting-history.js "$RUNNER_TEMP/posting-history.js"
           if git fetch --quiet --depth=1 origin lighthouse-scores 2>/dev/null; then
             git switch --quiet -c lighthouse-scores FETCH_HEAD
           else
@@ -207,6 +212,7 @@ jobs:
           if [ -f "$RUNNER_TEMP/to-save/scores.json" ]; then cp "$RUNNER_TEMP/to-save/scores.json" scores.json; fi
           mkdir -p history
           cp "$RUNNER_TEMP/to-save/data.json" "history/$(date -u +%F).json"
+          node "$RUNNER_TEMP/posting-history.js" history/sample-postings.json "$RUNNER_TEMP/to-save/data.json" scores.json "$(date -u +%F)"
           git add -A
           if git diff --cached --quiet; then
             echo "Nothing changed since the last save."

@@ -428,6 +428,17 @@ function datesHtml(r) {
   </dl>`;
 }
 
+// When the sample posting closes, if recorded, after its link. A closed one has usually
+// stopped working, so it says so.
+function postingClosesHtml(r) {
+  const closes = String(r["Sample posting closes"] || "");
+  if (!fmtDate(closes) || !isUrl(r["Sample posting URL"])) return "";
+  return pageLogic.postingClosed(closes)
+    ? `<dd class="hint">Closed on ${fmtDate(closes)}, so the link may no longer work.</dd>`
+    : `<dd class="hint">Open until ${fmtDate(closes)}.</dd>`;
+}
+const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in" };
+
 function detail(d) {
   const r = d.raw;
   const linkRow = (label, v) => `<dt>${label}</dt><dd>${isUrl(v) ? extLink(String(v).trim()) : esc(v || "N/A")}</dd>`;
@@ -445,7 +456,9 @@ function detail(d) {
     <h3>Links</h3><dl class="links">
       ${linkRow("Public site", r["Public site URL"])}
       ${linkRow("Notices list", r["Notices list URL"])}
-      ${linkRow("Sample posting", r["Sample posting URL"])}
+      ${linkRow("Sample posting", r["Sample posting URL"])}${postingClosesHtml(r)}
+      <dt>Closed postings</dt><dd>${CLOSED_POSTINGS[r["Closed postings stay public"]] || "Not checked yet"}
+        <span class="hint">Whether a posting's page stays public after it closes. Not scored yet.</span></dd>
     </dl>
     ${datesHtml(r)}
     ${d.notes.map(n => `<div class="note">${linkify(n)}</div>`).join("")}

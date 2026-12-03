@@ -25,6 +25,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/lighthouse.js` | Collects Lighthouse scores for each site. See [Lighthouse scores](#lighthouse-scores). |
 | `scripts/check-links.js` | Checks that every link in the data file works. See [Link check](#link-check). |
 | `scripts/export-data.js` | Writes `data.json` and `data.csv` when the site is built. See [Using the data](#using-the-data). |
+| `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
 | `tests/` | Tests for the scoring rules, the scripts, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/check-data.yml` | Checks the data, runs the tests, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/pages.yml` | Builds and publishes the site, with fresh Lighthouse scores, saves the scores and a dated copy of `data.json` to the `lighthouse-scores` branch, checks links weekly, and scores the site's own pages with Lighthouse. |
@@ -45,6 +46,8 @@ Edit `Procurement-Software-Landscape.yaml` directly. Each record has these kinds
 - **Dates:** `Answers checked` is the date a person last checked the record's yes-or-no answers, as a quoted date like `'2026-11-12'`, or `""` when it isn't known. Update it whenever you check a record's answers, even if none of them change. `Lighthouse measured, notices list` and `Lighthouse measured, posting page` are filled in when the site is built; see [Lighthouse scores](#lighthouse-scores). In a new record, use `""` for both. The site shows these dates in each entry's details, with a note on what each one covers.
 - **Benchmark:** `Benchmark: true` marks a site scored for comparison only, such as the United Kingdom. Benchmark sites appear in their own section and are left out of the rankings, the summary figures, the filters, and the CSV download. Leave the field out for every other record.
 - **Links:** `Public site URL`, `Notices list URL`, and `Sample posting URL`. Use `N/A` when there is none.
+- **Sample posting closes:** the date the sample posting closes, as a quoted date like `'2027-02-04'`, or `""` when it isn't known or there's no sample posting. It can be in the future. Many sites take a posting down, or put it behind a sign-in or an error, once it closes, and some do it without the link breaking. Once the date has passed, the [data check](#automatic-checks) warns, and the site notes it in the entry's details, so the link can be replaced with an open posting. When you replace the link, update the date too.
+- **Closed postings stay public:** `Yes` if a posting's page stays public after it closes, `No` if it's taken down or needs a sign-in, or `""` when it hasn't been checked. It isn't scored yet, so the answers can be filled in before deciding its points. The site shows it in each entry's details.
 - **Answers:** one field per metric, named for the metric, such as `Contact name and email: Yes`, or a Lighthouse score from 0 to 100, or `""` when the page hasn't been tested. Lighthouse scores are collected automatically when the site is built; see [Lighthouse scores](#lighthouse-scores).
 ### Points
 
@@ -110,10 +113,11 @@ The four Lighthouse scores and the two `Lighthouse measured` dates are not taken
 - Pages are split into groups that are scanned at the same time, so a full rescan takes about 10 minutes.
 - After each publish, the workflow also scans the landscape's own two pages, the landscape and the scoring metrics, with the same settings. Their scores are listed in the run's summary, with a warning for any score below 90. They never fail the run.
 
-The scores are stored on the repository's `lighthouse-scores` branch, not on `main`. After each publish, the workflow commits two files to that branch:
+The scores are stored on the repository's `lighthouse-scores` branch, not on `main`. After each publish, the workflow commits these files to that branch:
 
 - `scores.json`, the stored scores, which every build reads. Its commit history is the history of every page's scores.
 - `history/<date>.json`, a copy of that day's published `data.json` (UTC), so the scores, points, and ranks can be compared over time. See [Score history](#score-history).
+- `history/sample-postings.json`, each government's sample posting links over time. See [Sample posting history](#sample-posting-history).
 
 Only the workflow should change the `lighthouse-scores` branch. Don't merge it into `main`, or `main` into it. If the branch is deleted, the next build rescans every page from scratch and starts the branch again, without its history. GitHub turns off the Monday schedule after 60 days with no activity in the repository. To rescan or rebuild without pushing a change, run the "Build and publish site" workflow from the repository's Actions tab.
 
@@ -164,7 +168,8 @@ Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page
 If a check fails, GitHub marks the commit or pull request with a red X, and the run's details list each problem. It also warns, without failing:
 
 - when a direct URL answer is `Yes` but the record has no link for that page;
-- when a record's `Answers checked` date is `""`, or more than a year ago, so the answers are due for a recheck. Each site's details on the landscape page also note answers checked over a year ago.
+- when a record's `Answers checked` date is `""`, or more than a year ago, so the answers are due for a recheck. Each site's details on the landscape page also note answers checked over a year ago;
+- when a record's `Sample posting closes` date has passed, so the sample posting is due for replacing.
 
 To run the checks and the tests yourself, install [Node.js](https://nodejs.org/) 22 or later and run these from the repository folder:
 
@@ -186,7 +191,7 @@ The published site offers the data in three formats, each with every government 
 - **CSV:** https://usdigitalresponse.github.io/procurement-software-landscape/data.csv
 - **YAML,** the source: https://usdigitalresponse.github.io/procurement-software-landscape/Procurement-Software-Landscape.yaml
 
-The JSON and CSV files use the data file's field names, described in [Updating the data](#updating-the-data), plus `Rank`, which ranks governments by `Total`, with ties sharing a rank. Benchmark sites, such as the United Kingdom, have `Benchmark` set to true and no rank, so they're easy to leave out. Each record has three dates, formatted like `2026-11-12`: `Answers checked`, when a person last checked the yes-or-no answers, and `Lighthouse measured, notices list` and `Lighthouse measured, posting page`, when each page's Lighthouse scores were measured (UTC); a date that isn't recorded is empty. In the CSV, every value is quoted and empty values are blank.
+The JSON and CSV files use the data file's field names, described in [Updating the data](#updating-the-data), plus `Rank`, which ranks governments by `Total`, with ties sharing a rank. Benchmark sites, such as the United Kingdom, have `Benchmark` set to true and no rank, so they're easy to leave out. Each record has four dates, formatted like `2026-11-12`: `Answers checked`, when a person last checked the yes-or-no answers; `Sample posting closes`, when the sample posting closes; and `Lighthouse measured, notices list` and `Lighthouse measured, posting page`, when each page's Lighthouse scores were measured (UTC). A date that isn't recorded is empty. In the CSV, every value is quoted and empty values are blank.
 
 `data.json` also lists each metric, with its points field, its answer field, its maximum points, and a link to its definition, and `generated`, when the file was written. The files are rebuilt every time the site is, so their URLs don't change. They're written by `scripts/export-data.js` when the site is built, and aren't stored in this repository.
 
@@ -197,6 +202,12 @@ The landscape page's **Download CSV** button downloads the same columns, in the 
 Each day the site is published, a copy of its `data.json` is saved on the `lighthouse-scores` branch as `history/<date>.json`, such as `history/2026-12-07.json`. When the site is published more than once in a day, the day's file holds the last one. The Monday rescan means there's at least one file a week. Browse them at https://github.com/usdigitalresponse/procurement-software-landscape/tree/lighthouse-scores/history, or download one from a URL like https://raw.githubusercontent.com/usdigitalresponse/procurement-software-landscape/lighthouse-scores/history/2026-12-07.json.
 
 The history starts on the first publish after December 2026. Earlier scores weren't kept.
+
+### Sample posting history
+
+Each time the site is published, `scripts/posting-history.js` updates `history/sample-postings.json` on the `lighthouse-scores` branch. It lists every sample posting link each government has had, oldest first, with the first and last day (UTC) it was published, its `Sample posting closes` date, and its latest Lighthouse scan: when it ran, the page it ended on, and its error, if it failed. A link that comes back after another one starts a new entry, and entries are never removed. Download it from https://raw.githubusercontent.com/usdigitalresponse/procurement-software-landscape/lighthouse-scores/history/sample-postings.json.
+
+The file starts with the links published in December 2026. Earlier links are only in the data file's commit history.
 
 ## Previewing locally
 

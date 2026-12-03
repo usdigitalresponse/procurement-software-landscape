@@ -104,6 +104,14 @@ test("old links, unknown metrics, and unknown map choices still open", () => {
   for (const old of Object.keys(page.OLD_KEYS)) assert.ok(metric(page.OLD_KEYS[old]), `${old} maps to a metric`);
 });
 
+test("a sample posting counts as closed from the day after its closing date", () => {
+  const now = new Date("2027-02-05T12:00:00Z");
+  assert.equal(page.postingClosed("2027-02-04", now), true);
+  assert.equal(page.postingClosed("2027-02-05", now), false, "closes today");
+  assert.equal(page.postingClosed("2027-03-01", now), false);
+  assert.equal(page.postingClosed("", now), false);
+});
+
 test("answers checked over a year ago are old", () => {
   const now = new Date("2027-12-01T12:00:00Z");
   assert.equal(page.answersOld("2026-11-12", now), true);
