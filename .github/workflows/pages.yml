@@ -1,30 +1,28 @@
 # Builds the site and publishes it to GitHub Pages, with fresh Lighthouse scores.
 #
 # The Lighthouse scores in Procurement-Software-Landscape.yaml are replaced at build
-# time with scores this workflow collects itself. Those scores are kept in the GitHub
-# Actions cache, and each page is scanned at most once per calendar week (Monday to
-# Sunday, UTC), so most builds reuse the cached scores and skip scanning. The weekly
-# schedule refreshes the scores even when nothing in the repository has changed.
-# See scripts/lighthouse.js for how the scores are collected.
+# time with scores this workflow collects itself. Those scores are kept in scores.json
+# on the lighthouse-scores branch, and each page is scanned at most once per calendar
+# week (Monday to Sunday, UTC), so most builds reuse the stored scores and skip
+# scanning. The weekly schedule refreshes the scores even when nothing in the
+# repository has changed. After each publish, the save-scores job commits the scores,
+# and a dated copy of data.json, to that branch, so its history is the history of the
+# scores. See scripts/lighthouse.js for how the scores are collected.
 name: Build and publish site
 
 on:
   push:
     branches: [main]
-  # Monday's run rescans every page and checks every link. Thursday's run finds nothing
-  # due, so it only rebuilds; its purpose is to use the cache, since GitHub deletes a
-  # cache that goes unused for 7 days. The link check job looks for the Monday cron
-  # string, so update it there too if you change it.
+  # Every Monday at 06:17 UTC: rescan every page and check every link.
   schedule:
-    - cron: "17 6 * * 1"   # Mondays at 06:17 UTC
-    - cron: "17 6 * * 4"   # Thursdays at 06:17 UTC
+    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 # One run at a time, so two runs never scan the same pages or overwrite each other's
-# cached scores. A queued run waits rather than cancelling the one in progress.
+# stored scores. A queued run waits rather than cancelling the one in progress.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -45,12 +43,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Restore cached Lighthouse scores
-        uses: actions/cache/restore@v6
+      - uses: ./.github/actions/restore-scores
         with:
-          path: ${{ runner.temp }}/${{ env.SCORES_DIR }}
-          key: lighthouse-scores-${{ github.run_id }}
-          restore-keys: lighthouse-scores-
+          path: ${{ runner.temp }}/${{ env.SCORES_DIR }}/scores.json
       - id: plan
         run: node scripts/lighthouse.js plan "$RUNNER_TEMP/$SCORES_DIR/scores.json"
 
@@ -94,12 +89,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Restore cached Lighthouse scores
-        uses: actions/cache/restore@v6
+      - uses: ./.github/actions/restore-scores
         with:
-          path: ${{ runner.temp }}/${{ env.SCORES_DIR }}
-          key: lighthouse-scores-${{ github.run_id }}
-          restore-keys: lighthouse-scores-
+          path: ${{ runner.temp }}/${{ env.SCORES_DIR }}/scores.json
       - name: Download scan results
         if: needs.plan.outputs.count != '0'
         uses: actions/download-artifact@v8
@@ -107,17 +99,11 @@ jobs:
           pattern: lighthouse-results-*
           merge-multiple: true
           path: ${{ runner.temp }}/results
-      - name: Add scan results to the cached scores
+      - name: Add scan results to the stored scores
         if: needs.plan.outputs.count != '0'
         run: |
           shopt -s nullglob
           node scripts/lighthouse.js merge "$RUNNER_TEMP/$SCORES_DIR/scores.json" "$RUNNER_TEMP"/results/*.json
-      - name: Save Lighthouse scores to the cache
-        if: needs.plan.outputs.count != '0'
-        uses: actions/cache/save@v6
-        with:
-          path: ${{ runner.temp }}/${{ env.SCORES_DIR }}
-          key: lighthouse-scores-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Write Lighthouse scores into the data file
         run: node scripts/lighthouse.js apply "$RUNNER_TEMP/$SCORES_DIR/scores.json"
       - name: Check the data file
@@ -129,16 +115,27 @@ jobs:
         run: node scripts/export-data.js "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/jekyll-build-pages@v1
       - uses: actions/upload-pages-artifact@v5
+      # For the save-scores job, which stores them once the site is published.
+      - name: Collect the scores and data.json to save
+        run: |
+          mkdir -p "$RUNNER_TEMP/to-save"
+          cp data.json "$RUNNER_TEMP/to-save/"
+          if [ -f "$RUNNER_TEMP/$SCORES_DIR/scores.json" ]; then cp "$RUNNER_TEMP/$SCORES_DIR/scores.json" "$RUNNER_TEMP/to-save/"; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scores-to-save
+          path: ${{ runner.temp }}/to-save/
+          retention-days: 7
 
   # Checks every link in the data file once a week, and when the workflow is run by
   # hand. Broken links never fail the run or hold up publishing; instead the job opens
   # (or updates) a GitHub issue labeled "broken links", and closes it once they work.
   links:
     name: Check links
-    # After the build, so it uses the scores from this run's scans. It runs even if the
-    # build fails, using the last stored scores.
-    needs: build
-    if: ${{ !cancelled() && (github.event.schedule == '17 6 * * 1' || github.event_name == 'workflow_dispatch') }}
+    # After saving the scores, so it uses the ones from this run's scans. It runs even
+    # if an earlier job fails, using the last stored scores.
+    needs: save-scores
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 30
@@ -153,12 +150,9 @@ jobs:
       # The scores record the page each scan ended on in Chrome. That catches sample
       # postings that go to a sign-in page only after a script runs, and shows which
       # pages load in a browser even when the link check's own request fails.
-      - name: Restore cached Lighthouse scores
-        uses: actions/cache/restore@v6
+      - uses: ./.github/actions/restore-scores
         with:
-          path: ${{ runner.temp }}/${{ env.SCORES_DIR }}
-          key: lighthouse-scores-${{ github.run_id }}
-          restore-keys: lighthouse-scores-
+          path: ${{ runner.temp }}/${{ env.SCORES_DIR }}/scores.json
       - name: Check every link in the data file
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -182,6 +176,46 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # Once the site is published, commits the scores to the lighthouse-scores branch, so
+  # the next run can use them, along with a copy of the published data.json as
+  # history/<date>.json (UTC), so the scores can be compared over time. It's the only job
+  # that can write to the repository, and it only writes to that branch. Pushes made
+  # with the workflow's token don't start other workflow runs.
+  save-scores:
+    name: Save Lighthouse scores
+    needs: deploy
+    # Without this, a skipped scan job (no pages due) would skip this job too, like deploy.
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: scores-to-save
+          path: ${{ runner.temp }}/to-save
+      - name: Commit the scores and data.json to the lighthouse-scores branch
+        run: |
+          if git fetch --quiet --depth=1 origin lighthouse-scores 2>/dev/null; then
+            git switch --quiet -c lighthouse-scores FETCH_HEAD
+          else
+            # The first save: start the branch with no files from main.
+            git switch --quiet --orphan lighthouse-scores
+          fi
+          if [ -f "$RUNNER_TEMP/to-save/scores.json" ]; then cp "$RUNNER_TEMP/to-save/scores.json" scores.json; fi
+          mkdir -p history
+          cp "$RUNNER_TEMP/to-save/data.json" "history/$(date -u +%F).json"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed since the last save."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Save Lighthouse scores and data.json from run ${{ github.run_id }}"
+          git push --quiet origin lighthouse-scores
+          echo "Saved the scores to the lighthouse-scores branch."
 
   # Scores the landscape's own pages with the same Lighthouse settings it uses for every
   # government's pages, once they're published. Low scores are warnings in the run

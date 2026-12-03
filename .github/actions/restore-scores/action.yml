@@ -1,0 +1,25 @@
+# Reads the stored Lighthouse scores from the lighthouse-scores branch, which the
+# "Build and publish site" workflow updates after each publish (see its save-scores
+# job). Run it after actions/checkout. It only reads the branch.
+#
+# If the branch doesn't exist yet, it writes nothing, so every page is due for a scan.
+name: Restore Lighthouse scores
+description: Copies scores.json from the lighthouse-scores branch to the given path.
+inputs:
+  path:
+    description: Where to write scores.json.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SCORES_FILE: ${{ inputs.path }}
+      run: |
+        mkdir -p "$(dirname "$SCORES_FILE")"
+        if git fetch --quiet --depth=1 origin lighthouse-scores 2>/dev/null; then
+          git show FETCH_HEAD:scores.json > "$SCORES_FILE"
+          echo "Restored the Lighthouse scores from the lighthouse-scores branch, last saved $(git log -1 --format=%cI FETCH_HEAD)."
+        else
+          echo "There's no lighthouse-scores branch yet, so every page is due for a scan."
+        fi

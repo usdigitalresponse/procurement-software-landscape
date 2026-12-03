@@ -23,7 +23,8 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/export-data.js` | Writes `data.json` and `data.csv` when the site is built. See [Using the data](#using-the-data). |
 | `tests/` | Tests for the scoring rules and the scripts. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/check-data.yml` | Checks the data, runs the tests, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
-| `.github/workflows/pages.yml` | Builds and publishes the site, with fresh Lighthouse scores, checks links weekly, and scores the site's own pages with Lighthouse. |
+| `.github/workflows/pages.yml` | Builds and publishes the site, with fresh Lighthouse scores, saves the scores and a dated copy of `data.json` to the `lighthouse-scores` branch, checks links weekly, and scores the site's own pages with Lighthouse. |
+| `.github/actions/restore-scores/` | Reads the stored Lighthouse scores from the `lighthouse-scores` branch, for both workflows. See [Lighthouse scores](#lighthouse-scores). |
 | `.github/ISSUE_TEMPLATE/correction.yml` | The correction form for reporting a wrong answer, link, or system detail. See [Reporting a correction](#reporting-a-correction). |
 | `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.1.0 (MIT license), used to read the data file. |
 | `assets/fonts/` | [Inter](https://github.com/rsms/inter) and [Lora](https://github.com/cyrealtype/Lora-Cyrillic), the site's fonts, Latin characters only, from Google Fonts. Both are under the SIL Open Font License; the license files are in the same folder. |
@@ -96,13 +97,18 @@ The four Lighthouse scores and the two `Lighthouse measured` dates are not taken
 
 - Each page is scanned three times with Lighthouse's desktop settings, and the median score is kept.
 - Each page is scanned at most once per calendar week (Monday to Sunday, UTC). Builds in between reuse the stored scores. A page whose URL changes is scanned at the next build.
-- The workflow also runs on a schedule: on Mondays to rescan every page, and on Thursdays to rebuild the site, which keeps the stored scores from expiring.
+- The workflow also runs every Monday, to rescan every page and check every link.
 - If a page can't be scanned, it keeps its last good score, and the run's summary lists it with the reason. A page that has never been scanned keeps the score in the data file, such as one from an earlier manual test. If that score is `""`, the site shows "Not tested", and the page earns no Lighthouse points.
 - If a page's last scan ended on a sign-in page, its scores don't count, since the scan scored the sign-in page instead of the notices list or posting. This usually means a sample posting has closed. The page shows "Not tested" and earns no Lighthouse points until the link is replaced, the build's log lists it, and the [link check](#link-check) reports the link as broken.
 - Pages are split into groups that are scanned at the same time, so a full rescan takes about 10 minutes.
 - After each publish, the workflow also scans the landscape's own two pages, the landscape and the scoring metrics, with the same settings. Their scores are listed in the run's summary, with a warning for any score below 90. They never fail the run.
 
-The scores are stored in the GitHub Actions cache, not in the repository. GitHub deletes a cache that goes unused for 7 days, which the twice-weekly schedule prevents. If the cache is lost, such as when GitHub turns off the schedule after 60 days with no activity in the repository, the next build rescans every page from scratch. To rescan or rebuild without pushing a change, run the "Build and publish site" workflow from the repository's Actions tab.
+The scores are stored on the repository's `lighthouse-scores` branch, not on `main`. After each publish, the workflow commits two files to that branch:
+
+- `scores.json`, the stored scores, which every build reads. Its commit history is the history of every page's scores.
+- `history/<date>.json`, a copy of that day's published `data.json` (UTC), so the scores, points, and ranks can be compared over time. See [Score history](#score-history).
+
+Only the workflow should change the `lighthouse-scores` branch. Don't merge it into `main`, or `main` into it. If the branch is deleted, the next build rescans every page from scratch and starts the branch again, without its history. GitHub turns off the Monday schedule after 60 days with no activity in the repository. To rescan or rebuild without pushing a change, run the "Build and publish site" workflow from the repository's Actions tab.
 
 To scan pages yourself, install Node.js 22 or later and Lighthouse (`npm install --global lighthouse`), and run, for example:
 
@@ -174,6 +180,12 @@ The JSON and CSV files use the data file's field names, described in [Updating t
 `data.json` also lists each metric, with its points field, its answer field, its maximum points, and a link to its definition, and `generated`, when the file was written. The files are rebuilt every time the site is, so their URLs don't change. They're written by `scripts/export-data.js` when the site is built, and aren't stored in this repository.
 
 The landscape page's **Download CSV** button is different: it downloads only the governments that match the page's filters, with column names written for reading.
+
+### Score history
+
+Each day the site is published, a copy of its `data.json` is saved on the `lighthouse-scores` branch as `history/<date>.json`, such as `history/2026-12-07.json`. When the site is published more than once in a day, the day's file holds the last one. The Monday rescan means there's at least one file a week. Browse them at https://github.com/usdigitalresponse/procurement-software-landscape/tree/lighthouse-scores/history, or download one from a URL like https://raw.githubusercontent.com/usdigitalresponse/procurement-software-landscape/lighthouse-scores/history/2026-12-07.json.
+
+The history starts on the first publish after December 2026. Earlier scores weren't kept.
 
 ## Previewing locally
 
