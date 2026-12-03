@@ -4,7 +4,7 @@
   "site": "https://usdigitalresponse.github.io/procurement-software-landscape/",
   "methodology": "https://usdigitalresponse.github.io/procurement-software-landscape/Scoring-Metrics.html",
   "source": "https://github.com/usdigitalresponse/procurement-software-landscape",
-  "generated": "2026-12-03T23:04:22.025Z",
+  "generated": "2026-12-03T23:07:13.501Z",
   "metrics": [
     {
       "points": "G1",
@@ -898,7 +898,7 @@
       "Total": 75
     },
     {
-      "Rank": 38,
+      "Rank": 37,
       "Government": "Indiana",
       "Abbreviation": "IN",
       "Benchmark": false,
@@ -1086,7 +1086,7 @@
       "Total": 15
     },
     {
-      "Rank": 38,
+      "Rank": 37,
       "Government": "Louisiana",
       "Abbreviation": "LA",
       "Benchmark": false,
@@ -1321,7 +1321,7 @@
       "Total": 20
     },
     {
-      "Rank": 37,
+      "Rank": 40,
       "Government": "Minnesota",
       "Abbreviation": "MN",
       "Benchmark": false,
@@ -1338,9 +1338,9 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 89,
-      "Lighthouse accessibility, notices list": 91,
-      "Lighthouse measured, notices list": "2026-12-03",
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
+      "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "No",
       "Individual posting page": "Yes",
       "Contact name and email": "Yes",
@@ -1355,8 +1355,8 @@
       "N1": 10,
       "N2": 0,
       "N3": 0,
-      "N4": 4,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 0,
       "P2": 5,
       "P3": 5,
@@ -1365,7 +1365,7 @@
       "P6": 5,
       "P7": 0,
       "P8": 0,
-      "Total": 34
+      "Total": 25
     },
     {
       "Rank": 14,
@@ -1697,7 +1697,7 @@
       "Total": 69
     },
     {
-      "Rank": 41,
+      "Rank": 40,
       "Government": "New Mexico",
       "Abbreviation": "NM",
       "Benchmark": false,
@@ -1744,7 +1744,7 @@
       "Total": 25
     },
     {
-      "Rank": 41,
+      "Rank": 40,
       "Government": "New York",
       "Abbreviation": "NY",
       "Benchmark": false,
@@ -2684,7 +2684,7 @@
       "Total": 15
     },
     {
-      "Rank": 38,
+      "Rank": 37,
       "Government": "Wisconsin",
       "Abbreviation": "WI",
       "Benchmark": false,
