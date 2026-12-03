@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { exportData, ranks } = require("../scripts/export-data.js");
+const { exportRows, toCsv } = require("../assets/js/export.js");
 const { scoreRecord } = require("../assets/js/scoring.js");
 const { criteria, data } = require("./helpers.js");
 
@@ -60,6 +61,21 @@ test("data.csv matches data.json", () => {
       assert.equal(row[j], v === null || v === false ? "" : String(v), `${governments[i].Government} ${col}`);
     });
   });
+});
+
+test("ranks can read the total and benchmark from any object", () => {
+  const rows = [{ total: 70 }, { total: 90 }, { total: 70 }, { total: 10 }];
+  const rank = ranks(rows, d => d.total, () => false);
+  assert.deepEqual(rows.map(d => rank.get(d)), [2, 1, 2, 4]);
+});
+
+test("the page's Download CSV has the same rows and columns as data.csv", () => {
+  // The page passes only the governments that aren't benchmarks.
+  const all = data();
+  const page = exportRows(all.filter(r => r.Benchmark !== true), criteria);
+  const published = JSON.parse(exportData(all, criteria, SITE, NOW).json).governments.filter(g => !g.Benchmark);
+  assert.deepEqual(page.records, published);
+  assert.equal(toCsv(page.cols, page.records).split("\r\n")[0], exportData(all, criteria, SITE, NOW).csv.split("\r\n")[0]);
 });
 
 test("data.csv quotes every value and doubles quotes", () => {
