@@ -1128,8 +1128,8 @@
     'Public site URL': 'https://oklahoma.gov/omes/divisions/central-purchasing/suppliers-and-payees/supplier-portal.html'
     'Notices list URL': 'https://financials.ok.gov/psc/SOKLFP1DS/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL'
     'Sample posting URL': N/A
-    Note: 'The events checked named a contact without an email and had no description, so Contact name and email and Project summary are No (checked November 2026).'
-    'Answers checked': '2026-11-12'
+    Note: ""
+    'Answers checked': '2026-12-03'
     'Web design system in use': No
     'Data standard is published': No
     'Notices list has a direct URL': Yes
@@ -1140,8 +1140,8 @@
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
-    'Contact name and email': No
-    'Project summary': No
+    'Contact name and email': Yes
+    'Project summary': Yes
     'Data export of posting': No
     'Documents without registration': Yes
     'Lighthouse performance, posting page': ""
