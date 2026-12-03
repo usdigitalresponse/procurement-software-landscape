@@ -4,7 +4,7 @@
   "site": "https://usdigitalresponse.github.io/procurement-software-landscape/",
   "methodology": "https://usdigitalresponse.github.io/procurement-software-landscape/Scoring-Metrics.html",
   "source": "https://github.com/usdigitalresponse/procurement-software-landscape",
-  "generated": "2026-12-03T21:50:09.195Z",
+  "generated": "2026-12-03T22:04:19.378Z",
   "metrics": [
     {
       "points": "G1",
@@ -146,7 +146,7 @@
       "Total": 94
     },
     {
-      "Rank": 27,
+      "Rank": 30,
       "Government": "Alabama",
       "Abbreviation": "AL",
       "Benchmark": false,
@@ -163,34 +163,34 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 66,
-      "Lighthouse accessibility, notices list": 100,
-      "Lighthouse measured, notices list": "2026-12-03",
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
+      "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "Yes",
       "Individual posting page": "Yes",
       "Contact name and email": "No",
       "Project summary": "Yes",
       "Data export of posting": "Print",
       "Documents without registration": "Yes",
-      "Lighthouse performance, posting page": 70,
-      "Lighthouse accessibility, posting page": 100,
-      "Lighthouse measured, posting page": "2026-12-03",
+      "Lighthouse performance, posting page": "",
+      "Lighthouse accessibility, posting page": "",
+      "Lighthouse measured, posting page": "",
       "G1": 0,
       "G2": 0,
       "N1": 10,
       "N2": 0,
       "N3": 0,
-      "N4": 2,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 25,
       "P2": 5,
       "P3": 0,
       "P4": 5,
       "P5": 0,
       "P6": 5,
-      "P7": 3,
-      "P8": 5,
-      "Total": 65
+      "P7": 0,
+      "P8": 0,
+      "Total": 50
     },
     {
       "Rank": 49,
@@ -287,7 +287,7 @@
       "Total": 5
     },
     {
-      "Rank": 3,
+      "Rank": 24,
       "Government": "Arizona",
       "Abbreviation": "AZ",
       "Benchmark": false,
@@ -313,9 +313,9 @@
       "Project summary": "Yes",
       "Data export of posting": "No",
       "Documents without registration": "Yes",
-      "Lighthouse performance, posting page": 82,
-      "Lighthouse accessibility, posting page": 96,
-      "Lighthouse measured, posting page": "2026-12-03",
+      "Lighthouse performance, posting page": "",
+      "Lighthouse accessibility, posting page": "",
+      "Lighthouse measured, posting page": "",
       "G1": 0,
       "G2": 0,
       "N1": 10,
@@ -329,12 +329,12 @@
       "P4": 5,
       "P5": 0,
       "P6": 5,
-      "P7": 4,
-      "P8": 5,
-      "Total": 76
+      "P7": 0,
+      "P8": 0,
+      "Total": 67
     },
     {
-      "Rank": 19,
+      "Rank": 17,
       "Government": "Arkansas",
       "Abbreviation": "AR",
       "Benchmark": false,
@@ -381,7 +381,7 @@
       "Total": 70
     },
     {
-      "Rank": 6,
+      "Rank": 4,
       "Government": "California",
       "Abbreviation": "CA",
       "Benchmark": false,
@@ -522,7 +522,7 @@
       "Total": 76
     },
     {
-      "Rank": 19,
+      "Rank": 17,
       "Government": "Delaware",
       "Abbreviation": "DE",
       "Benchmark": false,
@@ -569,7 +569,7 @@
       "Total": 70
     },
     {
-      "Rank": 19,
+      "Rank": 17,
       "Government": "District of Columbia",
       "Abbreviation": "DC",
       "Benchmark": false,
@@ -616,7 +616,7 @@
       "Total": 70
     },
     {
-      "Rank": 16,
+      "Rank": 14,
       "Government": "Florida",
       "Abbreviation": "FL",
       "Benchmark": false,
@@ -804,7 +804,7 @@
       "Total": 79
     },
     {
-      "Rank": 33,
+      "Rank": 27,
       "Government": "Idaho",
       "Abbreviation": "ID",
       "Benchmark": false,
@@ -851,7 +851,7 @@
       "Total": 59
     },
     {
-      "Rank": 6,
+      "Rank": 4,
       "Government": "Illinois",
       "Abbreviation": "IL",
       "Benchmark": false,
@@ -992,7 +992,7 @@
       "Total": 24
     },
     {
-      "Rank": 32,
+      "Rank": 29,
       "Government": "Kansas",
       "Abbreviation": "KS",
       "Benchmark": false,
@@ -1009,9 +1009,9 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 100,
-      "Lighthouse accessibility, notices list": 98,
-      "Lighthouse measured, notices list": "2026-12-03",
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
+      "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "Yes",
       "Individual posting page": "Yes",
       "Contact name and email": "No",
@@ -1026,8 +1026,8 @@
       "N1": 10,
       "N2": 0,
       "N3": 0,
-      "N4": 5,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 25,
       "P2": 5,
       "P3": 0,
@@ -1036,7 +1036,7 @@
       "P6": 5,
       "P7": 1,
       "P8": 5,
-      "Total": 61
+      "Total": 51
     },
     {
       "Rank": 49,
@@ -1180,7 +1180,7 @@
       "Total": 15
     },
     {
-      "Rank": 3,
+      "Rank": 26,
       "Government": "Maryland",
       "Abbreviation": "MD",
       "Benchmark": false,
@@ -1197,37 +1197,37 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "Yes",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 79,
-      "Lighthouse accessibility, notices list": 100,
-      "Lighthouse measured, notices list": "2026-12-03",
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
+      "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "Yes",
       "Individual posting page": "Yes",
       "Contact name and email": "Yes",
       "Project summary": "Yes",
       "Data export of posting": "Print",
       "Documents without registration": "Yes",
-      "Lighthouse performance, posting page": 79,
-      "Lighthouse accessibility, posting page": 100,
-      "Lighthouse measured, posting page": "2026-12-03",
+      "Lighthouse performance, posting page": "",
+      "Lighthouse accessibility, posting page": "",
+      "Lighthouse measured, posting page": "",
       "G1": 0,
       "G2": 0,
       "N1": 10,
       "N2": 5,
       "N3": 0,
-      "N4": 3,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 25,
       "P2": 5,
       "P3": 5,
       "P4": 5,
       "P5": 0,
       "P6": 5,
-      "P7": 3,
-      "P8": 5,
-      "Total": 76
+      "P7": 0,
+      "P8": 0,
+      "Total": 60
     },
     {
-      "Rank": 10,
+      "Rank": 8,
       "Government": "Massachusetts",
       "Abbreviation": "MA",
       "Benchmark": false,
@@ -1368,7 +1368,7 @@
       "Total": 34
     },
     {
-      "Rank": 16,
+      "Rank": 14,
       "Government": "Mississippi",
       "Abbreviation": "MS",
       "Benchmark": false,
@@ -1509,7 +1509,7 @@
       "Total": 24
     },
     {
-      "Rank": 6,
+      "Rank": 4,
       "Government": "Nebraska",
       "Abbreviation": "NE",
       "Benchmark": false,
@@ -1556,7 +1556,7 @@
       "Total": 75
     },
     {
-      "Rank": 10,
+      "Rank": 8,
       "Government": "Nevada",
       "Abbreviation": "NV",
       "Benchmark": false,
@@ -1603,7 +1603,7 @@
       "Total": 74
     },
     {
-      "Rank": 19,
+      "Rank": 17,
       "Government": "New Hampshire",
       "Abbreviation": "NH",
       "Benchmark": false,
@@ -1650,7 +1650,7 @@
       "Total": 70
     },
     {
-      "Rank": 25,
+      "Rank": 23,
       "Government": "New Jersey",
       "Abbreviation": "NJ",
       "Benchmark": false,
@@ -1791,7 +1791,7 @@
       "Total": 25
     },
     {
-      "Rank": 15,
+      "Rank": 13,
       "Government": "North Carolina",
       "Abbreviation": "NC",
       "Benchmark": false,
@@ -1838,7 +1838,7 @@
       "Total": 73
     },
     {
-      "Rank": 25,
+      "Rank": 28,
       "Government": "North Dakota",
       "Abbreviation": "ND",
       "Benchmark": false,
@@ -1855,34 +1855,34 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 61,
-      "Lighthouse accessibility, notices list": 100,
-      "Lighthouse measured, notices list": "2026-12-03",
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
+      "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "Yes",
       "Individual posting page": "Yes",
       "Contact name and email": "Yes",
       "Project summary": "Yes",
       "Data export of posting": "No",
       "Documents without registration": "Yes",
-      "Lighthouse performance, posting page": 64,
-      "Lighthouse accessibility, posting page": 100,
-      "Lighthouse measured, posting page": "2026-12-03",
+      "Lighthouse performance, posting page": "",
+      "Lighthouse accessibility, posting page": "",
+      "Lighthouse measured, posting page": "",
       "G1": 0,
       "G2": 0,
       "N1": 10,
       "N2": 0,
       "N3": 0,
-      "N4": 2,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 25,
       "P2": 5,
       "P3": 5,
       "P4": 5,
       "P5": 0,
       "P6": 5,
-      "P7": 2,
-      "P8": 5,
-      "Total": 69
+      "P7": 0,
+      "P8": 0,
+      "Total": 55
     },
     {
       "Rank": 55,
@@ -1932,7 +1932,7 @@
       "Total": 10
     },
     {
-      "Rank": 29,
+      "Rank": 30,
       "Government": "Ohio",
       "Abbreviation": "OH",
       "Benchmark": false,
@@ -1949,34 +1949,34 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 62,
-      "Lighthouse accessibility, notices list": 100,
-      "Lighthouse measured, notices list": "2026-12-03",
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
+      "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "Yes",
       "Individual posting page": "Yes",
       "Contact name and email": "No",
       "Project summary": "Yes",
       "Data export of posting": "No",
       "Documents without registration": "Yes",
-      "Lighthouse performance, posting page": 64,
-      "Lighthouse accessibility, posting page": 100,
-      "Lighthouse measured, posting page": "2026-12-03",
+      "Lighthouse performance, posting page": "",
+      "Lighthouse accessibility, posting page": "",
+      "Lighthouse measured, posting page": "",
       "G1": 0,
       "G2": 0,
       "N1": 10,
       "N2": 0,
       "N3": 0,
-      "N4": 2,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 25,
       "P2": 5,
       "P3": 0,
       "P4": 5,
       "P5": 0,
       "P6": 5,
-      "P7": 2,
-      "P8": 5,
-      "Total": 64
+      "P7": 0,
+      "P8": 0,
+      "Total": 50
     },
     {
       "Rank": 38,
@@ -2026,7 +2026,7 @@
       "Total": 30
     },
     {
-      "Rank": 6,
+      "Rank": 4,
       "Government": "Oregon",
       "Abbreviation": "OR",
       "Benchmark": false,
@@ -2073,7 +2073,7 @@
       "Total": 75
     },
     {
-      "Rank": 10,
+      "Rank": 8,
       "Government": "Pennsylvania",
       "Abbreviation": "PA",
       "Benchmark": false,
@@ -2120,7 +2120,7 @@
       "Total": 74
     },
     {
-      "Rank": 19,
+      "Rank": 17,
       "Government": "Puerto Rico",
       "Abbreviation": "PR",
       "Benchmark": false,
@@ -2167,7 +2167,7 @@
       "Total": 70
     },
     {
-      "Rank": 10,
+      "Rank": 8,
       "Government": "Rhode Island",
       "Abbreviation": "RI",
       "Benchmark": false,
@@ -2214,7 +2214,7 @@
       "Total": 74
     },
     {
-      "Rank": 30,
+      "Rank": 32,
       "Government": "South Carolina",
       "Abbreviation": "SC",
       "Benchmark": false,
@@ -2231,37 +2231,37 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 81,
-      "Lighthouse accessibility, notices list": 100,
-      "Lighthouse measured, notices list": "2026-12-03",
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
+      "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "Yes",
       "Individual posting page": "Yes",
       "Contact name and email": "No",
       "Project summary": "No",
       "Data export of posting": "Print",
       "Documents without registration": "Yes",
-      "Lighthouse performance, posting page": 81,
-      "Lighthouse accessibility, posting page": 100,
-      "Lighthouse measured, posting page": "2026-12-03",
+      "Lighthouse performance, posting page": "",
+      "Lighthouse accessibility, posting page": "",
+      "Lighthouse measured, posting page": "",
       "G1": 0,
       "G2": 0,
       "N1": 10,
       "N2": 0,
       "N3": 0,
-      "N4": 4,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 25,
       "P2": 5,
       "P3": 0,
       "P4": 0,
       "P5": 0,
       "P6": 5,
-      "P7": 4,
-      "P8": 5,
-      "Total": 63
+      "P7": 0,
+      "P8": 0,
+      "Total": 45
     },
     {
-      "Rank": 27,
+      "Rank": 25,
       "Government": "South Dakota",
       "Abbreviation": "SD",
       "Benchmark": false,
@@ -2355,7 +2355,7 @@
       "Total": 23
     },
     {
-      "Rank": 18,
+      "Rank": 16,
       "Government": "Texas",
       "Abbreviation": "TX",
       "Benchmark": false,
@@ -2402,7 +2402,7 @@
       "Total": 71
     },
     {
-      "Rank": 19,
+      "Rank": 17,
       "Government": "US Virgin Islands",
       "Abbreviation": "VI",
       "Benchmark": false,
@@ -2449,7 +2449,7 @@
       "Total": 70
     },
     {
-      "Rank": 10,
+      "Rank": 8,
       "Government": "Utah",
       "Abbreviation": "UT",
       "Benchmark": false,
@@ -2496,7 +2496,7 @@
       "Total": 74
     },
     {
-      "Rank": 30,
+      "Rank": 32,
       "Government": "Vermont",
       "Abbreviation": "VT",
       "Benchmark": false,
@@ -2513,34 +2513,34 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 83,
-      "Lighthouse accessibility, notices list": 100,
-      "Lighthouse measured, notices list": "2026-12-03",
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
+      "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "Yes",
       "Individual posting page": "Yes",
       "Contact name and email": "No",
       "Project summary": "No",
       "Data export of posting": "Print",
       "Documents without registration": "Yes",
-      "Lighthouse performance, posting page": 81,
-      "Lighthouse accessibility, posting page": 100,
-      "Lighthouse measured, posting page": "2026-12-03",
+      "Lighthouse performance, posting page": "",
+      "Lighthouse accessibility, posting page": "",
+      "Lighthouse measured, posting page": "",
       "G1": 0,
       "G2": 0,
       "N1": 10,
       "N2": 0,
       "N3": 0,
-      "N4": 4,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 25,
       "P2": 5,
       "P3": 0,
       "P4": 0,
       "P5": 0,
       "P6": 5,
-      "P7": 4,
-      "P8": 5,
-      "Total": 63
+      "P7": 0,
+      "P8": 0,
+      "Total": 45
     },
     {
       "Rank": 34,
