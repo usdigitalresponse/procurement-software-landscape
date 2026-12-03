@@ -20,7 +20,7 @@
   }
 
   // The points a record earns on each metric, keyed by points field (G1 to P8), and
-  // their sum as Total. criteria is the CRITERIA list in index.html: each metric's
+  // their sum as Total. criteria is the CRITERIA list in assets/js/metrics.js: each metric's
   // points field (key), answer field (field), and maximum points (max).
   // A "Yes" earns the metric's full points, and any other answer earns 0.
   function scoreRecord(record, criteria) {

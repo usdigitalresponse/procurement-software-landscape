@@ -2,12 +2,12 @@
 const fs = require("fs");
 const path = require("path");
 const yaml = require("../assets/js/js-yaml.min.js");
-const { readCriteria, readMapTiles } = require("../scripts/check-data.js");
+const { CRITERIA } = require("../assets/js/metrics.js");
+const { MAP_HEX } = require("../assets/js/map-layout.js");
 
 const ROOT = path.join(__dirname, "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
-const indexHtml = read("index.html");
 const dataText = read("Procurement-Software-Landscape.yaml");
 
 module.exports = {
@@ -16,8 +16,8 @@ module.exports = {
   yaml,
   dataText,
   data: () => yaml.load(dataText),  // a fresh copy each time, so tests can change it
-  criteria: readCriteria(indexHtml),
-  mapTiles: readMapTiles(indexHtml),
+  criteria: CRITERIA,
+  mapTiles: new Set(Object.keys(MAP_HEX)),
   metricsMd: read("Scoring-Metrics.md"),
   form: yaml.load(read(".github/ISSUE_TEMPLATE/correction.yml")),
 };

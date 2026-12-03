@@ -14,6 +14,8 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 |---|---|
 | [`Procurement-Software-Landscape.yaml`](./Procurement-Software-Landscape.yaml) | The data: one record per government, with links and answers to each metric. The points are worked out from the answers. |
 | `assets/js/scoring.js` | The scoring rules, which turn a record's answers into points. The landscape page and the scripts both use it. |
+| `assets/js/metrics.js` | The list of metrics: each one's answer field, points field, maximum points, label, and heading in `Scoring-Metrics.md`. The landscape page and the scripts both use it. See [Points](#points). |
+| `assets/js/map-layout.js` | Each government's position on the landscape page's map. See [The map](#the-map). |
 | [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
 | [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `Procurement-Software-Landscape.yaml` in the browser. |
 | `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md`. |
@@ -73,15 +75,15 @@ The rules:
 - Lighthouse points for the notices list or posting page are 0 unless that page has a direct URL.
 - `Total` is the sum of the 15 points fields.
 
-To change a rule, change `assets/js/scoring.js` and the matching definition in `Scoring-Metrics.md`. To change a metric's maximum points, change its `max` in the `CRITERIA` list in `index.html`.
+To change a rule, change `assets/js/scoring.js` and the matching definition in `Scoring-Metrics.md`. To change a metric's maximum points, change its `max` in the `CRITERIA` list in `assets/js/metrics.js`.
 
-If you rename a heading in `Scoring-Metrics.md`, update the matching `anchor` value in the `CRITERIA` list in `index.html`, because the landscape page links each metric to its heading.
+If you rename a heading in `Scoring-Metrics.md`, update the matching `anchor` value in the `CRITERIA` list in `assets/js/metrics.js`, because the landscape page links each metric to its heading.
 
 ### The map
 
 The landscape page opens with a map that shows each state, DC, and territory as an equal circle, labeled with its `Abbreviation`. Benchmark sites, such as the United Kingdom, aren't on the map.
 
-- **Layout:** the circles sit on a hex grid, so each is the same distance from its neighbors. The states follow [PresentationGO's circle tile grid map of the USA](https://www.presentationgo.com/), with DC to the right and the territories near Hawaii and Florida. Each position is set in the `MAP_HEX` list in `index.html`, keyed by abbreviation, as `[x, row]`. Odd rows are shifted half a step, so their `x` values end in `.5`.
+- **Layout:** the circles sit on a hex grid, so each is the same distance from its neighbors. The states follow [PresentationGO's circle tile grid map of the USA](https://www.presentationgo.com/), with DC to the right and the territories near Hawaii and Florida. Each position is set in the `MAP_HEX` list in `assets/js/map-layout.js`, keyed by abbreviation, as `[x, row]`. Odd rows are shifted half a step, so their `x` values end in `.5`.
 - **Colors:** the map uses the USDR palette: navy, USDR Blue, and peach, getting lighter as the answer gets worse, so the order reads even without color. It opens colored by total score. Readers can choose any metric instead, with the buttons beside the map, or the dropdown on narrow screens.
   - Total score uses the same bands as the list's score bars: 75–100 navy, 50–74 blue, and 0–49 peach. In the list, low-score bars are USDR orange, because peach is too faint for a thin bar.
   - Yes-or-no metrics show Yes in navy, No and "Print only" in peach (a print button or PDF earns no points), and N/A as a white circle with a dashed outline.
@@ -90,7 +92,7 @@ The landscape page opens with a map that shows each state, DC, and territory as 
 - **Links:** a chosen metric is saved in the page address, such as `#map=P1` for the direct URL to an individual posting, so shared links open with the same coloring. Total score is the default, so it doesn't appear in the address.
 - **Selecting a circle** opens that government's details in the list.
 
-When you add a government, give it an `Abbreviation` and add a position for it to `MAP_HEX`. The [automatic checks](#automatic-checks) fail if a government other than a benchmark has no position on the map.
+When you add a government, give it an `Abbreviation` and add a position for it to `MAP_HEX` in `assets/js/map-layout.js`. The [automatic checks](#automatic-checks) fail if a government other than a benchmark has no position on the map.
 
 ### Lighthouse scores
 
@@ -151,8 +153,9 @@ Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page
 - each date is a real date in quotes, like `'2026-11-12'`, and not in the future, or `""`;
 - each answer is `Yes`, `No`, `N/A`, or `Print`, and each Lighthouse score is a whole number from 0 to 100, or `""` for not tested;
 - the records have no points fields, or, in the published copy, each points field and `Total` match what the answers earn;
-- each `anchor` in `index.html` matches a heading in `Scoring-Metrics.md`;
-- every government except a benchmark has a position on the map, in the `MAP_HEX` list in `index.html`;
+- the metric list in `assets/js/metrics.js` is complete, with no repeated keys or fields, and its maximums add up to 100;
+- each `anchor` in `assets/js/metrics.js` matches a heading in `Scoring-Metrics.md`;
+- every government except a benchmark has a position on the map, in the `MAP_HEX` list in `assets/js/map-layout.js`;
 - every metric is an option in the correction form, `.github/ISSUE_TEMPLATE/correction.yml`.
 
 If a check fails, GitHub marks the commit or pull request with a red X, and the run's details list each problem. It also warns, without failing:

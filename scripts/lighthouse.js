@@ -36,7 +36,7 @@ const path = require("path");
 const { spawnSync } = require("child_process");
 const yaml = require("../assets/js/js-yaml.min.js");
 const { scoreRecord } = require("../assets/js/scoring.js");
-const { readCriteria } = require("./check-data.js");
+const { CRITERIA } = require("../assets/js/metrics.js");
 const { isSignInRedirect } = require("./check-links.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -216,7 +216,7 @@ function merge(scoresFile, resultsFiles) {
 // record's points. Rewrites only the score and date lines of each record, and adds its
 // points lines at the end of the record, so the rest of the file, including its
 // formatting, stays as it is. A points line that's already there is rewritten in place.
-// pages is the "pages" part of the scores file; criteria is the CRITERIA list.
+// pages is the "pages" part of the scores file; criteria is the CRITERIA list in assets/js/metrics.js.
 function applyScores(text, pages, criteria) {
   const data = yaml.load(text);
 
@@ -289,7 +289,7 @@ function applyScores(text, pages, criteria) {
 
 function apply(scoresFile) {
   const { pages } = loadScores(scoresFile);
-  const criteria = readCriteria(fs.readFileSync(path.join(ROOT, "index.html"), "utf8"));
+  const criteria = CRITERIA;
   const text = fs.readFileSync(DATA_FILE, "utf8");
   fs.writeFileSync(DATA_FILE, applyScores(text, pages, criteria));
   const records = yaml.load(text).length;

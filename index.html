@@ -344,29 +344,15 @@
 
 <script src="assets/js/js-yaml.min.js"></script>
 <script src="assets/js/scoring.js"></script>
+<script src="assets/js/metrics.js"></script>
+<script src="assets/js/map-layout.js"></script>
 <script>
 const DATA_URL = "Procurement-Software-Landscape.yaml";
 
-// The metrics. Each answer field in the YAML earns points, worked out by
-// assets/js/scoring.js under the points field name (key): G = General, N = Notices
-// list, P = Individual posting.
-const CRITERIA = [
-  { group: "general", key: "G1", max: 5,  label: "Uses web design system", field: "Web design system in use", anchor: "web-design-system-in-use-5-pts" },
-  { group: "general", key: "G2", max: 5,  label: "Published data standard", field: "Data standard is published", anchor: "data-standard-is-published-5-pts" },
-  { group: "notice",  key: "N1", max: 10, label: "Direct URL to notices list", field: "Notices list has a direct URL", anchor: "solicitation-posting-notices-list-has-a-direct-url-10-pts" },
-  { group: "notice",  key: "N2", max: 5,  label: "Includes local listings", field: "Includes local listings", anchor: "includes-local-listings-5-pts" },
-  { group: "notice",  key: "N3", max: 5,  label: "Data export of notices list", field: "Data export of notices list", anchor: "data-export-of-notices-list-5-pts" },
-  { group: "notice",  key: "N4", max: 5,  label: "Lighthouse performance", field: "Lighthouse performance, notices list", anchor: "lighthouse-performance-for-the-notices-list-5-pts" },
-  { group: "notice",  key: "N5", max: 5,  label: "Lighthouse accessibility", field: "Lighthouse accessibility, notices list", anchor: "lighthouse-accessibility-for-the-notices-list-5-pts" },
-  { group: "posting", key: "P1", max: 25, label: "Direct URL to individual posting", field: "Direct URL to an individual posting", anchor: "direct-url-to-an-individual-posting-25-pts" },
-  { group: "posting", key: "P2", max: 5,  label: "Individual posting page", field: "Individual posting page", anchor: "individual-posting-page-5-pts" },
-  { group: "posting", key: "P3", max: 5,  label: "Contact name and email", field: "Contact name and email", anchor: "contact-name-and-email-5-pts" },
-  { group: "posting", key: "P4", max: 5,  label: "Project summary", field: "Project summary", anchor: "project-summary-5-pts" },
-  { group: "posting", key: "P5", max: 5,  label: "Data export of posting", field: "Data export of posting", anchor: "data-export-of-posting-5-pts" },
-  { group: "posting", key: "P6", max: 5,  label: "Documents without registration", field: "Documents without registration", anchor: "documents-without-registration-5-pts" },
-  { group: "posting", key: "P7", max: 5,  label: "Lighthouse performance", field: "Lighthouse performance, posting page", anchor: "lighthouse-performance-for-the-posting-page-5-pts" },
-  { group: "posting", key: "P8", max: 5,  label: "Lighthouse accessibility", field: "Lighthouse accessibility, posting page", anchor: "lighthouse-accessibility-for-the-posting-page-5-pts" },
-];
+// The metrics, from assets/js/metrics.js. Each answer field in the YAML earns points,
+// worked out by assets/js/scoring.js under the points field name (key): G = General,
+// N = Notices list, P = Individual posting.
+const { CRITERIA } = metrics;
 const METRICS_URL = "Scoring-Metrics.html";
 // The correction form (.github/ISSUE_TEMPLATE/correction.yml), with the government filled in.
 const correctionUrl = state => "https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?" +
@@ -573,30 +559,9 @@ function stats() {
   ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
 }
 
-// Map: one equal circle per government on a hex grid, so every circle is the same
-// distance from its neighbors. Each entry is keyed by the record's Abbreviation and gives
-// [x, row]: odd rows are shifted half a step, so their x values end in .5. The states follow PresentationGO's circle
-// tile grid map of the USA; the territories are added near Hawaii and Florida.
-const MAP_HEX = {
-  AK: [0, 0], ME: [11, 0],
-  VT: [9.5, 1], NH: [10.5, 1],
-  WA: [1, 2], MT: [2, 2], ND: [3, 2], MN: [4, 2],
-  WI: [5, 2], MI: [7, 2], NY: [9, 2], MA: [10, 2],
-  RI: [11, 2],
-  ID: [1.5, 3], WY: [2.5, 3], SD: [3.5, 3], IA: [4.5, 3],
-  IL: [5.5, 3], IN: [6.5, 3], OH: [7.5, 3], PA: [8.5, 3],
-  NJ: [9.5, 3], CT: [10.5, 3],
-  OR: [1, 4], NV: [2, 4], CO: [3, 4], NE: [4, 4], MO: [5, 4],
-  KY: [6, 4], WV: [7, 4], MD: [8, 4], DE: [9, 4],
-  CA: [1.5, 5], AZ: [2.5, 5], UT: [3.5, 5], KS: [4.5, 5],
-  AR: [5.5, 5], TN: [6.5, 5], VA: [7.5, 5], NC: [8.5, 5],
-  DC: [11.5, 5],
-  NM: [3, 6], OK: [4, 6], LA: [5, 6], MS: [6, 6],
-  AL: [7, 6], SC: [8, 6],
-  MP: [-.5, 7], TX: [3.5, 7], GA: [7.5, 7],
-  GU: [-1, 8], HI: [0, 8], FL: [8, 8],
-  AS: [-.5, 9], PR: [9.5, 9], VI: [10.5, 9],
-};
+// Map: one equal circle per government on a hex grid. Each government's position is in
+// assets/js/map-layout.js, keyed by its Abbreviation, as [x, row].
+const { MAP_HEX } = mapLayout;
 const HEX_ROW = Math.sqrt(3) / 2;  // row spacing that makes every neighbor equidistant
 
 function map() {

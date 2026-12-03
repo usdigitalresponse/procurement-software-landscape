@@ -45,7 +45,7 @@ The data is in [`Procurement-Software-Landscape.yaml`](./Procurement-Software-La
 - Change only the answers. The points and totals are worked out from them, so there are no points fields to update.
 - Set `Answers checked` to the date you checked, in quotes, like `'2026-11-12'`.
 - Don't edit the Lighthouse scores or the `Lighthouse measured` dates by hand. They're replaced each time the site is built. The exception is a new record: give each Lighthouse score 0, and each `Lighthouse measured` date `""`.
-- When you add a government, give it an `Abbreviation` and a position on the map in the `MAP_HEX` list in `index.html`.
+- When you add a government, give it an `Abbreviation` and a position on the map in the `MAP_HEX` list in [`assets/js/map-layout.js`](./assets/js/map-layout.js).
 
 To make the change, either edit the file on GitHub, which creates a fork and a pull request for you, or work on a branch on your own computer.
 
@@ -62,7 +62,7 @@ The same checks run automatically on every pull request. If they find a problem,
 The site is a single page, [`index.html`](./index.html), which reads the data file in the browser. The scoring metrics page is [`Scoring-Metrics.md`](./Scoring-Metrics.md), rendered by GitHub Pages with [`_layouts/default.html`](./_layouts/default.html). The scripts in [`scripts/`](./scripts) check the data, collect Lighthouse scores, and check links. The [README](./README.md) explains each of them.
 
 - **Preview the site** with any static file server, such as `python -m http.server 8000`, and open http://localhost:8000/. The page can't load its data when opened as a file.
-- **Keep the metric list in step.** If you rename a heading in `Scoring-Metrics.md`, update its `anchor` in the `CRITERIA` list in `index.html`. If you add, remove, or rename a metric, also update the list of metrics in the [correction form](./.github/ISSUE_TEMPLATE/correction.yml). The data checks catch all of these.
+- **Keep the metric list in step.** If you rename a heading in `Scoring-Metrics.md`, update its `anchor` in the `CRITERIA` list in [`assets/js/metrics.js`](./assets/js/metrics.js). If you add, remove, or rename a metric, also update the list of metrics in the [correction form](./.github/ISSUE_TEMPLATE/correction.yml). The data checks catch all of these.
 - **Test your change.** The tests in [`tests/`](./tests) cover the scoring rules and the scripts. Run them with `node --test` from the repository folder, and add or update a test for what you changed. Every pull request also runs the tests and tries the site build, so a change that would stop the site from being published shows up as a red X before it's merged.
 - **Check accessibility.** The landscape scores other sites on accessibility, so it should do well itself. Test new controls with a keyboard, and run Lighthouse on your local preview.
 
