@@ -540,7 +540,7 @@
     'Public site URL': 'https://smartweb.ks.gov/'
     'Notices list URL': N/A
     'Sample posting URL': N/A
-    Note: 'Each event names a contact, with their email under a button beside the name that shows it on hover. Most events checked had no description, so Project summary is No. Links to the notices list and to individual events don''t open them directly: without a session, they go to a sign-in error page (checked December 2026).'
+    Note: 'Most events checked had no description, so Project summary is No. Links to the notices list and to individual events don''t open them directly: without a session, they go to a sign-in error page (checked December 2026).'
     'Answers checked': '2026-12-03'
     'Web design system in use': No
     'Data standard is published': No
