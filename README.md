@@ -16,6 +16,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `assets/js/scoring.js` | The scoring rules, which turn a record's answers into points. The landscape page and the scripts both use it. |
 | `assets/js/metrics.js` | The list of metrics: each one's answer field, points field, maximum points, label, and heading in `Scoring-Metrics.md`. The landscape page and the scripts both use it. See [Points](#points). |
 | `assets/js/map-layout.js` | Each government's position on the landscape page's map. See [The map](#the-map). |
+| `assets/js/export.js` | Ranks the governments and writes the rows of `data.json` and `data.csv`. The build and the landscape page's Download CSV button both use it. See [Using the data](#using-the-data). |
 | [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
 | [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `Procurement-Software-Landscape.yaml` in the browser. |
 | `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md`. |
@@ -187,7 +188,7 @@ The JSON and CSV files use the data file's field names, described in [Updating t
 
 `data.json` also lists each metric, with its points field, its answer field, its maximum points, and a link to its definition, and `generated`, when the file was written. The files are rebuilt every time the site is, so their URLs don't change. They're written by `scripts/export-data.js` when the site is built, and aren't stored in this repository.
 
-The landscape page's **Download CSV** button is different: it downloads only the governments that match the page's filters, with column names written for reading.
+The landscape page's **Download CSV** button downloads the same columns, in the same format, but only for the governments that match the page's filters, and without benchmark sites. Both use `assets/js/export.js`, so they always match.
 
 ### Score history
 

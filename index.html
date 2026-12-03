@@ -344,6 +344,7 @@
 
 <script src="assets/js/js-yaml.min.js"></script>
 <script src="assets/js/scoring.js"></script>
+<script src="assets/js/export.js"></script>
 <script src="assets/js/metrics.js"></script>
 <script src="assets/js/map-layout.js"></script>
 <script>
@@ -670,15 +671,12 @@ function methodology() {
     `<p>Lighthouse criteria award points on a sliding scale based on the page's Lighthouse score. See the <a href="${METRICS_URL}">full scoring metrics</a> for what each criterion means and why it matters.</p>`;
 }
 
+// Downloads the governments that match the filters, with the same columns and format as
+// the published data.csv, from assets/js/export.js. Benchmark sites aren't included.
 function toCsv() {
-  const cols = ["Rank", "Government", "Abbreviation", "System name", "System type", "Vendor", "Public site URL", "Notices list URL", "Sample posting URL",
-    ...CRITERIA.map(c => c.field), ...CRITERIA.map(c => `${GROUPS[c.group]}: ${c.label} (pts)`), "Total",
-    "Answers checked", ...LIGHTHOUSE_PAGES.map(p => p.measured), "Notes"];
-  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const lines = filtered().map(d => [d.rank, d.state, d.abbr, d.name, d.type, d.vendor, d.raw["Public site URL"], d.raw["Notices list URL"], d.raw["Sample posting URL"],
-    ...CRITERIA.map(c => d.raw[c.field]), ...CRITERIA.map(c => d.points[c.key]), d.total,
-    d.raw["Answers checked"], ...LIGHTHOUSE_PAGES.map(p => d.raw[p.measured]), d.notes.join("; ")].map(q).join(","));
-  const blob = new Blob([[cols.map(q).join(","), ...lines].join("\r\n")], { type: "text/csv" });
+  const shown = new Set(filtered());
+  const { cols, records } = dataExport.exportRows(rows.map(d => d.raw), CRITERIA);
+  const blob = new Blob([dataExport.toCsv(cols, records.filter((r, i) => shown.has(rows[i])))], { type: "text/csv" });
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "procurement-software-landscape.csv" });
   a.click();
   URL.revokeObjectURL(a.href);
@@ -734,9 +732,10 @@ async function init() {
     $("#main").innerHTML = `<div class="error" role="alert"><strong>Could not load the landscape.</strong> ${esc(e.message)}</div>`;
     return;
   }
-  // Competition ranking: ties share a rank.
-  const byTotal = [...rows].sort((a, b) => b.total - a.total);
-  byTotal.forEach((d, i) => d.rank = i && d.total === byTotal[i - 1].total ? byTotal[i - 1].rank : i + 1);
+  // Competition ranking, as in data.json and data.csv: ties share a rank. Benchmark
+  // sites are already left out of rows.
+  const rank = dataExport.ranks(rows, d => d.total, () => false);
+  rows.forEach(d => d.rank = rank.get(d));
 
   fillChecks("type-list", rows.flatMap(d => d.type.split(/,\s*/)));
   fillChecks("vendor-list", rows.flatMap(d => d.vendor.split(/;\s*/)));

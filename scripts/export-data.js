@@ -13,36 +13,17 @@
 // and the points (G1 to P8) and Total, worked out from the answers by
 // assets/js/scoring.js. Benchmark sites, such as the United Kingdom, are included with
 // "Benchmark" set to true and no rank, so they're easy to leave out.
+//
+// The rows, ranks, and CSV come from assets/js/export.js, which the landscape page's
+// Download CSV button also uses.
 
-const { scoreRecord } = require("../assets/js/scoring.js");
+const { exportRows, toCsv, ranks, columns } = require("../assets/js/export.js");
 
 const DEFAULT_SITE = "https://usdigitalresponse.github.io/procurement-software-landscape/";
 
-// Competition ranking by total score, as on the site: ties share a rank, and benchmark
-// sites aren't ranked.
-function ranks(data) {
-  const ranked = data.filter(r => r.Benchmark !== true).sort((a, b) => b.Total - a.Total);
-  const rank = new Map();
-  ranked.forEach((r, i) => rank.set(r, i && r.Total === ranked[i - 1].Total ? rank.get(ranked[i - 1]) : i + 1));
-  return rank;
-}
-
-// The columns, in the data file's order, with Rank first and Benchmark after Abbreviation.
-function columns(data) {
-  const seen = [];
-  for (const r of data) for (const k of Object.keys(r)) if (!seen.includes(k) && k !== "Benchmark") seen.push(k);
-  seen.splice(seen.indexOf("Abbreviation") + 1, 0, "Benchmark");
-  return ["Rank", ...seen];
-}
-
 function exportData(data, criteria, siteUrl = DEFAULT_SITE, now = new Date()) {
   const site = siteUrl.endsWith("/") ? siteUrl : siteUrl + "/";
-  // The points come after the record's other fields, in metric order.
-  data = data.map(r => ({ ...r, ...scoreRecord(r, criteria) }));
-  const rank = ranks(data);
-  const cols = columns(data);
-  const records = data.map(r => Object.fromEntries(cols.map(c =>
-    [c, c === "Rank" ? rank.get(r) ?? null : c === "Benchmark" ? r.Benchmark === true : r[c] ?? null])));
+  const { cols, records } = exportRows(data, criteria);
 
   const json = {
     name: "Procurement Software Landscape",
@@ -55,12 +36,7 @@ function exportData(data, criteria, siteUrl = DEFAULT_SITE, now = new Date()) {
     governments: records,
   };
 
-  // RFC 4180: every value quoted, quotes doubled, CRLF line endings. Missing values and
-  // false are left empty.
-  const cell = v => `"${String(v === null || v === undefined || v === false ? "" : v).replace(/"/g, '""')}"`;
-  const csv = [cols, ...records.map(r => cols.map(c => r[c]))].map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
-
-  return { json: JSON.stringify(json, null, 2) + "\n", csv };
+  return { json: JSON.stringify(json, null, 2) + "\n", csv: toCsv(cols, records) };
 }
 
 function main() {
