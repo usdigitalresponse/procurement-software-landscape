@@ -433,9 +433,11 @@ function datesHtml(r) {
 function postingClosesHtml(r) {
   const closes = String(r["Sample posting closes"] || "");
   if (!fmtDate(closes) || !isUrl(r["Sample posting URL"])) return "";
-  return pageLogic.postingClosed(closes)
-    ? `<dd class="hint">Closed on ${fmtDate(closes)}, so the link may no longer work.</dd>`
-    : `<dd class="hint">Open until ${fmtDate(closes)}.</dd>`;
+  if (pageLogic.postingClosed(closes)) {
+    const stays = r["Closed postings stay public"] === "Yes";
+    return `<dd class="hint">Closed on ${fmtDate(closes)}${stays ? "" : ", so the link may no longer work"}.</dd>`;
+  }
+  return `<dd class="hint">Open until ${fmtDate(closes)}.</dd>`;
 }
 const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in" };
 

@@ -46,7 +46,7 @@ Edit `Procurement-Software-Landscape.yaml` directly. Each record has these kinds
 - **Dates:** `Answers checked` is the date a person last checked the record's yes-or-no answers, as a quoted date like `'2026-11-12'`, or `""` when it isn't known. Update it whenever you check a record's answers, even if none of them change. `Lighthouse measured, notices list` and `Lighthouse measured, posting page` are filled in when the site is built; see [Lighthouse scores](#lighthouse-scores). In a new record, use `""` for both. The site shows these dates in each entry's details, with a note on what each one covers.
 - **Benchmark:** `Benchmark: true` marks a site scored for comparison only, such as the United Kingdom. Benchmark sites appear in their own section and are left out of the rankings, the summary figures, the filters, and the CSV download. Leave the field out for every other record.
 - **Links:** `Public site URL`, `Notices list URL`, and `Sample posting URL`. Use `N/A` when there is none.
-- **Sample posting closes:** the date the sample posting closes, as a quoted date like `'2027-02-04'`, or `""` when it isn't known or there's no sample posting. It can be in the future. Many sites take a posting down, or put it behind a sign-in or an error, once it closes, and some do it without the link breaking. Once the date has passed, the [data check](#automatic-checks) warns, and the site notes it in the entry's details, so the link can be replaced with an open posting. When you replace the link, update the date too.
+- **Sample posting closes:** the date the sample posting closes, as a quoted date like `'2027-02-04'`, or `""` when it isn't known or there's no sample posting. It can be in the future. Many sites take a posting down, or put it behind a sign-in or an error, once it closes, and some do it without the link breaking. Once the date has passed, the site notes it in the entry's details. Unless `Closed postings stay public` is `Yes`, the [data check](#automatic-checks) also warns, so the link can be replaced with an open posting. When you replace the link, update the date too.
 - **Closed postings stay public:** `Yes` if a posting's page stays public after it closes, `No` if it's taken down or needs a sign-in, or `""` when it hasn't been checked. It isn't scored yet, so the answers can be filled in before deciding its points. The site shows it in each entry's details.
 - **Answers:** one field per metric, named for the metric, such as `Contact name and email: Yes`, or a Lighthouse score from 0 to 100, or `""` when the page hasn't been tested. Lighthouse scores are collected automatically when the site is built; see [Lighthouse scores](#lighthouse-scores).
 ### Points
@@ -169,7 +169,7 @@ If a check fails, GitHub marks the commit or pull request with a red X, and the 
 
 - when a direct URL answer is `Yes` but the record has no link for that page;
 - when a record's `Answers checked` date is `""`, or more than a year ago, so the answers are due for a recheck. Each site's details on the landscape page also note answers checked over a year ago;
-- when a record's `Sample posting closes` date has passed, so the sample posting is due for replacing.
+- when a record's `Sample posting closes` date has passed and its closed postings don't stay public, so the sample posting is due for replacing.
 
 To run the checks and the tests yourself, install [Node.js](https://nodejs.org/) 22 or later and run these from the repository folder:
 
