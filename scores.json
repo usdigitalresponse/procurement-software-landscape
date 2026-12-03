@@ -1,0 +1,668 @@
+{
+  "pages": {
+    "https://www.find-tender.service.gov.uk/search/opportunities": {
+      "performance": 100,
+      "accessibility": 93,
+      "finalUrl": "https://www.find-tender.service.gov.uk/search/opportunities",
+      "measured": "2026-12-03T07:47:27.678Z",
+      "checked": "2026-12-03T07:47:27.678Z",
+      "error": null
+    },
+    "https://contracts.ocp.dc.gov/solicitations/search": {
+      "performance": 74,
+      "accessibility": 89,
+      "finalUrl": "https://contracts.ocp.dc.gov/solicitations/search",
+      "measured": "2026-12-03T07:48:08.422Z",
+      "checked": "2026-12-03T07:48:08.422Z",
+      "error": null
+    },
+    "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=DASIowa": {
+      "performance": 97,
+      "accessibility": 87,
+      "finalUrl": "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=DASIowa",
+      "measured": "2026-12-03T07:48:50.616Z",
+      "checked": "2026-12-03T07:48:50.616Z",
+      "error": null
+    },
+    "https://das.nebraska.gov/materiel/purchasing/124528%20ON/124528%20ON.html": {
+      "performance": 94,
+      "accessibility": 98,
+      "finalUrl": "https://das.nebraska.gov/materiel/purchasing/124528%20ON/124528%20ON.html",
+      "measured": "2026-12-03T07:49:27.766Z",
+      "checked": "2026-12-03T07:49:27.766Z",
+      "error": null
+    },
+    "https://ohiobuys.ohio.gov/page.aspx/en/rfp/request_browse_public": {
+      "performance": 62,
+      "accessibility": 100,
+      "finalUrl": "https://ohiobuys.ohio.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:50:23.171Z",
+      "checked": "2026-12-03T07:50:23.171Z",
+      "error": null
+    },
+    "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/19882": {
+      "performance": 94,
+      "accessibility": 95,
+      "finalUrl": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/19882",
+      "measured": "2026-12-03T07:51:04.151Z",
+      "checked": "2026-12-03T07:51:04.151Z",
+      "error": null
+    },
+    "https://caleprocure.ca.gov/event/3860/0000039630": {
+      "performance": 76,
+      "accessibility": 94,
+      "finalUrl": "https://caleprocure.ca.gov/event/3860/0000039630",
+      "measured": "2026-12-03T07:47:55.089Z",
+      "checked": "2026-12-03T07:47:55.089Z",
+      "error": null
+    },
+    "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiOpenForBid?navigation=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%29.OpenEventsNav&csk.SupplierGroup=LUMA": {
+      "performance": 64,
+      "accessibility": 97,
+      "finalUrl": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiOpenForBid?navigation=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%29.OpenEventsNav&csk.SupplierGroup=LUMA",
+      "measured": "2026-12-03T07:49:03.061Z",
+      "checked": "2026-12-03T07:49:03.061Z",
+      "error": null
+    },
+    "https://www.ms.gov/dfa/contract_bid_search/Bid": {
+      "performance": 96,
+      "accessibility": 88,
+      "finalUrl": "https://www.ms.gov/dfa/contract_bid_search/Bid",
+      "measured": "2026-12-03T07:49:39.270Z",
+      "checked": "2026-12-03T07:49:39.270Z",
+      "error": null
+    },
+    "https://evp.nc.gov/solicitations/?status=0": {
+      "performance": 54,
+      "accessibility": 99,
+      "finalUrl": "https://evp.nc.gov/solicitations/?status=0",
+      "measured": "2026-12-03T07:50:21.809Z",
+      "checked": "2026-12-03T07:50:21.809Z",
+      "error": null
+    },
+    "https://ridop.ri.gov/vendors/bidding-opportunities": {
+      "performance": 100,
+      "accessibility": 95,
+      "finalUrl": "https://ridop.ri.gov/vendors/bidding-opportunities",
+      "measured": "2026-12-03T07:51:14.067Z",
+      "checked": "2026-12-03T07:51:14.067Z",
+      "error": null
+    },
+    "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bpm/process_manage_extranet/942": {
+      "performance": 81,
+      "accessibility": 100,
+      "finalUrl": "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:51:51.716Z",
+      "checked": "2026-12-03T07:51:51.716Z",
+      "error": null
+    },
+    "https://portal.ct.gov/das/ctsource/bidboard?language=en_US": {
+      "performance": 67,
+      "accessibility": 100,
+      "finalUrl": "https://portal.ct.gov/das/ctsource/bidboard?language=en_US",
+      "measured": "2026-12-03T07:48:20.330Z",
+      "checked": "2026-12-03T07:48:20.330Z",
+      "error": null
+    },
+    "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%28230,1301%29.XiSupplierPortalSummary?action=_open&navigation=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%29.OpenEventsNav&fromlist=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=LUMA&sortOrderName=SourcingEvent.ByCompany&previousDisabled=true&fk=SourcingEvent%5BByCompany%5D%28190,1418%7CNotificationStatus%3D2%29&firstDisabled=true&hasPrevious=false&pageSize=10&hasNext=true&isAscending=true&lk=SourcingEvent%5BByCompany%5D%28270,1411%7CNotificationStatus%3D2%29&pk=SourcingEvent%5BByCompany%5D%28230,1301%7CNotificationStatus%3D2%29&selectedPanel=Lines": {
+      "performance": 67,
+      "accessibility": 93,
+      "finalUrl": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%28230,1301%29.XiSupplierPortalSummary?action=_open&navigation=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%29.OpenEventsNav&fromlist=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=LUMA&sortOrderName=SourcingEvent.ByCompany&previousDisabled=true&fk=SourcingEvent%5BByCompany%5D%28190,1418%7CNotificationStatus%3D2%29&firstDisabled=true&hasPrevious=false&pageSize=10&hasNext=true&isAscending=true&lk=SourcingEvent%5BByCompany%5D%28270,1411%7CNotificationStatus%3D2%29&pk=SourcingEvent%5BByCompany%5D%28230,1301%7CNotificationStatus%3D2%29&selectedPanel=Lines",
+      "measured": "2026-12-03T07:49:24.165Z",
+      "checked": "2026-12-03T07:49:24.165Z",
+      "error": null
+    },
+    "https://www.ms.gov/dfa/contract_bid_search/Bid/Details/45855?AppId=1": {
+      "performance": 97,
+      "accessibility": 74,
+      "finalUrl": "https://www.ms.gov/dfa/contract_bid_search/Bid/Details/45855?AppId=1",
+      "measured": "2026-12-03T07:49:59.639Z",
+      "checked": "2026-12-03T07:49:59.639Z",
+      "error": null
+    },
+    "https://evp.nc.gov/solicitations/details/?id=1290880c-067b-f111-ab0e-001dd80db495": {
+      "performance": 69,
+      "accessibility": 94,
+      "finalUrl": "https://evp.nc.gov/solicitations/details/?id=1290880c-067b-f111-ab0e-001dd80db495",
+      "measured": "2026-12-03T07:50:50.599Z",
+      "checked": "2026-12-03T07:50:50.599Z",
+      "error": null
+    },
+    "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/146282?customerid=46": {
+      "performance": 88,
+      "accessibility": 96,
+      "finalUrl": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/146282?customerid=46",
+      "measured": "2026-12-03T07:51:29.418Z",
+      "checked": "2026-12-03T07:51:29.418Z",
+      "error": null
+    },
+    "https://mvendor.cgieva.com/Vendor/public/AllOpportunities.jsp": {
+      "performance": 83,
+      "accessibility": 75,
+      "finalUrl": "https://mvendor.cgieva.com/Vendor/public/AllOpportunities.jsp",
+      "measured": "2026-12-03T07:52:06.694Z",
+      "checked": "2026-12-03T07:52:06.694Z",
+      "error": null
+    },
+    "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/145825?customerid=51": {
+      "performance": 86,
+      "accessibility": 96,
+      "finalUrl": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/145825?customerid=51",
+      "measured": "2026-12-03T07:47:27.800Z",
+      "checked": "2026-12-03T07:47:27.800Z",
+      "error": null
+    },
+    "https://www.bidbuy.illinois.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true": {
+      "performance": 91,
+      "accessibility": 100,
+      "finalUrl": "https://www.bidbuy.illinois.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+      "measured": "2026-12-03T07:48:16.839Z",
+      "checked": "2026-12-03T07:48:16.839Z",
+      "error": null
+    },
+    "https://ewqg.fa.us8.oraclecloud.com/fscmUI/redwood/negotiation-abstracts/view/abstractlisting?prcBuId=300000005255687": {
+      "performance": 17,
+      "accessibility": 93,
+      "finalUrl": "https://ewqg.fa.us8.oraclecloud.com/fscmUI/redwood/negotiation-abstracts/view/abstractlisting?prcBuId=300000005255687",
+      "measured": "2026-12-03T07:49:40.503Z",
+      "checked": "2026-12-03T07:49:40.503Z",
+      "error": null
+    },
+    "https://public.ndbuys.nd.gov/page.aspx/en/rfp/request_browse_public": {
+      "performance": 61,
+      "accessibility": 100,
+      "finalUrl": "https://public.ndbuys.nd.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:50:35.435Z",
+      "checked": "2026-12-03T07:50:35.435Z",
+      "error": null
+    },
+    "https://scpro.sc.gov/page.aspx/en/rfp/request_browse_public": {
+      "performance": 81,
+      "accessibility": 100,
+      "finalUrl": "https://scpro.sc.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:51:17.217Z",
+      "checked": "2026-12-03T07:51:17.217Z",
+      "error": null
+    },
+    "https://pr-webs-vendor.des.wa.gov/BidCalendar.aspx": {
+      "performance": 90,
+      "accessibility": 50,
+      "finalUrl": "https://pr-webs-vendor.des.wa.gov/BidCalendar.aspx",
+      "measured": "2026-12-03T07:52:18.968Z",
+      "checked": "2026-12-03T07:52:18.968Z",
+      "error": null
+    },
+    "https://mmp.delaware.gov/Bids/": {
+      "performance": 79,
+      "accessibility": 88,
+      "finalUrl": "https://mmp.delaware.gov/Bids/",
+      "measured": "2026-12-03T07:47:51.830Z",
+      "checked": "2026-12-03T07:47:51.830Z",
+      "error": null
+    },
+    "https://www.bidbuy.illinois.gov/bso/external/bidDetail.sda?docId=26-551HDA-FINAN-B-53072&external=true&parentUrl=close": {
+      "performance": 94,
+      "accessibility": 94,
+      "finalUrl": "https://www.bidbuy.illinois.gov/bso/external/bidDetail.sda?docId=26-551HDA-FINAN-B-53072&external=true&parentUrl=close",
+      "measured": "2026-12-03T07:48:34.202Z",
+      "checked": "2026-12-03T07:48:34.202Z",
+      "error": null
+    },
+    "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=StateOfMontana": {
+      "performance": 94,
+      "accessibility": 87,
+      "finalUrl": "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=StateOfMontana",
+      "measured": "2026-12-03T07:49:15.523Z",
+      "checked": "2026-12-03T07:49:15.523Z",
+      "error": null
+    },
+    "https://public.ndbuys.nd.gov/page.aspx/en/bpm/process_manage_extranet/3545": {
+      "performance": 64,
+      "accessibility": 100,
+      "finalUrl": "https://public.ndbuys.nd.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:50:09.018Z",
+      "checked": "2026-12-03T07:50:09.018Z",
+      "error": null
+    },
+    "https://scpro.sc.gov/page.aspx/en/bpm/process_manage_extranet/30": {
+      "performance": 81,
+      "accessibility": 100,
+      "finalUrl": "https://scpro.sc.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:50:53.337Z",
+      "checked": "2026-12-03T07:50:53.337Z",
+      "error": null
+    },
+    "https://esupplier.wi.gov/psp/esupplier/SUPPLIER/ERP/c/WI_SS_BIDDER_FLU.WI_SS_BDR_BIDS_FLU.GBL": {
+      "checked": "2026-12-03T07:57:51.364Z",
+      "error": "Runtime error encountered: The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+    },
+    "https://mmp.delaware.gov/Bids/Details/9246": {
+      "performance": 79,
+      "accessibility": 100,
+      "finalUrl": "https://mmp.delaware.gov/Bids/Details/9246",
+      "measured": "2026-12-03T07:47:35.369Z",
+      "checked": "2026-12-03T07:47:35.369Z",
+      "error": null
+    },
+    "https://www.in.gov/idoa/procurement/current-business-opportunities/": {
+      "performance": 93,
+      "accessibility": 100,
+      "finalUrl": "https://www.in.gov/idoa/procurement/current-business-opportunities/",
+      "measured": "2026-12-03T07:48:19.623Z",
+      "checked": "2026-12-03T07:48:19.623Z",
+      "error": null
+    },
+    "https://das.nebraska.gov/materiel/bid-opportunities.html#current-bid-opportunities": {
+      "performance": 91,
+      "accessibility": 91,
+      "finalUrl": "https://das.nebraska.gov/materiel/bid-opportunities.html#current-bid-opportunities",
+      "measured": "2026-12-03T07:48:58.150Z",
+      "checked": "2026-12-03T07:48:58.150Z",
+      "error": null
+    },
+    "https://selfservice.dof.gov.mp/vss/Vendors/VBids/SearchResults.aspx": {
+      "performance": 73,
+      "accessibility": 100,
+      "finalUrl": "https://selfservice.dof.gov.mp/vss/Vendors/VBids/Default.aspx",
+      "measured": "2026-12-03T07:49:40.612Z",
+      "checked": "2026-12-03T07:49:40.612Z",
+      "error": null
+    },
+    "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/events": {
+      "performance": 93,
+      "accessibility": 94,
+      "finalUrl": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/events",
+      "measured": "2026-12-03T07:50:20.477Z",
+      "checked": "2026-12-03T07:50:20.477Z",
+      "error": null
+    },
+    "https://www.publicpurchase.com/gems/wyominggsd,wy/buyer/public/publicInfo": {
+      "performance": 100,
+      "accessibility": 48,
+      "finalUrl": "https://www.publicpurchase.com/gems/wyominggsd,wy/buyer/public/publicInfo",
+      "measured": "2026-12-03T07:50:54.094Z",
+      "checked": "2026-12-03T07:50:54.094Z",
+      "error": null
+    },
+    "https://www.find-tender.service.gov.uk/Notice/071922-2026": {
+      "performance": 80,
+      "accessibility": 98,
+      "finalUrl": "https://www.find-tender.service.gov.uk/Notice/071922-2026",
+      "measured": "2026-12-03T07:47:32.778Z",
+      "checked": "2026-12-03T07:47:32.778Z",
+      "error": null
+    },
+    "https://contracts.ocp.dc.gov/solicitations/details?id=DCKA-2026-B-0073": {
+      "performance": 73,
+      "accessibility": 94,
+      "finalUrl": "https://contracts.ocp.dc.gov/solicitations/details?id=DCKA-2026-B-0073",
+      "measured": "2026-12-03T07:48:07.389Z",
+      "checked": "2026-12-03T07:48:07.389Z",
+      "error": null
+    },
+    "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL?&": {
+      "performance": 100,
+      "accessibility": 98,
+      "finalUrl": "https://supplier.sok.ks.gov/psc/sokfsprdsup/?cmd=login&errorPg=ckreq&languageCd=ENG",
+      "measured": "2026-12-03T07:48:38.445Z",
+      "checked": "2026-12-03T07:48:38.445Z",
+      "error": null
+    },
+    "https://nevadaepro.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true": {
+      "performance": 87,
+      "accessibility": 100,
+      "finalUrl": "https://nevadaepro.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+      "measured": "2026-12-03T07:49:23.024Z",
+      "checked": "2026-12-03T07:49:23.024Z",
+      "error": null
+    },
+    "https://ohiobuys.ohio.gov/page.aspx/en/bpm/process_manage_extranet/59438": {
+      "performance": 64,
+      "accessibility": 100,
+      "finalUrl": "https://ohiobuys.ohio.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:50:06.251Z",
+      "checked": "2026-12-03T07:50:06.251Z",
+      "error": null
+    },
+    "https://www.tn.gov/content/tn/generalservices/procurement/central-procurement-office--cpo-/supplier-information/request-for-proposals--rfp--opportunities1.html": {
+      "checked": "2026-12-03T07:50:21.482Z",
+      "error": "Runtime error encountered: Lighthouse was unable to reliably load the page you requested. Make sure you are testing the correct URL and that the server is properly responding to all requests. (Status code: 403)"
+    },
+    "https://alabamabuys.gov/page.aspx/en/rfp/request_browse_public": {
+      "performance": 66,
+      "accessibility": 100,
+      "finalUrl": "https://alabamabuys.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:47:46.691Z",
+      "checked": "2026-12-03T07:47:46.691Z",
+      "error": null
+    },
+    "https://vendor.myfloridamarketplace.com/search/bids": {
+      "performance": 80,
+      "accessibility": 100,
+      "finalUrl": "https://vendor.myfloridamarketplace.com/search/bids",
+      "measured": "2026-12-03T07:48:22.581Z",
+      "checked": "2026-12-03T07:48:22.581Z",
+      "error": null
+    },
+    "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0010956": {
+      "performance": 58,
+      "accessibility": 100,
+      "finalUrl": "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0010956&",
+      "measured": "2026-12-03T07:49:18.019Z",
+      "checked": "2026-12-03T07:49:18.019Z",
+      "error": null
+    },
+    "https://nevadaepro.com/bso/external/bidDetail.sda?docId=41NHA-S3922&external=true&parentUrl=close": {
+      "performance": 91,
+      "accessibility": 91,
+      "finalUrl": "https://nevadaepro.com/bso/external/bidDetail.sda?docId=41NHA-S3922&external=true&parentUrl=close",
+      "measured": "2026-12-03T07:50:01.623Z",
+      "checked": "2026-12-03T07:50:01.623Z",
+      "error": null
+    },
+    "https://financials.ok.gov/psc/SOKLFP1DS/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL": {
+      "performance": 48,
+      "accessibility": 94,
+      "finalUrl": "https://financials.ok.gov/psc/SOKLFP1DS/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL?&",
+      "measured": "2026-12-03T07:53:41.332Z",
+      "checked": "2026-12-03T07:53:41.332Z",
+      "error": null
+    },
+    "https://www.txsmartbuy.gov/esbd": {
+      "performance": 80,
+      "accessibility": 74,
+      "finalUrl": "https://www.txsmartbuy.gov/esbd",
+      "measured": "2026-12-03T07:54:44.712Z",
+      "checked": "2026-12-03T07:54:44.712Z",
+      "error": null
+    },
+    "https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46007": {
+      "performance": 70,
+      "accessibility": 100,
+      "finalUrl": "https://alabamabuys.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:47:44.537Z",
+      "checked": "2026-12-03T07:47:44.537Z",
+      "error": null
+    },
+    "https://vendor.myfloridamarketplace.com/search/bids/detail/16318": {
+      "performance": 79,
+      "accessibility": 100,
+      "finalUrl": "https://vendor.myfloridamarketplace.com/search/bids/detail/16318",
+      "measured": "2026-12-03T07:48:17.626Z",
+      "checked": "2026-12-03T07:48:17.626Z",
+      "error": null
+    },
+    "https://wwwcfprd.doa.louisiana.gov/osp/lapac/srchopen.cfm?deptno=all&catno=all&dateStart=&dateEnd=&compareDate=O&keywords=&keywordsCheck=all": {
+      "performance": 90,
+      "accessibility": 95,
+      "finalUrl": "https://wwwcfprd.doa.louisiana.gov/osp/lapac/srchopen.cfm?deptno=all&catno=all&dateStart=&dateEnd=&compareDate=O&keywords=&keywordsCheck=all",
+      "measured": "2026-12-03T07:49:32.475Z",
+      "checked": "2026-12-03T07:49:32.475Z",
+      "error": null
+    },
+    "https://apps.das.nh.gov/NHProcurement/Bid": {
+      "performance": 92,
+      "accessibility": 99,
+      "finalUrl": "https://apps.das.nh.gov/NHProcurement/Bid",
+      "measured": "2026-12-03T07:50:07.741Z",
+      "checked": "2026-12-03T07:50:07.741Z",
+      "error": null
+    },
+    "https://oregonbuys.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true": {
+      "performance": 90,
+      "accessibility": 97,
+      "finalUrl": "https://oregonbuys.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+      "measured": "2026-12-03T07:50:54.829Z",
+      "checked": "2026-12-03T07:50:54.829Z",
+      "error": null
+    },
+    "https://www.txsmartbuy.gov/esbd/304-27-0790MS-1": {
+      "performance": 87,
+      "accessibility": 92,
+      "finalUrl": "https://www.txsmartbuy.gov/esbd/304-27-0790MS-1",
+      "measured": "2026-12-03T07:51:51.445Z",
+      "checked": "2026-12-03T07:51:51.445Z",
+      "error": null
+    },
+    "https://app.az.gov/page.aspx/en/rfp/request_browse_public": {
+      "performance": 64,
+      "accessibility": 93,
+      "finalUrl": "https://app.az.gov/page.aspx/en/rfp/request_browse_public",
+      "measured": "2026-12-03T07:48:12.458Z",
+      "checked": "2026-12-03T07:48:12.458Z",
+      "error": null
+    },
+    "https://ssl.doas.state.ga.us/gpr/": {
+      "performance": 80,
+      "accessibility": 99,
+      "finalUrl": "https://ssl.doas.state.ga.us/gpr/",
+      "measured": "2026-12-03T07:48:51.637Z",
+      "checked": "2026-12-03T07:48:51.637Z",
+      "error": null
+    },
+    "https://emma.maryland.gov/page.aspx/en/rfp/request_browse_public": {
+      "performance": 79,
+      "accessibility": 100,
+      "finalUrl": "https://emma.maryland.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:49:34.727Z",
+      "checked": "2026-12-03T07:49:34.727Z",
+      "error": null
+    },
+    "https://apps.das.nh.gov/NHProcurement/Bid/rfp-nhlc-202606": {
+      "performance": 92,
+      "accessibility": 100,
+      "finalUrl": "https://apps.das.nh.gov/NHProcurement/Bid/rfp-nhlc-202606",
+      "measured": "2026-12-03T07:50:17.222Z",
+      "checked": "2026-12-03T07:50:17.222Z",
+      "error": null
+    },
+    "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-R09145-00017514&external=true&parentUrl=close": {
+      "performance": 91,
+      "accessibility": 91,
+      "finalUrl": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-R09145-00017514&external=true&parentUrl=close",
+      "measured": "2026-12-03T07:51:03.561Z",
+      "checked": "2026-12-03T07:51:03.561Z",
+      "error": null
+    },
+    "https://gvibuy.buyspeed.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true": {
+      "performance": 90,
+      "accessibility": 100,
+      "finalUrl": "https://gvibuy.buyspeed.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+      "measured": "2026-12-03T07:51:46.599Z",
+      "checked": "2026-12-03T07:51:46.599Z",
+      "error": null
+    },
+    "https://app.az.gov/page.aspx/en/bpm/process_manage_extranet/13800": {
+      "performance": 82,
+      "accessibility": 96,
+      "finalUrl": "https://app.az.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:47:37.926Z",
+      "checked": "2026-12-03T07:47:37.926Z",
+      "error": null
+    },
+    "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41900-eRFP-001835-2027&sourceSystemType=jag": {
+      "performance": 91,
+      "accessibility": 95,
+      "finalUrl": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41900-eRFP-001835-2027&sourceSystemType=jag",
+      "measured": "2026-12-03T07:48:13.267Z",
+      "checked": "2026-12-03T07:48:13.267Z",
+      "error": null
+    },
+    "https://emma.maryland.gov/page.aspx/en/bpm/process_manage_extranet/93305": {
+      "performance": 79,
+      "accessibility": 100,
+      "finalUrl": "https://emma.maryland.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:48:55.155Z",
+      "checked": "2026-12-03T07:48:55.155Z",
+      "error": null
+    },
+    "https://www.njstart.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true": {
+      "performance": 85,
+      "accessibility": 100,
+      "finalUrl": "https://www.njstart.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+      "measured": "2026-12-03T07:49:44.435Z",
+      "checked": "2026-12-03T07:49:44.435Z",
+      "error": null
+    },
+    "https://www.emarketplace.state.pa.us/Search.aspx": {
+      "performance": 99,
+      "accessibility": 46,
+      "finalUrl": "https://www.emarketplace.state.pa.us/Search.aspx",
+      "measured": "2026-12-03T07:50:19.148Z",
+      "checked": "2026-12-03T07:50:19.148Z",
+      "error": null
+    },
+    "https://gvibuy.buyspeed.com/bso/external/bidDetail.sda?docId=BD-26-720-7201-646&external=true&parentUrl=close": {
+      "performance": 95,
+      "accessibility": 91,
+      "finalUrl": "https://gvibuy.buyspeed.com/bso/external/bidDetail.sda?docId=BD-26-720-7201-646&external=true&parentUrl=close",
+      "measured": "2026-12-03T07:50:56.742Z",
+      "checked": "2026-12-03T07:50:56.742Z",
+      "error": null
+    },
+    "https://sas.arkansas.gov/procurement/bid-opportunities/": {
+      "performance": 95,
+      "accessibility": 97,
+      "finalUrl": "https://sas.arkansas.gov/procurement/bid-opportunities/",
+      "measured": "2026-12-03T07:47:55.539Z",
+      "checked": "2026-12-03T07:47:55.539Z",
+      "error": null
+    },
+    "https://gsa.doa.guam.gov/invitation-for-bid/": {
+      "performance": 90,
+      "accessibility": 79,
+      "finalUrl": "https://gsa.doa.guam.gov/invitation-for-bid/",
+      "measured": "2026-12-03T07:48:43.556Z",
+      "checked": "2026-12-03T07:48:43.556Z",
+      "error": null
+    },
+    "https://www.commbuys.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true": {
+      "performance": 83,
+      "accessibility": 100,
+      "finalUrl": "https://www.commbuys.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+      "measured": "2026-12-03T07:50:00.972Z",
+      "checked": "2026-12-03T07:50:00.972Z",
+      "error": null
+    },
+    "https://www.njstart.gov/bso/external/bidDetail.sda?docId=26DPP01212&external=true&parentUrl=close": {
+      "performance": 92,
+      "accessibility": 94,
+      "finalUrl": "https://www.njstart.gov/bso/external/bidDetail.sda?docId=26DPP01212&external=true&parentUrl=close",
+      "measured": "2026-12-03T07:50:45.494Z",
+      "checked": "2026-12-03T07:50:45.494Z",
+      "error": null
+    },
+    "https://www.emarketplace.state.pa.us/Solicitations.aspx?SID=6100066036": {
+      "performance": 100,
+      "accessibility": 80,
+      "finalUrl": "https://www.emarketplace.state.pa.us/Solicitations.aspx?SID=6100066036",
+      "measured": "2026-12-03T07:51:17.681Z",
+      "checked": "2026-12-03T07:51:17.681Z",
+      "error": null
+    },
+    "https://utah.bonfirehub.com/portal/?tab=openOpportunities": {
+      "performance": 84,
+      "accessibility": 100,
+      "finalUrl": "https://utah.bonfirehub.com/portal/?tab=openOpportunities",
+      "measured": "2026-12-03T07:51:59.695Z",
+      "checked": "2026-12-03T07:51:59.695Z",
+      "error": null
+    },
+    "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110027718?anId=ANONYMOUS": {
+      "performance": 43,
+      "accessibility": 92,
+      "finalUrl": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110027718?anId=ANONYMOUS",
+      "measured": "2026-12-03T07:47:43.314Z",
+      "checked": "2026-12-03T07:47:43.314Z",
+      "error": null
+    },
+    "https://hands.ehawaii.gov/hands/opportunities": {
+      "performance": 47,
+      "accessibility": 100,
+      "finalUrl": "https://hands.ehawaii.gov/hands/opportunities",
+      "measured": "2026-12-03T07:48:22.295Z",
+      "checked": "2026-12-03T07:48:22.295Z",
+      "error": null
+    },
+    "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-130975": {
+      "performance": 95,
+      "accessibility": 91,
+      "finalUrl": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-130975",
+      "measured": "2026-12-03T07:49:02.155Z",
+      "checked": "2026-12-03T07:49:02.155Z",
+      "error": null
+    },
+    "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=StateOfNewMexico&tab=PHX_NAV_SourcingOpenForBid&tmstmp=1467214109161": {
+      "performance": 99,
+      "accessibility": 94,
+      "finalUrl": "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=StateOfNewMexico&tab=PHX_NAV_SourcingOpenForBid&tmstmp=1467214109161",
+      "measured": "2026-12-03T07:49:38.059Z",
+      "checked": "2026-12-03T07:49:38.059Z",
+      "error": null
+    },
+    "https://asg.pr.gov/subastas": {
+      "performance": 98,
+      "accessibility": 100,
+      "finalUrl": "https://asg.pr.gov/subastas",
+      "measured": "2026-12-03T07:50:13.103Z",
+      "checked": "2026-12-03T07:50:13.103Z",
+      "error": null
+    },
+    "https://utah.bonfirehub.com/opportunities/237998": {
+      "performance": 100,
+      "accessibility": 93,
+      "finalUrl": "https://utah.bonfirehub.com/opportunities/237998",
+      "measured": "2026-12-03T07:50:54.928Z",
+      "checked": "2026-12-03T07:50:54.928Z",
+      "error": null
+    },
+    "https://caleprocure.ca.gov/pages/Events-BS3/event-search.aspx": {
+      "performance": 66,
+      "accessibility": 99,
+      "finalUrl": "https://caleprocure.ca.gov/pages/Events-BS3/event-search.aspx",
+      "measured": "2026-12-03T07:48:01.621Z",
+      "checked": "2026-12-03T07:48:01.621Z",
+      "error": null
+    },
+    "https://hiepro.ehawaii.gov/public-display-solicitation.html?rfid=26003293": {
+      "performance": 81,
+      "accessibility": 92,
+      "finalUrl": "https://hiepro.ehawaii.gov/public-display-solicitation.html?rfid=26003293",
+      "measured": "2026-12-03T07:48:40.140Z",
+      "checked": "2026-12-03T07:48:40.140Z",
+      "error": null
+    },
+    "https://guest.supplier.systems.state.mn.us/psc/fmssupap/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL": {
+      "performance": 89,
+      "accessibility": 91,
+      "finalUrl": "https://validate.perfdrive.com/?ssa=3ba11a8a-b264-4d4d-8ad5-d499a03e5631&ssb=91148214622&ssc=https%3A%2F%2Fguest.supplier.systems.state.mn.us%2Fpsc%2Ffmssupap%2FSUPPLIER%2FERP%2Fc%2FSCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL&ssi=787e5ae3-cr5b-4b64-b8c0-b5e24870f120&ssk=botmanager_support@radware.com&ssm=65093797985342280109804294511597&ssn=021fc5495910a69f7b61805b9c6f2fe4494d9d727015-f88c-40ba-aafe5e&sso=f2ddb9e0-6d7e2693ffc2fc63668bccf5894e6b31b9155658ae29d598&ssp=53401554851796281902179623141331843&ssq=43507658415648870434584156576708709320977&ssr=MTcyLjE4Mi4xOTIuMTUx&sst=Mozilla/5.0%20(Macintosh;%20Intel%20Mac%20OS%20X%2010_15_7)%20AppleWebKit/537.36%20(KHTML,%20like%20Gecko)%20Chrome/158.0.0.0%20Safari/537.36&ssu=&ssv=&ssw=&ssx=eyJyZCI6InN0YXRlLm1uLnVzIiwiX191em1mIjoiN2Y5MDAwOWQ3MjcwMTUtZjg4Yy00MGJhLWE5ZTAtNmQ3ZTI2OTNmZmMyMS0xNzk2Mjg0MTU2Mjc2MC0wMDViYTE0YmI4MmM0OTA1NTA1MTAiLCJ1em14IjoiN2ZjMDAwYjYxMWQwNGMtY2YzYS00NDhhLWJjNjAtM2U0NDVjZDgwNzI0MS0xNzk2Mjg0MTU2Mjc2MC0wMTAyN2RmM2EzMWE5OWQyZjRjMTAifQ==",
+      "measured": "2026-12-03T07:49:26.709Z",
+      "checked": "2026-12-03T07:49:26.709Z",
+      "error": null
+    },
+    "https://www.nyscr.ny.gov/Ads/Search": {
+      "performance": 91,
+      "accessibility": 92,
+      "finalUrl": "https://www.nyscr.ny.gov/Ads/Search",
+      "measured": "2026-12-03T07:50:08.148Z",
+      "checked": "2026-12-03T07:50:08.148Z",
+      "error": null
+    },
+    "https://asg.pr.gov/subastas26J-22671": {
+      "performance": 97,
+      "accessibility": 100,
+      "finalUrl": "https://asg.pr.gov/subastas26J-22671",
+      "measured": "2026-12-03T07:50:50.431Z",
+      "checked": "2026-12-03T07:50:50.431Z",
+      "error": null
+    },
+    "https://vtbuys.suppliers.vermont.gov/page.aspx/en/rfp/request_browse_public": {
+      "performance": 83,
+      "accessibility": 100,
+      "finalUrl": "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-03T07:51:31.428Z",
+      "checked": "2026-12-03T07:51:31.428Z",
+      "error": null
+    }
+  }
+}
