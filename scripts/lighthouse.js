@@ -26,7 +26,7 @@
 //       worked out from its answers by assets/js/scoring.js. Pages without a stored
 //       score keep the score and date already in the data file, such as a score from an
 //       earlier manual test, or "" for not tested. A page whose last scan ended on a
-//       sign-in page gets "" too, since the scan scored the sign-in page instead.
+//       sign-in page or a bot check gets "" too, since the scan scored that page instead.
 //   node scripts/lighthouse.js report <results.json>
 //       Report the results of scanning the landscape's own pages, and warn about any
 //       score below 90. The workflow runs this after each publish.
@@ -73,6 +73,13 @@ const writeJson = (file, value) => {
 const loadScores = file => readJson(file, { pages: {} });
 // True if the stored scores for url are from a scan that ended on a sign-in page.
 const endedOnSignIn = (url, stored) => Number.isInteger(stored?.performance) && !!stored.finalUrl && isSignInRedirect(url, stored.finalUrl);
+// A bot check: a page some procurement platforms show before the one asked for, such as
+// "/page.aspx/en/bas/browser_check", an invisible CAPTCHA. In a visitor's browser it
+// passes them on to the page, but the scan stops on it, so it scores the check instead.
+const BOT_CHECK_PATH = /\/browser_check\/?$/i;
+const isBotCheck = u => { try { return BOT_CHECK_PATH.test(new URL(u).pathname); } catch (e) { return false; } };
+// True if the stored scores for url are from a scan that ended on a bot check.
+const endedOnBotCheck = (url, stored) => Number.isInteger(stored?.performance) && !!stored.finalUrl && isBotCheck(stored.finalUrl) && !isBotCheck(url);
 
 // Start of the current calendar week: Monday 00:00 UTC.
 function weekStart(now = new Date()) {
@@ -227,8 +234,9 @@ function applyScores(text, pages, criteria) {
       const stored = pages[url] || {};
       // A scan that ended on a sign-in page scored the sign-in page, not this one, which
       // has usually closed. Its scores don't count, and the page shows as not tested
-      // until the link is replaced. The link check reports the link.
-      if (endedOnSignIn(url, stored)) {
+      // until the link is replaced. The link check reports the link. A scan that ended on
+      // a bot check scored the check, so it doesn't count either; the link itself works.
+      if (endedOnSignIn(url, stored) || endedOnBotCheck(url, stored)) {
         u[p.performance] = u[p.accessibility] = u[p.measured] = "";
         continue;
       }
@@ -299,6 +307,8 @@ function apply(scoresFile) {
   console.log(`Wrote Lighthouse scores for ${records} records.`);
   if (missing.length) console.log(`${missing.length} pages have no Lighthouse scan yet and kept the scores in the data file:\n${missing.map(u => `- ${u}`).join("\n")}`);
   if (signIn.length) console.log(`${signIn.length} pages ended on a sign-in page in their last scan, so they show as not tested:\n${signIn.map(u => `- ${u} (${pages[u].finalUrl})`).join("\n")}`);
+  const botCheck = dataUrls().filter(u => endedOnBotCheck(u, pages[u]));
+  if (botCheck.length) console.log(`${botCheck.length} pages ended on a bot check in their last scan, so they show as not tested:\n${botCheck.map(u => `- ${u} (${pages[u].finalUrl})`).join("\n")}`);
 }
 
 // Reports scan results for the landscape's own pages: prints each page's scores, adds a

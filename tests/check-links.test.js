@@ -18,6 +18,20 @@ test("other redirects aren't", () => {
   assert.equal(isSignInRedirect("https://a.gov/bids", "https://a.gov/bids/open"), false, "not a sign-in page");
   assert.equal(isSignInRedirect("https://a.gov/login", "https://a.gov/login?x=1"), false, "the link was already a sign-in page");
   assert.equal(isSignInRedirect("not a url", "https://a.gov/login"), false);
+  assert.equal(isSignInRedirect("https://a.gov/bids", "https://a.gov/bids?command=login"), false, "only cmd=login counts");
+});
+
+test("a PeopleSoft sign-in page counts, though only its query says so", () => {
+  // As when Kansas's notices list is opened without a session.
+  const list = "https://a.gov/psc/prd/SUPPLIER/ERP/c/BIDS.GBL?&";
+  const signIn = "https://a.gov/psc/prd/?cmd=login&errorPg=ckreq&languageCd=ENG";
+  assert.equal(isSignInRedirect(list, signIn), true);
+  assert.equal(isSignInRedirect(signIn, signIn + "&x=1"), false, "the link was already a sign-in page");
+  withScores({ [list]: { finalUrl: signIn, measured: "2026-11-10T06:30:00Z" } }, scoresFile => {
+    const problems = new Map();
+    addSignInFromScans(problems, new Map([[list, [{ government: "Alpha", field: "Notices list URL" }]]]), scoresFile);
+    assert.match(problems.get(list).problem, /^goes to a sign-in page \(\/psc\/prd\/\?cmd=login&errorPg=ckreq&languageCd=ENG\)/);
+  });
 });
 
 // Links as collectLinks() returns them: each URL with the places it appears.
