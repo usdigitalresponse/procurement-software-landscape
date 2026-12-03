@@ -45,6 +45,8 @@ body:
         - Lighthouse performance, posting page
         - Lighthouse accessibility, posting page
         - "A link: public site, notices list, or sample posting"
+        - Sample posting closing date
+        - Closed postings stay public
         - System name, type, or vendor
         - The note
         - Something else

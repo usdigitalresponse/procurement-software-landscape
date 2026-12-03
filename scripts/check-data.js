@@ -17,8 +17,16 @@ const ANSWERS = ["Yes", "No", "N/A", "Print"];
 const TEXT_FIELDS = ["Government", "Abbreviation", "System name", "System type", "Vendor"];
 const URL_FIELDS = ["Public site URL", "Notices list URL", "Sample posting URL"];
 // Dates, as 'YYYY-MM-DD' or "" when not recorded. "Answers checked" is entered by hand;
-// the Lighthouse dates are written when the site is built.
+// the Lighthouse dates are written when the site is built. None can be in the future.
 const DATE_FIELDS = ["Answers checked", "Lighthouse measured, notices list", "Lighthouse measured, posting page"];
+// When the sample posting closes, entered by hand: a date, which can be in the future, or
+// "" when it isn't known. Once it has passed, the data check warns, so the link can be
+// replaced with an open posting.
+const CLOSES_FIELD = "Sample posting closes";
+// Answers that aren't scored yet, so they can be filled in before deciding their points:
+// Yes, No, or "" when not checked.
+const UNSCORED_FIELDS = ["Closed postings stay public"];
+const UNSCORED_ANSWERS = ["Yes", "No", ""];
 // When a page has a direct URL, the record should include it. This is only a warning,
 // because a link can be missing for a while, such as when a government changes systems.
 const DIRECT_URL_LINKS = { N1: "Notices list URL", P1: "Sample posting URL" };
@@ -54,7 +62,8 @@ const slug = s => s.trim().toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/ /
 
 // What's wrong with a date field's value, or null if nothing is. Dates must be quoted,
 // because YAML reads an unquoted 2026-11-12 as a timestamp rather than text.
-function dateProblem(value, present, today = new Date()) {
+// future is true for a date that can be in the future, such as a closing date.
+function dateProblem(value, present, today = new Date(), future = false) {
   if (!present) return `is missing. Use "" when there is no date.`;
   if (value instanceof Date) return `should be in quotes, like '${value.toISOString().slice(0, 10)}'.`;
   if (value === "") return null;
@@ -62,7 +71,7 @@ function dateProblem(value, present, today = new Date()) {
   const d = new Date(value + "T00:00:00Z");
   if (isNaN(d) || d.toISOString().slice(0, 10) !== value) return `is ${value}, which isn't a real date.`;
   // Allow a day's leeway, since the person entering it may be ahead of UTC.
-  if (d - today > 86400000) return `is ${value}, which is in the future.`;
+  if (!future && d - today > 86400000) return `is ${value}, which is in the future.`;
   return null;
 }
 
@@ -90,7 +99,7 @@ function check(data, criteria, metricsMd, mapTiles, today = new Date()) {
 
   if (!Array.isArray(data)) return { errors: errors.concat("The data file should be a list of records."), warnings };
 
-  const known = new Set([...TEXT_FIELDS, ...URL_FIELDS, ...DATE_FIELDS, "Note", "Benchmark", "Total", ...criteria.flatMap(c => [c.field, c.key])]);
+  const known = new Set([...TEXT_FIELDS, ...URL_FIELDS, ...DATE_FIELDS, CLOSES_FIELD, ...UNSCORED_FIELDS, "Note", "Benchmark", "Total", ...criteria.flatMap(c => [c.field, c.key])]);
   const seen = new Set();
   const seenAbbr = new Map();
 
@@ -133,6 +142,20 @@ function check(data, criteria, metricsMd, mapTiles, today = new Date()) {
     else if (typeof checkedOn === "string" && !dateProblem(checkedOn, true, today) &&
       (today - new Date(checkedOn + "T00:00:00Z")) / 86400000 > STALE_DAYS) {
       warn(`the answers were last checked on ${checkedOn}, over a year ago. Recheck them and update "Answers checked".`);
+    }
+    // A sample posting that has closed usually stops working, often without the link
+    // breaking (some sites show an error at the same address), so warn once its date passes.
+    const closes = r[CLOSES_FIELD];
+    const closesProblem = dateProblem(closes, CLOSES_FIELD in r, today, true);
+    if (closesProblem) err(`"${CLOSES_FIELD}" ${closesProblem}`);
+    else if (closes !== "" && !/^https?:\/\//.test(String(r["Sample posting URL"]))) {
+      err(`"${CLOSES_FIELD}" is ${closes}, but there's no "Sample posting URL". Use "" when there's no sample posting.`);
+    } else if (closes !== "" && today - new Date(closes + "T00:00:00Z") > 86400000) {
+      warn(`the sample posting closed on ${closes}. Replace "Sample posting URL" with an open posting, and update "${CLOSES_FIELD}".`);
+    }
+    for (const f of UNSCORED_FIELDS) {
+      if (!(f in r)) err(`"${f}" is missing. Use "" when it hasn't been checked.`);
+      else if (!UNSCORED_ANSWERS.includes(r[f])) err(`"${f}" is ${JSON.stringify(r[f])}; it should be Yes, No, or "" when it hasn't been checked.`);
     }
     if ("Benchmark" in r && r.Benchmark !== true) err(`"Benchmark" should be true, or left out.`);
 

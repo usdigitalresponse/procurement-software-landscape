@@ -146,7 +146,13 @@
     return /^\d{4}-\d{2}-\d{2}$/.test(String(checked || "")) && now - new Date(checked + "T00:00:00Z") > 365 * DAY;
   }
 
-  Object.assign(pageLogic, { normalize, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld });
+  // True if a sample posting's closing date, 'YYYY-MM-DD' or "", has passed. A posting
+  // closes during its last day, so it counts as closed from the day after.
+  function postingClosed(closes, now = new Date()) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(closes || "")) && now - new Date(closes + "T00:00:00Z") > DAY;
+  }
+
+  Object.assign(pageLogic, { normalize, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, postingClosed });
 })(
   typeof module !== "undefined" && module.exports ? module.exports : (window.pageLogic = {}),
   typeof module !== "undefined" && module.exports ? require("./scoring.js") : window.scoring,

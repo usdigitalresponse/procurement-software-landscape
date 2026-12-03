@@ -149,6 +149,36 @@ test("answers that are unrecorded or over a year old get a warning, not an error
   assert.deepEqual(warningsFor("2027-01-15"), []);
 });
 
+test("a sample posting's closing date can be in the future, and warns once it has passed", () => {
+  const today = new Date("2027-02-10T12:00:00Z");
+  const run = (closes, url) => {
+    const records = data();
+    const r = records.find(r => /^https?:/.test(r["Sample posting URL"]));
+    r["Sample posting closes"] = closes;
+    if (url !== undefined) r["Sample posting URL"] = url;
+    const { errors, warnings } = check(records, criteria, metricsMd, mapTiles, today);
+    return { errors, warnings: warnings.filter(w => w.startsWith(r.Government + ":") && /closed on/.test(w)) };
+  };
+  assert.deepEqual(run("2027-03-01"), { errors: [], warnings: [] }, "still open");
+  assert.deepEqual(run("2027-02-10").warnings, [], "closes today");
+  assert.deepEqual(run("").warnings, [], "not recorded");
+  const closed = run("2027-02-04");
+  assert.deepEqual(closed.errors, []);
+  assert.match(closed.warnings.join(), /closed on 2027-02-04\. Replace "Sample posting URL" with an open posting/);
+  assert.match(run("2027-03-01", "N/A").errors.join(), /but there's no "Sample posting URL"/);
+  assert.match(run("2027-02-30").errors.join(), /isn't a real date/);
+  assert.match(run("Feb 4").errors.join(), /should be a date like/);
+});
+
+test("whether closed postings stay public is Yes, No, or \"\" until checked", () => {
+  for (const v of ["Yes", "No", ""]) assert.deepEqual(errorsAfter(r => { r["Closed postings stay public"] = v; }), [], JSON.stringify(v));
+  assert.match(errorsAfter(r => { r["Closed postings stay public"] = "N/A"; }).join(), /should be Yes, No, or ""/);
+  assert.match(errorsAfter(r => { delete r["Closed postings stay public"]; }).join(), /"Closed postings stay public" is missing/);
+  // It isn't scored yet.
+  const r = data().find(r => r.Benchmark !== true);
+  assert.equal(scoreRecord({ ...r, "Closed postings stay public": "Yes" }, criteria).Total, scoreRecord({ ...r, "Closed postings stay public": "No" }, criteria).Total);
+});
+
 test("each anchor must match a heading on the scoring metrics page", () => {
   const errors = check(data(), criteria, metricsMd.replace("## Project summary (5 pts)", "## Summary (5 pts)"), mapTiles).errors;
   assert.equal(errors.length, 1);
