@@ -345,6 +345,7 @@
 <script src="assets/js/js-yaml.min.js"></script>
 <script src="assets/js/scoring.js"></script>
 <script src="assets/js/export.js"></script>
+<script src="assets/js/page-logic.js"></script>
 <script src="assets/js/metrics.js"></script>
 <script src="assets/js/map-layout.js"></script>
 <script>
@@ -375,27 +376,9 @@ let benchmarks = [];  // shown separately, not ranked
 let sort = { key: "total", dir: -1 };
 const open = new Set();
 
-function normalize(r) {
-  const vendor = r.Vendor || "";
-  const points = scoring.scoreRecord(r, CRITERIA);
-  const sum = g => CRITERIA.filter(c => c.group === g).reduce((a, c) => a + points[c.key], 0);
-  const notes = [r.Note].map(v => String(v ?? "").trim()).filter(Boolean);
-  return {
-    raw: r,
-    state: String(r.Government || "").trim(),
-    abbr: String(r.Abbreviation || "").trim(),
-    name: String(r["System name"] || "").trim(),
-    type: String(r["System type"] || "").trim(),
-    vendor: String(vendor).trim(),
-    benchmark: r.Benchmark === true,
-    points,
-    total: points.Total,
-    generalScore: sum("general"),
-    noticeScore: sum("notice"),
-    postingScore: sum("posting"),
-    notes,
-  };
-}
+// The logic that doesn't touch the page (rows, filters, sorting, summary figures, map
+// colors, and the page address) is in assets/js/page-logic.js, where it's tested.
+const normalize = r => pageLogic.normalize(r, CRITERIA);
 
 function scoreCell(v, max) {
   const pct = max ? (v / max) * 100 : 0;
@@ -436,7 +419,7 @@ function datesHtml(r) {
   }).join("<br>");
   // Answers checked over a year ago may be out of date (the data check warns about them too).
   const checked = String(r["Answers checked"] || "");
-  const old = /^\d{4}-\d{2}-\d{2}$/.test(checked) && Date.now() - new Date(checked + "T00:00:00Z") > 365 * 86400000;
+  const old = pageLogic.answersOld(checked);
   return `<h3>Dates</h3><dl class="links dates">
     <dt>Answers checked</dt><dd>${fmtDate(checked) || "Not recorded"}${old ? " (over a year ago, so some answers may be out of date)" : ""}
       <span class="hint">When a person last checked the ${manual.length} yes-or-no answers, worth ${manual.reduce((a, c) => a + c.max, 0)} points. They aren't rechecked automatically.</span></dd>
@@ -470,15 +453,12 @@ function detail(d) {
     </div>${groups}</div>`;
 }
 
+// The filters as set on the page.
+const currentFilters = () => ({ q: $("#q").value, types: checkedValues("type-list"), vendors: checkedValues("vendor-list"), metrics: checkedMetrics() });
+
 function filtered() {
-  const q = $("#q").value.trim().toLowerCase();
-  const types = checkedValues("type-list"), vendors = checkedValues("vendor-list");
-  const metrics = checkedMetrics();
-  return rows.filter(d =>
-    (!q || [d.state, d.name, d.vendor, d.type].join(" ").toLowerCase().includes(q)) &&
-    (!types.length || d.type.split(/,\s*/).some(t => types.includes(t))) &&
-    (!vendors.length || d.vendor.split(/;\s*/).some(v => vendors.includes(v))) &&
-    metrics.every(({ c, yes }) => (d.points[c.key] >= c.max) === yes));
+  const filters = currentFilters();
+  return rows.filter(d => pageLogic.matches(d, filters));
 }
 
 const checkedValues = id => [...document.querySelectorAll(`#${id} input:checked`)].map(i => i.value);
@@ -516,11 +496,7 @@ function exclusiveYesNo(e) {
 }
 
 function render() {
-  const list = filtered().sort((a, b) => {
-    const x = a[sort.key], y = b[sort.key];
-    const c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
-    return (c || a.state.localeCompare(b.state)) * (c ? sort.dir : 1);
-  });
+  const list = filtered().sort(pageLogic.compareRows(sort));
   document.querySelectorAll("th[data-key]").forEach(th =>
     th.setAttribute("aria-sort", th.dataset.key === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none"));
   $("#count").textContent = `Showing ${list.length} of ${rows.length} sites`;
@@ -546,17 +522,12 @@ function rowHtml(d) {
 }
 
 function stats() {
-  const totals = rows.map(d => d.total);
-  const avg = totals.reduce((a, b) => a + b, 0) / totals.length;
-  const sorted = [...totals].sort((a, b) => a - b);
-  const median = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
-  const top = sorted[sorted.length - 1];
-  const leaders = rows.filter(d => d.total === top).map(d => esc(d.state)).sort();
+  const s = pageLogic.summary(rows);
   $("#stats").innerHTML = [
-    [rows.length, "Sites reviewed"],
-    [avg.toFixed(1), "Average score"],
-    [median, "Median score"],
-    [`${top}`, `Top score (${leaders.join(", ")})`],
+    [s.count, "Sites reviewed"],
+    [s.average.toFixed(1), "Average score"],
+    [s.median, "Median score"],
+    [`${s.top}`, `Top score (${s.leaders.map(esc).join(", ")})`],
   ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
 }
 
@@ -587,7 +558,7 @@ let mapMetric = "total";  // key of what the map is colored by: "total" or a met
 const LIGHTHOUSE = new Set(Object.keys(scoring.LIGHTHOUSE_NEEDS));
 const MAP_CLASSES = ["yes", "part", "no", "na"];
 // The total score, colored with the same bands as the list's score bars.
-const MAP_TOTAL = { key: "total", label: "Total score" };
+const { MAP_TOTAL } = pageLogic;
 const mapChoice = key => key === MAP_TOTAL.key ? MAP_TOTAL : CRITERIA.find(c => c.key === key);
 
 // A button for the total score, then one per metric, grouped like the scoring metrics.
@@ -607,27 +578,6 @@ function mapControls() {
     `</div></section>`).join("");
 }
 
-// A government's answer to a metric, as a color class and a short description.
-// Lighthouse scores use Lighthouse's own bands: 90–100 good, 50–89 fair, 0–49 poor.
-// The total uses the list's bands: 75–100, 50–74 and 0–49.
-function mapAnswer(d, c) {
-  if (c === MAP_TOTAL) {
-    const band = d.total >= 75 ? ["yes", "75–100"] : d.total >= 50 ? ["part", "50–74"] : ["no", "0–49"];
-    return [band[0], band[1], `${d.total} of 100`];
-  }
-  const v = d.raw[c.field];
-  if (LIGHTHOUSE.has(c.key)) {
-    if (!Number.isInteger(v)) return ["na", "Not tested"];
-    const n = v;
-    return n >= 90 ? ["yes", "90–100"] : n >= 50 ? ["part", "50–89"] : ["no", "0–49"];
-  }
-  if (/^yes$/i.test(v)) return ["yes", "Yes"];
-  // A print button or PDF doesn't meet the metric, so it's colored like No.
-  if (/^print$/i.test(v)) return ["no", "Print only"];
-  if (/^no$/i.test(v)) return ["no", "No"];
-  return ["na", "N/A"];
-}
-
 // Color the circles by the chosen metric, fade those the filters hide, and update
 // the buttons and the legend.
 function updateMap() {
@@ -643,7 +593,7 @@ function updateMap() {
     a.classList.toggle("out", !isShown);
     let label = `${d.state}, ${d.total} of 100`;
     if (c) {
-      const [cls, text, spoken = text] = mapAnswer(d, c);
+      const [cls, text, spoken = text] = pageLogic.mapAnswer(d, c);
       a.classList.add(cls);
       if (isShown) counts.set(text, { cls, n: (counts.get(text)?.n || 0) + 1 });
       label = `${d.state}, ${c.label}: ${spoken}`;
@@ -682,32 +632,24 @@ function toCsv() {
   URL.revokeObjectURL(a.href);
 }
 
+// Saves the filters, the map's metric, and an open government in the page address.
 function syncHash() {
-  const p = new URLSearchParams();
-  if ($("#q").value) p.set("q", $("#q").value);
-  checkedValues("type-list").forEach(v => p.append("type", v));
-  checkedValues("vendor-list").forEach(v => p.append("vendor", v));
-  // e.g. metrics=P1,P6,-P8: full points on P1 and P6, not on P8.
-  if (checkedMetrics().length) p.set("metrics", checkedMetrics().map(({ c, yes }) => (yes ? "" : "-") + c.key).join(","));
-  if (mapMetric !== MAP_TOTAL.key) p.set("map", mapMetric);  // the total is the default
-  if (open.size === 1) p.set("state", [...open][0]);
-  history.replaceState(null, "", p.toString() ? "#" + p : location.pathname);
+  const f = currentFilters();
+  const hash = pageLogic.encodeHash({ ...f, metrics: f.metrics.map(({ c, yes }) => ({ key: c.key, yes })), map: mapMetric, open: [...open] });
+  history.replaceState(null, "", hash || location.pathname);
 }
 
+// Sets the filters, the map's metric, and an open government from the page address.
 function readHash() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  $("#q").value = p.get("q") || "";
-  document.querySelectorAll("#type-list input").forEach(i => i.checked = p.getAll("type").includes(i.value));
-  document.querySelectorAll("#vendor-list input").forEach(i => i.checked = p.getAll("vendor").includes(i.value));
-  // Links made before the score fields were renamed use the old letters (I, j..w).
-  const OLD_KEYS = { I: "G1", j: "G2", k: "N1", l: "N2", m: "N3", n: "N4", o: "N5",
-    p: "P1", q: "P2", r: "P3", s: "P4", t: "P5", u: "P6", v: "P7", w: "P8" };
-  const keys = (p.get("metrics") || "").split(",").map(k => k.replace(/^(-?)(\w)$/, (m, neg, old) => OLD_KEYS[old] ? neg + OLD_KEYS[old] : m));
+  const s = pageLogic.decodeHash(location.hash, CRITERIA);
+  $("#q").value = s.q;
+  document.querySelectorAll("#type-list input").forEach(i => i.checked = s.types.includes(i.value));
+  document.querySelectorAll("#vendor-list input").forEach(i => i.checked = s.vendors.includes(i.value));
   document.querySelectorAll("#metric-list input").forEach(i =>
-    i.checked = keys.includes((i.value === "yes" ? "" : "-") + i.dataset.key));
+    i.checked = s.metrics.some(m => m.key === i.dataset.key && m.yes === (i.value === "yes")));
   updateSummaries();
-  mapMetric = mapChoice(p.get("map")) ? p.get("map") : MAP_TOTAL.key;
-  if (p.get("state")) open.add(p.get("state"));
+  mapMetric = s.map;
+  if (s.state) open.add(s.state);
 }
 
 // When the data was last published. The build writes the Lighthouse scores and points

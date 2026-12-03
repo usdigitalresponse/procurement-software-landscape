@@ -45,11 +45,13 @@ test("a broken metric list stops the other checks", () => {
 
 test("the landscape page loads the metric list and map layout instead of its own copies", () => {
   const html = read("index.html");
-  for (const src of ["assets/js/scoring.js", "assets/js/export.js", "assets/js/metrics.js", "assets/js/map-layout.js"]) {
+  for (const src of ["assets/js/scoring.js", "assets/js/export.js", "assets/js/page-logic.js", "assets/js/metrics.js", "assets/js/map-layout.js"]) {
     assert.ok(html.includes(`<script src="${src}"></script>`), src);
   }
-  // export.js uses scoring.js, so it has to load after it.
-  assert.ok(html.indexOf("assets/js/scoring.js") < html.indexOf("assets/js/export.js"), "scoring.js loads before export.js");
+  // export.js and page-logic.js use scoring.js, so they have to load after it.
+  for (const src of ["export.js", "page-logic.js"]) {
+    assert.ok(html.indexOf("assets/js/scoring.js") < html.indexOf(`assets/js/${src}`), `scoring.js loads before ${src}`);
+  }
   assert.doesNotMatch(html, /const CRITERIA = \[/);
   assert.doesNotMatch(html, /const MAP_HEX = \{/);
 });
