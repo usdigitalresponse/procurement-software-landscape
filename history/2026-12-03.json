@@ -4,7 +4,7 @@
   "site": "https://usdigitalresponse.github.io/procurement-software-landscape/",
   "methodology": "https://usdigitalresponse.github.io/procurement-software-landscape/Scoring-Metrics.html",
   "source": "https://github.com/usdigitalresponse/procurement-software-landscape",
-  "generated": "2026-12-03T22:04:19.378Z",
+  "generated": "2026-12-03T22:16:11.733Z",
   "metrics": [
     {
       "points": "G1",
@@ -193,7 +193,7 @@
       "Total": 50
     },
     {
-      "Rank": 49,
+      "Rank": 48,
       "Government": "Alaska",
       "Abbreviation": "AK",
       "Benchmark": false,
@@ -428,7 +428,7 @@
       "Total": 75
     },
     {
-      "Rank": 49,
+      "Rank": 48,
       "Government": "Colorado",
       "Abbreviation": "CO",
       "Benchmark": false,
@@ -898,7 +898,7 @@
       "Total": 75
     },
     {
-      "Rank": 38,
+      "Rank": 37,
       "Government": "Indiana",
       "Abbreviation": "IN",
       "Benchmark": false,
@@ -1039,7 +1039,7 @@
       "Total": 51
     },
     {
-      "Rank": 49,
+      "Rank": 48,
       "Government": "Kentucky",
       "Abbreviation": "KY",
       "Benchmark": false,
@@ -1086,7 +1086,7 @@
       "Total": 15
     },
     {
-      "Rank": 38,
+      "Rank": 37,
       "Government": "Louisiana",
       "Abbreviation": "LA",
       "Benchmark": false,
@@ -1133,7 +1133,7 @@
       "Total": 30
     },
     {
-      "Rank": 49,
+      "Rank": 48,
       "Government": "Maine",
       "Abbreviation": "ME",
       "Benchmark": false,
@@ -1274,7 +1274,7 @@
       "Total": 74
     },
     {
-      "Rank": 48,
+      "Rank": 47,
       "Government": "Michigan",
       "Abbreviation": "MI",
       "Benchmark": false,
@@ -1321,7 +1321,7 @@
       "Total": 20
     },
     {
-      "Rank": 37,
+      "Rank": 36,
       "Government": "Minnesota",
       "Abbreviation": "MN",
       "Benchmark": false,
@@ -1979,7 +1979,7 @@
       "Total": 50
     },
     {
-      "Rank": 38,
+      "Rank": 37,
       "Government": "Oklahoma",
       "Abbreviation": "OK",
       "Benchmark": false,
@@ -2308,7 +2308,7 @@
       "Total": 65
     },
     {
-      "Rank": 45,
+      "Rank": 48,
       "Government": "Tennessee",
       "Abbreviation": "TN",
       "Benchmark": false,
@@ -2325,8 +2325,8 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "No",
-      "Lighthouse performance, notices list": 72,
-      "Lighthouse accessibility, notices list": 97,
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
       "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "No",
       "Individual posting page": "No",
@@ -2342,8 +2342,8 @@
       "N1": 10,
       "N2": 0,
       "N3": 0,
-      "N4": 3,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 0,
       "P2": 0,
       "P3": 0,
@@ -2352,7 +2352,7 @@
       "P6": 5,
       "P7": 0,
       "P8": 0,
-      "Total": 23
+      "Total": 15
     },
     {
       "Rank": 16,
@@ -2590,7 +2590,7 @@
       "Total": 42
     },
     {
-      "Rank": 47,
+      "Rank": 46,
       "Government": "Washington",
       "Abbreviation": "WA",
       "Benchmark": false,
@@ -2637,7 +2637,7 @@
       "Total": 21
     },
     {
-      "Rank": 49,
+      "Rank": 48,
       "Government": "West Virginia",
       "Abbreviation": "WV",
       "Benchmark": false,
@@ -2684,7 +2684,7 @@
       "Total": 15
     },
     {
-      "Rank": 36,
+      "Rank": 37,
       "Government": "Wisconsin",
       "Abbreviation": "WI",
       "Benchmark": false,
@@ -2701,8 +2701,8 @@
       "Notices list has a direct URL": "Yes",
       "Includes local listings": "No",
       "Data export of notices list": "Yes",
-      "Lighthouse performance, notices list": 64,
-      "Lighthouse accessibility, notices list": 100,
+      "Lighthouse performance, notices list": "",
+      "Lighthouse accessibility, notices list": "",
       "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "No",
       "Individual posting page": "Yes",
@@ -2718,8 +2718,8 @@
       "N1": 10,
       "N2": 0,
       "N3": 5,
-      "N4": 2,
-      "N5": 5,
+      "N4": 0,
+      "N5": 0,
       "P1": 0,
       "P2": 5,
       "P3": 0,
@@ -2728,10 +2728,10 @@
       "P6": 5,
       "P7": 0,
       "P8": 0,
-      "Total": 37
+      "Total": 30
     },
     {
-      "Rank": 49,
+      "Rank": 48,
       "Government": "Wyoming",
       "Abbreviation": "WY",
       "Benchmark": false,
