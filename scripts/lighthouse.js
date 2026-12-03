@@ -73,11 +73,15 @@ const writeJson = (file, value) => {
 const loadScores = file => readJson(file, { pages: {} });
 // True if the stored scores for url are from a scan that ended on a sign-in page.
 const endedOnSignIn = (url, stored) => Number.isInteger(stored?.performance) && !!stored.finalUrl && isSignInRedirect(url, stored.finalUrl);
-// A bot check: a page some procurement platforms show before the one asked for, such as
-// "/page.aspx/en/bas/browser_check", an invisible CAPTCHA. In a visitor's browser it
-// passes them on to the page, but the scan stops on it, so it scores the check instead.
+// A bot check: a page some sites show before the one asked for, such as
+// "/page.aspx/en/bas/browser_check", an invisible CAPTCHA some procurement platforms
+// use, or Radware Bot Manager's page on validate.perfdrive.com. In a visitor's browser
+// it passes them on to the page, but the scan stops on it, so it scores the check instead.
 const BOT_CHECK_PATH = /\/browser_check\/?$/i;
-const isBotCheck = u => { try { return BOT_CHECK_PATH.test(new URL(u).pathname); } catch (e) { return false; } };
+const BOT_CHECK_HOST = /(^|\.)perfdrive\.com$/i;
+const isBotCheck = u => {
+  try { const x = new URL(u); return BOT_CHECK_PATH.test(x.pathname) || BOT_CHECK_HOST.test(x.hostname); } catch (e) { return false; }
+};
 // True if the stored scores for url are from a scan that ended on a bot check.
 const endedOnBotCheck = (url, stored) => Number.isInteger(stored?.performance) && !!stored.finalUrl && isBotCheck(stored.finalUrl) && !isBotCheck(url);
 
