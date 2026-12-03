@@ -1,0 +1,448 @@
+{
+  "about": "Each government's sample posting links over time, oldest first. Written by scripts/posting-history.js each time the site is published.",
+  "updated": "2026-12-03",
+  "governments": {
+    "United Kingdom": [
+      {
+        "url": "https://www.find-tender.service.gov.uk/Notice/071922-2026",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:47:32.778Z",
+          "finalUrl": "https://www.find-tender.service.gov.uk/Notice/071922-2026",
+          "error": null
+        }
+      }
+    ],
+    "Alabama": [
+      {
+        "url": "https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46007",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:47:44.537Z",
+          "finalUrl": "https://alabamabuys.gov/page.aspx/en/bas/browser_check",
+          "error": null
+        }
+      }
+    ],
+    "Arizona": [
+      {
+        "url": "https://app.az.gov/page.aspx/en/bpm/process_manage_extranet/13800",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:47:37.926Z",
+          "finalUrl": "https://app.az.gov/page.aspx/en/bas/browser_check",
+          "error": null
+        }
+      }
+    ],
+    "Arkansas": [
+      {
+        "url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110027718?anId=ANONYMOUS",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:47:43.314Z",
+          "finalUrl": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110027718?anId=ANONYMOUS",
+          "error": null
+        }
+      }
+    ],
+    "California": [
+      {
+        "url": "https://caleprocure.ca.gov/event/3860/0000039630",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:47:55.089Z",
+          "finalUrl": "https://caleprocure.ca.gov/event/3860/0000039630",
+          "error": null
+        }
+      }
+    ],
+    "Connecticut": [
+      {
+        "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/145825?customerid=51",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:47:27.800Z",
+          "finalUrl": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/145825?customerid=51",
+          "error": null
+        }
+      }
+    ],
+    "Delaware": [
+      {
+        "url": "https://mmp.delaware.gov/Bids/Details/9246",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:47:35.369Z",
+          "finalUrl": "https://mmp.delaware.gov/Bids/Details/9246",
+          "error": null
+        }
+      }
+    ],
+    "District of Columbia": [
+      {
+        "url": "https://contracts.ocp.dc.gov/solicitations/details?id=DCKA-2026-B-0073",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:48:07.389Z",
+          "finalUrl": "https://contracts.ocp.dc.gov/solicitations/details?id=DCKA-2026-B-0073",
+          "error": null
+        }
+      }
+    ],
+    "Florida": [
+      {
+        "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/16318",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:48:17.626Z",
+          "finalUrl": "https://vendor.myfloridamarketplace.com/search/bids/detail/16318",
+          "error": null
+        }
+      }
+    ],
+    "Georgia": [
+      {
+        "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41900-eRFP-001835-2027&sourceSystemType=jag",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:48:13.267Z",
+          "finalUrl": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41900-eRFP-001835-2027&sourceSystemType=jag",
+          "error": null
+        }
+      }
+    ],
+    "Hawaii": [
+      {
+        "url": "https://hiepro.ehawaii.gov/public-display-solicitation.html?rfid=26003293",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:48:40.140Z",
+          "finalUrl": "https://hiepro.ehawaii.gov/public-display-solicitation.html?rfid=26003293",
+          "error": null
+        }
+      }
+    ],
+    "Idaho": [
+      {
+        "url": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%28230,1301%29.XiSupplierPortalSummary?action=_open&navigation=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%29.OpenEventsNav&fromlist=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=LUMA&sortOrderName=SourcingEvent.ByCompany&previousDisabled=true&fk=SourcingEvent%5BByCompany%5D%28190,1418%7CNotificationStatus%3D2%29&firstDisabled=true&hasPrevious=false&pageSize=10&hasNext=true&isAscending=true&lk=SourcingEvent%5BByCompany%5D%28270,1411%7CNotificationStatus%3D2%29&pk=SourcingEvent%5BByCompany%5D%28230,1301%7CNotificationStatus%3D2%29&selectedPanel=Lines",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:49:24.165Z",
+          "finalUrl": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%28230,1301%29.XiSupplierPortalSummary?action=_open&navigation=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%29.OpenEventsNav&fromlist=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=LUMA&sortOrderName=SourcingEvent.ByCompany&previousDisabled=true&fk=SourcingEvent%5BByCompany%5D%28190,1418%7CNotificationStatus%3D2%29&firstDisabled=true&hasPrevious=false&pageSize=10&hasNext=true&isAscending=true&lk=SourcingEvent%5BByCompany%5D%28270,1411%7CNotificationStatus%3D2%29&pk=SourcingEvent%5BByCompany%5D%28230,1301%7CNotificationStatus%3D2%29&selectedPanel=Lines",
+          "error": null
+        }
+      }
+    ],
+    "Illinois": [
+      {
+        "url": "https://www.bidbuy.illinois.gov/bso/external/bidDetail.sda?docId=26-551HDA-FINAN-B-53072&external=true&parentUrl=close",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:48:34.202Z",
+          "finalUrl": "https://www.bidbuy.illinois.gov/bso/external/bidDetail.sda?docId=26-551HDA-FINAN-B-53072&external=true&parentUrl=close",
+          "error": null
+        }
+      }
+    ],
+    "Kansas": [
+      {
+        "url": "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0011007",
+        "closes": "2027-02-04",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T23:04:00.923Z",
+          "finalUrl": "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0011007&",
+          "error": null
+        }
+      }
+    ],
+    "Maryland": [
+      {
+        "url": "https://emma.maryland.gov/page.aspx/en/bpm/process_manage_extranet/93305",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:48:55.155Z",
+          "finalUrl": "https://emma.maryland.gov/page.aspx/en/bas/browser_check",
+          "error": null
+        }
+      }
+    ],
+    "Massachusetts": [
+      {
+        "url": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-130975",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:49:02.155Z",
+          "finalUrl": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-130975",
+          "error": null
+        }
+      }
+    ],
+    "Mississippi": [
+      {
+        "url": "https://www.ms.gov/dfa/contract_bid_search/Bid/Details/45855?AppId=1",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:49:59.639Z",
+          "finalUrl": "https://www.ms.gov/dfa/contract_bid_search/Bid/Details/45855?AppId=1",
+          "error": null
+        }
+      }
+    ],
+    "Nebraska": [
+      {
+        "url": "https://das.nebraska.gov/materiel/purchasing/124528%20ON/124528%20ON.html",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:49:27.766Z",
+          "finalUrl": "https://das.nebraska.gov/materiel/purchasing/124528%20ON/124528%20ON.html",
+          "error": null
+        }
+      }
+    ],
+    "Nevada": [
+      {
+        "url": "https://nevadaepro.com/bso/external/bidDetail.sda?docId=41NHA-S3922&external=true&parentUrl=close",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:01.623Z",
+          "finalUrl": "https://nevadaepro.com/bso/external/bidDetail.sda?docId=41NHA-S3922&external=true&parentUrl=close",
+          "error": null
+        }
+      }
+    ],
+    "New Hampshire": [
+      {
+        "url": "https://apps.das.nh.gov/NHProcurement/Bid/rfp-nhlc-202606",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:17.222Z",
+          "finalUrl": "https://apps.das.nh.gov/NHProcurement/Bid/rfp-nhlc-202606",
+          "error": null
+        }
+      }
+    ],
+    "New Jersey": [
+      {
+        "url": "https://www.njstart.gov/bso/external/bidDetail.sda?docId=26DPP01212&external=true&parentUrl=close",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:45.494Z",
+          "finalUrl": "https://www.njstart.gov/bso/external/bidDetail.sda?docId=26DPP01212&external=true&parentUrl=close",
+          "error": null
+        }
+      }
+    ],
+    "North Carolina": [
+      {
+        "url": "https://evp.nc.gov/solicitations/details/?id=1290880c-067b-f111-ab0e-001dd80db495",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:50.599Z",
+          "finalUrl": "https://evp.nc.gov/solicitations/details/?id=1290880c-067b-f111-ab0e-001dd80db495",
+          "error": null
+        }
+      }
+    ],
+    "North Dakota": [
+      {
+        "url": "https://public.ndbuys.nd.gov/page.aspx/en/bpm/process_manage_extranet/3545",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:09.018Z",
+          "finalUrl": "https://public.ndbuys.nd.gov/page.aspx/en/bas/browser_check",
+          "error": null
+        }
+      }
+    ],
+    "Ohio": [
+      {
+        "url": "https://ohiobuys.ohio.gov/page.aspx/en/bpm/process_manage_extranet/59438",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:06.251Z",
+          "finalUrl": "https://ohiobuys.ohio.gov/page.aspx/en/bas/browser_check",
+          "error": null
+        }
+      }
+    ],
+    "Oregon": [
+      {
+        "url": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-R09145-00017514&external=true&parentUrl=close",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:51:03.561Z",
+          "finalUrl": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-R09145-00017514&external=true&parentUrl=close",
+          "error": null
+        }
+      }
+    ],
+    "Pennsylvania": [
+      {
+        "url": "https://www.emarketplace.state.pa.us/Solicitations.aspx?SID=6100066036",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:51:17.681Z",
+          "finalUrl": "https://www.emarketplace.state.pa.us/Solicitations.aspx?SID=6100066036",
+          "error": null
+        }
+      }
+    ],
+    "Puerto Rico": [
+      {
+        "url": "https://asg.pr.gov/subastas26J-22671",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:50.431Z",
+          "finalUrl": "https://asg.pr.gov/subastas26J-22671",
+          "error": null
+        }
+      }
+    ],
+    "Rhode Island": [
+      {
+        "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/146282?customerid=46",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:51:29.418Z",
+          "finalUrl": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/146282?customerid=46",
+          "error": null
+        }
+      }
+    ],
+    "South Carolina": [
+      {
+        "url": "https://scpro.sc.gov/page.aspx/en/bpm/process_manage_extranet/30",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:53.337Z",
+          "finalUrl": "https://scpro.sc.gov/page.aspx/en/bas/browser_check",
+          "error": null
+        }
+      }
+    ],
+    "South Dakota": [
+      {
+        "url": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/19882",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:51:04.151Z",
+          "finalUrl": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/19882",
+          "error": null
+        }
+      }
+    ],
+    "Texas": [
+      {
+        "url": "https://www.txsmartbuy.gov/esbd/304-27-0790MS-1",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:51:51.445Z",
+          "finalUrl": "https://www.txsmartbuy.gov/esbd/304-27-0790MS-1",
+          "error": null
+        }
+      }
+    ],
+    "US Virgin Islands": [
+      {
+        "url": "https://gvibuy.buyspeed.com/bso/external/bidDetail.sda?docId=BD-26-720-7201-646&external=true&parentUrl=close",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:56.742Z",
+          "finalUrl": "https://gvibuy.buyspeed.com/bso/external/bidDetail.sda?docId=BD-26-720-7201-646&external=true&parentUrl=close",
+          "error": null
+        }
+      }
+    ],
+    "Utah": [
+      {
+        "url": "https://utah.bonfirehub.com/opportunities/237998",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:50:54.928Z",
+          "finalUrl": "https://utah.bonfirehub.com/opportunities/237998",
+          "error": null
+        }
+      }
+    ],
+    "Vermont": [
+      {
+        "url": "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bpm/process_manage_extranet/942",
+        "closes": "",
+        "firstSeen": "2026-12-03",
+        "lastSeen": "2026-12-03",
+        "lastScan": {
+          "checked": "2026-12-03T07:51:51.716Z",
+          "finalUrl": "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bas/browser_check",
+          "error": null
+        }
+      }
+    ]
+  }
+}
