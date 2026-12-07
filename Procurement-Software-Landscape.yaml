@@ -37,8 +37,8 @@
     Vendor: Ivalua
     'Public site URL': 'https://alabamabuys.gov/page.aspx/en/usr/login?ReturnUrl=%2fpage.aspx%2fen%2fbuy%2fhomepage'
     'Notices list URL': 'https://alabamabuys.gov/page.aspx/en/rfp/request_browse_public'
-    'Sample posting URL': 'https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46007'
-    'Sample posting closes': ""
+    'Sample posting URL': 'https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46200'
+    'Sample posting closes': '2027-01-19'
     Note: 'Postings switch to a sign-in page when they close, so the sample posting URL has to be replaced after it closes (checked November 2026).'
     'Answers checked': '2026-11-12'
     'Web design system in use': No
@@ -1387,9 +1387,9 @@
     Vendor: 'ESM Solutions'
     'Public site URL': 'https://www.sd.gov/bhra?id=cs_kb_article_view&sysparm_article=KB0044779&sys_kb_id=a9c554f787aecf14a086bae9cebb356d&spa=1'
     'Notices list URL': 'https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/events'
-    'Sample posting URL': 'https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/19882'
-    'Sample posting closes': '2026-08-28'
-    Note: 'Event pages are public, with their documents, but the events checked had an empty Event Description and no contact, and a closed event asks visitors to log in for more details, so Project summary is No (checked November 2026).'
+    'Sample posting URL': 'https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/22040'
+    'Sample posting closes': '2027-01-29'
+    Note: 'Event pages are public, with their documents, but the events checked had an empty Event Description and no contact, so Project summary is No (checked November 2026).'
     'Answers checked': '2026-11-12'
     'Web design system in use': No
     'Data standard is published': No
@@ -1405,7 +1405,7 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Closed postings stay public': No
+    'Closed postings stay public': Yes
     'Lighthouse performance, posting page': 90
     'Lighthouse accessibility, posting page': 95
     'Lighthouse measured, posting page': ""
