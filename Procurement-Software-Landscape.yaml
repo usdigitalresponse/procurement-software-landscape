@@ -37,8 +37,8 @@
     Vendor: Ivalua
     'Public site URL': 'https://alabamabuys.gov/page.aspx/en/usr/login?ReturnUrl=%2fpage.aspx%2fen%2fbuy%2fhomepage'
     'Notices list URL': 'https://alabamabuys.gov/page.aspx/en/rfp/request_browse_public'
-    'Sample posting URL': 'https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46291'
-    'Sample posting closes': '2026-12-10'
+    'Sample posting URL': 'https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46200'
+    'Sample posting closes': '2027-01-19'
     Note: 'Postings switch to a sign-in page when they close, so the sample posting URL has to be replaced after it closes (checked November 2026).'
     'Answers checked': '2026-11-12'
     'Web design system in use': No
