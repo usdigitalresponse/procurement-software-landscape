@@ -150,7 +150,8 @@ function check(data, criteria, metricsMd, mapTiles, today = new Date()) {
     if (closesProblem) err(`"${CLOSES_FIELD}" ${closesProblem}`);
     else if (closes !== "" && !/^https?:\/\//.test(String(r["Sample posting URL"]))) {
       err(`"${CLOSES_FIELD}" is ${closes}, but there's no "Sample posting URL". Use "" when there's no sample posting.`);
-    } else if (closes !== "" && today - new Date(closes + "T00:00:00Z") > 86400000) {
+    } else if (closes !== "" && r["Closed postings stay public"] !== "Yes" && today - new Date(closes + "T00:00:00Z") > 86400000) {
+      // Where closed postings stay public, a closed sample posting still works.
       warn(`the sample posting closed on ${closes}. Replace "Sample posting URL" with an open posting, and update "${CLOSES_FIELD}".`);
     }
     for (const f of UNSCORED_FIELDS) {

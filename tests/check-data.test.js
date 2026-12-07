@@ -127,6 +127,7 @@ test("a direct URL answer without a link is a warning, not an error", () => {
   const records = data();
   const r = records.find(r => r[field("P1")] === "Yes");
   r["Sample posting URL"] = "N/A";
+  r["Sample posting closes"] = "";
   const { errors, warnings } = run(records);
   assert.deepEqual(errors, []);
   const added = warnings.filter(w => !run(data()).warnings.includes(w));
@@ -149,12 +150,13 @@ test("answers that are unrecorded or over a year old get a warning, not an error
   assert.deepEqual(warningsFor("2027-01-15"), []);
 });
 
-test("a sample posting's closing date can be in the future, and warns once it has passed", () => {
+test("a sample posting's closing date can be in the future, and warns once it has passed, unless closed postings stay public", () => {
   const today = new Date("2027-02-10T12:00:00Z");
-  const run = (closes, url) => {
+  const run = (closes, url, stays = "") => {
     const records = data();
     const r = records.find(r => /^https?:/.test(r["Sample posting URL"]));
     r["Sample posting closes"] = closes;
+    r["Closed postings stay public"] = stays;
     if (url !== undefined) r["Sample posting URL"] = url;
     const { errors, warnings } = check(records, criteria, metricsMd, mapTiles, today);
     return { errors, warnings: warnings.filter(w => w.startsWith(r.Government + ":") && /closed on/.test(w)) };
@@ -165,6 +167,8 @@ test("a sample posting's closing date can be in the future, and warns once it ha
   const closed = run("2027-02-04");
   assert.deepEqual(closed.errors, []);
   assert.match(closed.warnings.join(), /closed on 2027-02-04\. Replace "Sample posting URL" with an open posting/);
+  assert.match(run("2027-02-04", undefined, "No").warnings.join(), /closed on 2027-02-04/);
+  assert.deepEqual(run("2027-02-04", undefined, "Yes"), { errors: [], warnings: [] }, "a closed posting that stays public still works");
   assert.match(run("2027-03-01", "N/A").errors.join(), /but there's no "Sample posting URL"/);
   assert.match(run("2027-02-30").errors.join(), /isn't a real date/);
   assert.match(run("Feb 4").errors.join(), /should be a date like/);
