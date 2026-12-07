@@ -26,6 +26,17 @@
           "finalUrl": "https://alabamabuys.gov/page.aspx/en/bas/browser_check",
           "error": null
         }
+      },
+      {
+        "url": "https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46200",
+        "closes": "2027-01-19",
+        "firstSeen": "2026-12-07",
+        "lastSeen": "2026-12-07",
+        "lastScan": {
+          "checked": "2026-12-07T23:42:58.880Z",
+          "finalUrl": "https://alabamabuys.gov/page.aspx/en/bas/browser_check",
+          "error": null
+        }
       }
     ],
     "Arizona": [
@@ -410,6 +421,17 @@
         "lastScan": {
           "checked": "2026-12-07T06:46:29.728Z",
           "finalUrl": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/19882",
+          "error": null
+        }
+      },
+      {
+        "url": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/22040",
+        "closes": "2027-01-29",
+        "firstSeen": "2026-12-07",
+        "lastSeen": "2026-12-07",
+        "lastScan": {
+          "checked": "2026-12-07T23:43:37.778Z",
+          "finalUrl": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/22040",
           "error": null
         }
       }
