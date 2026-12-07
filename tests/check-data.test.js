@@ -127,6 +127,7 @@ test("a direct URL answer without a link is a warning, not an error", () => {
   const records = data();
   const r = records.find(r => r[field("P1")] === "Yes");
   r["Sample posting URL"] = "N/A";
+  r["Sample posting closes"] = "";
   const { errors, warnings } = run(records);
   assert.deepEqual(errors, []);
   const added = warnings.filter(w => !run(data()).warnings.includes(w));
