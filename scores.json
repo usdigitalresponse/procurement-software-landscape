@@ -1643,6 +1643,36 @@
           "measured": "2026-12-07T06:48:02.917Z"
         }
       ]
+    },
+    "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147164?customerid=51": {
+      "performance": 62,
+      "accessibility": 97,
+      "finalUrl": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147164?customerid=51",
+      "measured": "2026-12-07T23:34:28.804Z",
+      "checked": "2026-12-07T23:34:28.804Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 62,
+          "accessibility": 97,
+          "measured": "2026-12-07T23:34:28.804Z"
+        }
+      ]
+    },
+    "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147020?customerid=46": {
+      "performance": 62,
+      "accessibility": 97,
+      "finalUrl": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147020?customerid=46",
+      "measured": "2026-12-07T23:35:07.040Z",
+      "checked": "2026-12-07T23:35:07.040Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 62,
+          "accessibility": 97,
+          "measured": "2026-12-07T23:35:07.040Z"
+        }
+      ]
     }
   }
 }
