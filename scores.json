@@ -1703,6 +1703,21 @@
           "measured": "2026-12-07T23:43:37.778Z"
         }
       ]
+    },
+    "https://ohiobuys.ohio.gov/page.aspx/en/bpm/process_manage_extranet/59992": {
+      "performance": 63,
+      "accessibility": 100,
+      "finalUrl": "https://ohiobuys.ohio.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-08T18:52:24.394Z",
+      "checked": "2026-12-08T18:52:24.394Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 63,
+          "accessibility": 100,
+          "measured": "2026-12-08T18:52:24.394Z"
+        }
+      ]
     }
   }
 }
