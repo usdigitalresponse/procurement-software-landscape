@@ -1,10 +1,15 @@
-// The landscape page's script: it loads the data file, scores it, and draws the map, the
+// The landscape page's script: it loads the data, scores it, and draws the map, the
 // summary figures, and the list of sites. index.html loads it last, after the files it
-// uses (js-yaml, scoring.js, export.js, page-logic.js, metrics.js, and map-layout.js).
+// uses (scoring.js, export.js, page-logic.js, metrics.js, and map-layout.js).
 // Logic that doesn't touch the page belongs in assets/js/page-logic.js, where the tests
 // can check it.
 
-const DATA_URL = "Procurement-Software-Landscape.yaml";
+// The data, as the build publishes it: data.json, written by scripts/export-data.js.
+const DATA_URL = "data.json";
+// The data file itself, for a local preview, where no build has written data.json. Read
+// with js-yaml, which is loaded only then.
+const YAML_URL = "Procurement-Software-Landscape.yaml";
+const YAML_LIB = "assets/js/js-yaml.min.js";
 
 // The metrics, from assets/js/metrics.js. Each answer field in the YAML earns points,
 // worked out by assets/js/scoring.js under the points field name (key): G = General,
@@ -327,13 +332,30 @@ function readHash() {
   if (s.state) open.add(s.state);
 }
 
-// When the data was last published. The build writes the Lighthouse scores and points
-// into the data file each time, so its Last-Modified header, which GitHub Pages sets to
-// the deploy time, is when the scores were last updated, even without a commit. Shows
-// nothing if the header is missing.
-function showLastUpdated(res) {
-  const date = new Date(res.headers.get("Last-Modified") || "");
+// When the data was last published: data.json's generated time, which the build sets
+// each time it writes fresh Lighthouse scores, even without a commit. In a local
+// preview, the data file's Last-Modified header. Shows nothing if there's no date.
+function showLastUpdated(when) {
+  const date = new Date(when || "");
   if (!isNaN(date)) $("#updated").textContent = `, last updated ${date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}`;
+}
+
+const loadScript = src => new Promise((resolve, reject) =>
+  document.head.append(Object.assign(document.createElement("script"), { src, onload: resolve, onerror: () => reject(new Error(`Could not load ${src}`)) })));
+
+// The records, in the data file's shape, and when they were published. Reads data.json,
+// or, when it isn't there (a local preview), the data file itself.
+async function loadData() {
+  const res = await fetch(DATA_URL, { cache: "no-cache" });
+  if (res.ok) {
+    const json = await res.json();
+    return { records: (json.governments || []).map(r => pageLogic.fromExport(r, CRITERIA)), updated: json.generated };
+  }
+  if (res.status !== 404) throw new Error(`HTTP ${res.status} loading ${DATA_URL}`);
+  const [yamlRes] = await Promise.all([fetch(YAML_URL, { cache: "no-cache" }), loadScript(YAML_LIB)]);
+  if (!yamlRes.ok) throw new Error(`HTTP ${yamlRes.status} loading ${YAML_URL}`);
+  const data = jsyaml.load(await yamlRes.text());
+  return { records: Array.isArray(data) ? data : [], updated: yamlRes.headers.get("Last-Modified") };
 }
 
 async function init() {
@@ -341,13 +363,11 @@ async function init() {
   // shouldn't submit the form and reload the page. Set up before the data loads.
   $("form.controls").addEventListener("submit", e => e.preventDefault());
   try {
-    const res = await fetch(DATA_URL, { cache: "no-cache" });
-    if (!res.ok) throw new Error(`HTTP ${res.status} loading ${DATA_URL}`);
-    const data = jsyaml.load(await res.text());
-    const all = (Array.isArray(data) ? data : []).map(normalize).filter(d => d.state);
+    const { records, updated } = await loadData();
+    const all = records.map(normalize).filter(d => d.state);
     rows = all.filter(d => !d.benchmark);
     benchmarks = all.filter(d => d.benchmark);
-    showLastUpdated(res);
+    showLastUpdated(updated);
   } catch (e) {
     $("#main").innerHTML = `<div class="error" role="alert"><strong>Could not load the landscape.</strong> ${esc(e.message)}</div>`;
     return;
