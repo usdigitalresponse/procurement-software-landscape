@@ -64,7 +64,7 @@ The site is a single page, [`index.html`](./index.html), which reads the data fi
 - **Preview the site** with any static file server, such as `python -m http.server 8000`, and open http://localhost:8000/. The page can't load its data when opened as a file.
 - **Keep the metric list in step.** If you rename a heading in `Scoring-Metrics.md`, update its `anchor` in the `CRITERIA` list in [`assets/js/metrics.js`](./assets/js/metrics.js). If you add, remove, or rename a metric, also update the list of metrics in the [correction form](./.github/ISSUE_TEMPLATE/correction.yml). The data checks catch all of these.
 - **Load everything from this site.** Both pages have a Content-Security-Policy, in a `<meta>` tag near the top of `index.html` and `_layouts/default.html`. It lets them load scripts, styles, fonts, images, and data only from this site, and it blocks inline scripts, inline event handlers such as `onclick`, and inline styles (`<style>` blocks and `style` attributes). Put scripts in `assets/js` and set up event handlers there. Put styles in `assets/css`: `landscape.css` for the landscape page and `scoring-metrics.css` for the Scoring metrics page. Where a script needs a style it can only work out at run time, such as a bar's width, set it through the element's `style` property after the element is on the page, as `sizeBars` in `assets/js/page.js` does. If a page really needs something from another site, add that site to the policy in both files; the tests check that they match.
-- **Test your change.** The tests in [`tests/`](./tests) cover the scoring rules and the scripts. Run them with `node --test` from the repository folder, and add or update a test for what you changed. Every pull request also runs the tests and tries the site build, so a change that would stop the site from being published shows up as a red X before it's merged.
+- **Test your change.** The tests in [`tests/`](./tests) cover the scoring rules and the scripts. Run them with `node --test` from the repository folder, and add or update a test for what you changed. Check the JavaScript with `npx eslint@10.16.0`, the version the workflow uses. Every pull request also runs the tests and ESLint and tries the site build, so a change that would stop the site from being published shows up as a red X before it's merged.
 - **Check accessibility.** The landscape scores other sites on accessibility, so it should do well itself. Test new controls with a keyboard, and run Lighthouse on your local preview.
 
 ## Pull request checklist
@@ -72,7 +72,7 @@ The site is a single page, [`index.html`](./index.html), which reads the data fi
 - The title sums up the change, such as "Update Ohio's notices list URL".
 - If it fixes an issue, the description says so, such as "Fixes #12", so the issue closes when it's merged.
 - For data changes, the description says what you checked and when, with links, and `Answers checked` is updated.
-- The data checks pass, and for changes to the scripts or the scoring rules, so do the tests (`node --test`).
+- The data checks pass, and for changes to the scripts or the scoring rules, so do the tests (`node --test`) and ESLint (`npx eslint@10.16.0`).
 - If the work isn't finished, open it as a draft pull request.
 
 Maintainers may ask for changes. That's a normal part of review, and it happens to everyone.
