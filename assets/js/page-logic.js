@@ -34,6 +34,17 @@
     };
   }
 
+  // A record from data.json's governments list, back in the data file's own shape: without
+  // the fields the export adds (Rank, the points fields, and Total), and without
+  // Benchmark unless it's true. The page works out the points and ranks itself, and its
+  // Download CSV button exports these records the same way the build exports the data file.
+  function fromExport(record, criteria) {
+    const added = new Set(["Rank", "Total", ...criteria.map(c => c.key)]);
+    const r = Object.fromEntries(Object.entries(record).filter(([k]) => !added.has(k)));
+    if (r.Benchmark !== true) delete r.Benchmark;
+    return r;
+  }
+
   // The page's filters: q, the search text; types and vendors, lists of checked values;
   // and metrics, a list of { c, yes }, where c is a metric and yes is true to show sites
   // that earn its full points or false for sites that don't. A row matches if the search
@@ -152,7 +163,7 @@
     return /^\d{4}-\d{2}-\d{2}$/.test(String(closes || "")) && now - new Date(closes + "T00:00:00Z") > DAY;
   }
 
-  Object.assign(pageLogic, { normalize, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, postingClosed });
+  Object.assign(pageLogic, { normalize, fromExport, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, postingClosed });
 })(
   typeof module !== "undefined" && module.exports ? module.exports : (window.pageLogic = {}),
   typeof module !== "undefined" && module.exports ? require("./scoring.js") : window.scoring,

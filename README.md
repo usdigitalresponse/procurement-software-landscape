@@ -20,7 +20,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `assets/js/page-logic.js` | The landscape page's logic that doesn't touch the page itself: filtering and sorting the list, the summary figures, the map's colors, and the filters saved in the page address. It's kept apart from `assets/js/page.js` so the tests can check it. |
 | `assets/js/page.js` | The landscape page's script: it loads the data file and draws the map, the summary figures, and the list of sites. `index.html` loads it last, after the other files in `assets/js`. |
 | [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
-| [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `Procurement-Software-Landscape.yaml` in the browser. |
+| [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `data.json`, which the build writes, or, in a local preview where there's no `data.json`, `Procurement-Software-Landscape.yaml` itself. |
 | `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md`. |
 | `scripts/check-data.js` | Checks the data file against the scoring rules. See [Automatic checks](#automatic-checks). |
 | `scripts/lighthouse.js` | Collects Lighthouse scores for each site. See [Lighthouse scores](#lighthouse-scores). |
@@ -35,7 +35,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `.github/actions/restore-scores/` | Reads the stored Lighthouse scores from the `lighthouse-scores` branch, for both workflows. See [Lighthouse scores](#lighthouse-scores). |
 | `.github/dependabot.yml` | Opens a pull request each month when the actions the workflows use have new versions. It can't see `LIGHTHOUSE_VERSION` in `pages.yml`, `ESLINT_VERSION` in `check-data.yml`, or `assets/js/js-yaml.min.js`, so update those by hand. |
 | `.github/ISSUE_TEMPLATE/correction.yml` | The correction form for reporting a wrong answer, link, or system detail. See [Reporting a correction](#reporting-a-correction). |
-| `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2 (MIT license), used to read the data file. To update it, copy `dist/js-yaml.min.js` from the npm package for a new 4.x version, keeping the license line at the top. Version 5 reads dates and empty files differently, and its browser copy is in a different place, so moving to it needs changes to the page and the scripts too. |
+| `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2 (MIT license), used by the scripts and tests to read the data file, and by the landscape page in a local preview, where there's no `data.json`. To update it, copy `dist/js-yaml.min.js` from the npm package for a new 4.x version, keeping the license line at the top. Version 5 reads dates and empty files differently, and its browser copy is in a different place, so moving to it needs changes to the page and the scripts too. |
 | `assets/css/` | The pages' styles: `landscape.css` for the landscape page and `scoring-metrics.css` for the Scoring metrics page. Keep the parts they share, such as the colors, fonts, header, and footer, in step. |
 | `assets/fonts/` | [Inter](https://github.com/rsms/inter) and [Lora](https://github.com/cyrealtype/Lora-Cyrillic), the site's fonts, Latin characters only, from Google Fonts. Both are under the SIL Open Font License; the license files are in the same folder. |
 

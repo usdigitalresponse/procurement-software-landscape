@@ -19,6 +19,21 @@ test("a record becomes a row with its points and section totals", () => {
   assert.equal(page.normalize({ Note: "Checked." }, criteria).notes[0], "Checked.");
 });
 
+test("a record from data.json goes back to the data file's shape, so the page and its CSV match", () => {
+  const { exportData } = require("../scripts/export-data.js");
+  const { exportRows, toCsv } = require("../assets/js/export.js");
+  const source = data();
+  const published = JSON.parse(exportData(source, criteria).json).governments;
+  const records = published.map(r => page.fromExport(r, criteria));
+  // Every field the data file has, with the same values, and nothing the export added.
+  assert.deepEqual(records, source);
+  // The page's Download CSV, made from these records, is the same as from the data file.
+  const csv = rs => { const { cols, records } = exportRows(rs, criteria); return toCsv(cols, records); };
+  assert.equal(csv(records), csv(source));
+  // A benchmark keeps Benchmark: true.
+  assert.equal(page.fromExport({ Government: "United Kingdom", Benchmark: true, Rank: null, Total: 90 }, criteria).Benchmark, true);
+});
+
 test("the search matches the government, system, vendor, or type, in any case", () => {
   const d = row({ state: "New York", name: "NYSCR", vendor: "Periscope", type: "eProcurement" });
   for (const q of ["new york", "nyscr", "PERISCOPE", "eprocure", "  york "]) assert.ok(page.matches(d, { q }), q);
