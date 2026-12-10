@@ -27,6 +27,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/check-links.js` | Checks that every link in the data file works. See [Link check](#link-check). |
 | `scripts/export-data.js` | Writes `data.json` and `data.csv` when the site is built. See [Using the data](#using-the-data). |
 | `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
+| `scripts/version-assets.js` | Adds the commit to the pages' script and stylesheet URLs when the site is built, such as `assets/js/page.js?v=1a2b3c4`, so browsers never mix a new page with a cached old script or stylesheet. See [Asset versions](#asset-versions). |
 | `tests/` | Tests for the scoring rules, the scripts, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/check-data.yml` | Checks the data, runs the tests, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/pages.yml` | Builds and publishes the site, with fresh Lighthouse scores, saves the scores and a dated copy of `data.json` to the `lighthouse-scores` branch, checks links weekly, and scores the site's own pages with Lighthouse. |
@@ -38,6 +39,12 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `assets/fonts/` | [Inter](https://github.com/rsms/inter) and [Lora](https://github.com/cyrealtype/Lora-Cyrillic), the site's fonts, Latin characters only, from Google Fonts. Both are under the SIL Open Font License; the license files are in the same folder. |
 
 The site is built and published to GitHub Pages by a GitHub Actions workflow each time a change is pushed to `main`. Changes appear on the site within a few minutes, or longer when the build has Lighthouse scans to run.
+
+### Asset versions
+
+GitHub Pages lets browsers keep each file for 10 minutes. So that a visitor who loaded the site just before a change is published doesn't get the new page with an old, cached script or stylesheet, the build runs `scripts/version-assets.js` just before the site is built. It adds the commit's short SHA to every `<script src>` and `<link rel="stylesheet">` URL in the published `index.html` and `_layouts/default.html`, such as `assets/js/page.js?v=1a2b3c4`, so each publish's pages ask for URLs the browser hasn't cached. The files in this repository keep plain paths, so local previews work as they are.
+
+The fonts aren't versioned. A font `<link rel="preload">` is only used if its URL exactly matches the one the stylesheet's `@font-face` asks for (`url("../fonts/…")`), and the fonts rarely change, so both keep plain URLs. If you change a font, give the file a new name. Icons and images aren't versioned either.
 
 ## Updating the data
 
@@ -152,8 +159,8 @@ To check the links yourself, install Node.js 22 or later and run `node scripts/c
 Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page layout, the scripts or the scoring rules, the tests, or the correction form is pushed to `main` or opened as a pull request, the "Check data" workflow runs three checks:
 
 - **check:** runs `scripts/check-data.js` on the data file, described below.
-- **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores and points into the data file, `data.json` and `data.csv`, the landscape page's filters, sorting, map colors and page address, and the link check's handling of sign-in pages and issues. They don't need a network connection.
-- **build:** runs the same steps as the site build, with the latest stored Lighthouse scores but without scanning or publishing, so a change that would stop the site from being published fails on its pull request instead of after it's merged.
+- **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the landscape page's filters, sorting, map colors and page address, and the link check's handling of sign-in pages and issues. They don't need a network connection.
+- **build:** runs the same steps as the site build, with the latest stored Lighthouse scores but without scanning or publishing, so a change that would stop the site from being published fails on its pull request instead of after it's merged. It also checks that the built pages load versioned scripts and stylesheets (see [Asset versions](#asset-versions)).
 
 `scripts/check-data.js` runs again on the published copy of the data file each time the site is built, after the Lighthouse scores are added, and a failed check stops the site from being published. It checks that:
 
