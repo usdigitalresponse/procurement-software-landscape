@@ -1,0 +1,445 @@
+// The landscape page's script: it loads the data file, scores it, and draws the map, the
+// summary figures, and the list of sites. index.html loads it last, after the files it
+// uses (js-yaml, scoring.js, export.js, page-logic.js, metrics.js, and map-layout.js).
+// Logic that doesn't touch the page belongs in assets/js/page-logic.js, where the tests
+// can check it.
+
+const DATA_URL = "Procurement-Software-Landscape.yaml";
+
+// The metrics, from assets/js/metrics.js. Each answer field in the YAML earns points,
+// worked out by assets/js/scoring.js under the points field name (key): G = General,
+// N = Notices list, P = Individual posting.
+const { CRITERIA } = metrics;
+const METRICS_URL = "Scoring-Metrics.html";
+// The correction form (.github/ISSUE_TEMPLATE/correction.yml), with the government filled in.
+const correctionUrl = state => "https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?" +
+  new URLSearchParams({ template: "correction.yml", title: `Correction: ${state}`, government: state });
+const critLink = c => `<a href="${METRICS_URL}#${c.anchor}" title="How this is scored">${c.label}</a>`;
+const GROUPS = { general: "General", notice: "Notices list", posting: "Individual posting" };
+const groupMax = g => CRITERIA.filter(c => c.group === g).reduce((a, c) => a + c.max, 0);
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isUrl = v => /^https?:\/\//i.test(String(v || "").trim());
+const color = pct => pct >= 75 ? "var(--score-good)" : pct >= 50 ? "var(--score-mid)" : "var(--score-bad-bar)";
+const extLink = u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}<span class="sr-only"> (opens in a new tab)</span></a>`;
+// Escape note text, then turn any bare URLs in it into links.
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => extLink(u.replace(/&amp;/g, "&")));
+
+let rows = [];        // ranked sites
+let benchmarks = [];  // shown separately, not ranked
+let sort = { key: "total", dir: -1 };
+const open = new Set();
+
+// The logic that doesn't touch the page (rows, filters, sorting, summary figures, map
+// colors, and the page address) is in assets/js/page-logic.js, where it's tested.
+const normalize = r => pageLogic.normalize(r, CRITERIA);
+
+function scoreCell(v, max) {
+  const pct = max ? (v / max) * 100 : 0;
+  return `<div class="score"><span>${v}<span class="sr-only"> of ${max}</span></span>` +
+    `<span class="bar" aria-hidden="true"><span style="width:${pct}%;background:${color(pct)}"></span></span></div>`;
+}
+
+// lighthouse is true for a Lighthouse score, which is a whole number, or "" when the page
+// hasn't been tested.
+function answerPill(val, pts, max, lighthouse) {
+  const v = String(val ?? "").trim();
+  if (lighthouse) {
+    return Number.isInteger(val)
+      ? `<span class="pill ${pts >= max ? "yes" : pts > 0 ? "part" : "no"}">${val}/100</span>`
+      : `<span class="pill na">Not tested</span>`;
+  }
+  const cls = /^yes$/i.test(v) ? "yes" : /^n\/a$/i.test(v) ? "na" : /^(no|print)$/i.test(v) || !v ? "no" : "part";
+  return `<span class="pill ${cls}">${esc(v || "—")}</span>`;
+}
+
+// Dates in the data file are 'YYYY-MM-DD', or "" when not recorded.
+const fmtDate = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ""))
+  ? new Date(s + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+  : "";
+const LIGHTHOUSE_PAGES = [
+  { label: "Notices list", measured: "Lighthouse measured, notices list", scores: ["N4", "N5"] },
+  { label: "Posting page", measured: "Lighthouse measured, posting page", scores: ["P7", "P8"] },
+];
+
+// When the record's two kinds of answers were last checked, and what each date covers:
+// the yes-or-no answers are checked by a person, and the Lighthouse scores automatically.
+function datesHtml(r) {
+  const manual = CRITERIA.filter(c => !LIGHTHOUSE.has(c.key));
+  const lighthouse = LIGHTHOUSE_PAGES.map(p => {
+    const date = fmtDate(r[p.measured]);
+    const scored = p.scores.some(k => Number.isInteger(r[CRITERIA.find(c => c.key === k).field]));
+    return `${p.label}: ${date ? date : scored ? "earlier manual test, date not recorded" : "not tested"}`;
+  }).join("<br>");
+  // Answers checked over a year ago may be out of date (the data check warns about them too).
+  const checked = String(r["Answers checked"] || "");
+  const old = pageLogic.answersOld(checked);
+  return `<h3>Dates</h3><dl class="links dates">
+    <dt>Answers checked</dt><dd>${fmtDate(checked) || "Not recorded"}${old ? " (over a year ago, so some answers may be out of date)" : ""}
+      <span class="hint">When a person last checked the ${manual.length} yes-or-no answers, worth ${manual.reduce((a, c) => a + c.max, 0)} points. They aren't rechecked automatically.</span></dd>
+    <dt>Lighthouse scores measured</dt><dd>${lighthouse}
+      <span class="hint">Measured automatically each week when the page can be scanned.</span></dd>
+  </dl>`;
+}
+
+// When the sample posting closes, if recorded, after its link. A closed one has usually
+// stopped working, so it says so.
+function postingClosesHtml(r) {
+  const closes = String(r["Sample posting closes"] || "");
+  if (!fmtDate(closes) || !isUrl(r["Sample posting URL"])) return "";
+  if (pageLogic.postingClosed(closes)) {
+    const stays = r["Closed postings stay public"] === "Yes";
+    return `<dd class="hint">Closed on ${fmtDate(closes)}${stays ? "" : ", so the link may no longer work"}.</dd>`;
+  }
+  return `<dd class="hint">Open until ${fmtDate(closes)}.</dd>`;
+}
+const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in" };
+
+function detail(d) {
+  const r = d.raw;
+  const linkRow = (label, v) => `<dt>${label}</dt><dd>${isUrl(v) ? extLink(String(v).trim()) : esc(v || "N/A")}</dd>`;
+  const section = g => {
+    const items = CRITERIA.filter(c => c.group === g).map(c => {
+      const pts = d.points[c.key];
+      return `<li><span>${critLink(c)}</span><span>${answerPill(r[c.field], pts, c.max, LIGHTHOUSE.has(c.key))} <strong>${pts}</strong>/${c.max}</span></li>`;
+    }).join("");
+    return `<h3>${GROUPS[g]} <small>${d[g + "Score"]} / ${groupMax(g)} pts</small></h3><ul class="crit">${items}</ul>`;
+  };
+  // General is short, so it shares a column with the notices list.
+  const groups = `<div>${section("general")}${section("notice")}</div><div>${section("posting")}</div>`;
+  return `<div class="detail-grid">
+    <div><p class="system"><strong>Government:</strong> ${esc(d.state)}<br><strong>Total:</strong> ${d.total} / 100 pts<br><strong>System:</strong> ${esc(d.name || "—")}<br><strong>Type:</strong> ${esc(d.type || "—")}<br><strong>Vendor:</strong> ${esc(d.vendor || "—")}</p>
+    <h3>Links</h3><dl class="links">
+      ${linkRow("Public site", r["Public site URL"])}
+      ${linkRow("Notices list", r["Notices list URL"])}
+      ${linkRow("Sample posting", r["Sample posting URL"])}${postingClosesHtml(r)}
+      <dt>Closed postings</dt><dd>${CLOSED_POSTINGS[r["Closed postings stay public"]] || "Not checked yet"}
+        <span class="hint">Whether a posting's page stays public after it closes. Not scored yet.</span></dd>
+    </dl>
+    ${datesHtml(r)}
+    ${d.notes.map(n => `<div class="note">${linkify(n)}</div>`).join("")}
+    <p class="report"><a href="${esc(correctionUrl(d.state))}">Report a correction for ${esc(d.state)}</a></p>
+    </div>${groups}</div>`;
+}
+
+// The filters as set on the page.
+const currentFilters = () => ({ q: $("#q").value, types: checkedValues("type-list"), vendors: checkedValues("vendor-list"), metrics: checkedMetrics() });
+
+function filtered() {
+  const filters = currentFilters();
+  return rows.filter(d => pageLogic.matches(d, filters));
+}
+
+const checkedValues = id => [...document.querySelectorAll(`#${id} input:checked`)].map(i => i.value);
+
+function fillChecks(id, values) {
+  $("#" + id).innerHTML = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b))
+    .map(v => `<label><input type="checkbox" value="${esc(v)}"> ${esc(v)}</label>`).join("");
+}
+
+function updateSummaries() {
+  const label = (id, all) => { const v = checkedValues(id); return v.length === 1 ? v[0] : v.length ? `${v.length} selected` : all; };
+  $("#type-summary").textContent = label("type-list", "All types");
+  $("#vendor-summary").textContent = label("vendor-list", "All vendors");
+  const n = checkedMetrics().length;
+  $("#metrics-summary").textContent = n ? `${n} selected` : "Any";
+}
+
+// Checked metric boxes as { c: criterion, yes: true for "Yes" or false for "No" }.
+const checkedMetrics = () => [...document.querySelectorAll("#metric-list input:checked")]
+  .map(i => ({ c: CRITERIA.find(c => c.key === i.dataset.key), yes: i.value === "yes" }));
+
+function fillMetrics() {
+  const box = (c, v) => `<input type="checkbox" data-key="${c.key}" value="${v}" aria-label="${esc(c.label)}: ${v === "yes" ? "Yes" : "No"}">`;
+  $("#metric-list").innerHTML = Object.keys(GROUPS).map(g =>
+    `<fieldset><legend>${GROUPS[g]}</legend>` +
+    CRITERIA.filter(c => c.group === g).map(c =>
+      `<div class="metric-row"><span>${esc(c.label)}${/lighthouse/i.test(c.field) ? " (90+)" : ""}</span>${box(c, "yes")}${box(c, "no")}</div>`).join("") +
+    `</fieldset>`).join("");
+}
+
+// Yes and No for the same metric can't both be checked.
+function exclusiveYesNo(e) {
+  const i = e.target;
+  if (i.checked) document.querySelector(`#metric-list input[data-key="${i.dataset.key}"]:not([value="${i.value}"])`).checked = false;
+}
+
+function render() {
+  const list = filtered().sort(pageLogic.compareRows(sort));
+  document.querySelectorAll("th[data-key]").forEach(th =>
+    th.setAttribute("aria-sort", th.dataset.key === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none"));
+  $("#count").textContent = `Showing ${list.length} of ${rows.length} sites`;
+  $("#tbl tbody").innerHTML = list.map(rowHtml).join("") || `<tr><td colspan="8">No sites match these filters.</td></tr>`;
+  $("#benchmark tbody").innerHTML = benchmarks.map(rowHtml).join("");
+  $("#expand-all").textContent = list.length && list.every(d => open.has(d.state)) ? "Collapse all" : "Expand all";
+  updateMap();
+}
+
+function rowHtml(d) {
+    const id = "d-" + d.state.replace(/\W+/g, "-");
+    const isOpen = open.has(d.state);
+    return `<tr class="row">
+      <td class="num">${d.benchmark ? `<span aria-hidden="true">—</span><span class="sr-only">Not ranked</span>` : d.rank}</td>
+      <td><button type="button" class="state-btn" aria-expanded="${isOpen}" aria-controls="${id}" data-state="${esc(d.state)}">${esc(d.state)}</button></td>
+      <td class="hide-sm">${esc(d.name || "—")}</td>
+      <td class="hide-sm">${esc(d.vendor)}</td>
+      <td class="num hide-sm">${d.generalScore}/${groupMax("general")}</td>
+      <td class="num hide-sm">${d.noticeScore}/${groupMax("notice")}</td>
+      <td class="num hide-sm">${d.postingScore}/${groupMax("posting")}</td>
+      <td class="num">${scoreCell(d.total, 100)}</td>
+    </tr>` + (isOpen ? `<tr class="detail" id="${id}"><td colspan="8">${detail(d)}</td></tr>` : "");
+}
+
+function stats() {
+  const s = pageLogic.summary(rows);
+  $("#stats").innerHTML = [
+    [s.count, "Sites reviewed"],
+    [s.average.toFixed(1), "Average score"],
+    [s.median, "Median score"],
+    [`${s.top}`, `Top score (${s.leaders.map(esc).join(", ")})`],
+  ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+}
+
+// Map: one equal circle per government on a hex grid. Each government's position is in
+// assets/js/map-layout.js, keyed by its Abbreviation, as [x, row].
+const { MAP_HEX } = mapLayout;
+const HEX_ROW = Math.sqrt(3) / 2;  // row spacing that makes every neighbor equidistant
+
+function map() {
+  const tiles = Object.values(MAP_HEX);
+  const minX = Math.min(...tiles.map(t => t[0])), maxX = Math.max(...tiles.map(t => t[0]));
+  const maxRow = Math.max(...tiles.map(t => t[1]));
+  const f = v => Math.round(v * 1000) / 1000;
+  const dots = rows.filter(d => MAP_HEX[d.abbr]).map(d => {
+    const [x, row] = MAP_HEX[d.abbr];
+    const cx = f(x - minX + .5), cy = f(row * HEX_ROW + .5);
+    return `<a href="#state=${encodeURIComponent(d.state)}" data-state="${esc(d.state)}" aria-label="${esc(d.state)}, ${d.total} of 100">` +
+      `<title></title><circle cx="${cx}" cy="${cy}" r=".46"/><text x="${cx}" y="${cy}" aria-hidden="true">${esc(d.abbr)}</text></a>`;
+  });
+  $("#map").innerHTML = `<svg viewBox="0 0 ${f(maxX - minX + 1)} ${f(maxRow * HEX_ROW + 1)}" role="group" aria-label="Map of the governments in the landscape">${dots.join("")}</svg>`;
+  // When the map scrolls sideways on a phone, start with its middle in view.
+  const box = $("#map");
+  box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+}
+
+// Fade the circles of governments that the current filters hide.
+let mapMetric = "total";  // key of what the map is colored by: "total" or a metric
+const LIGHTHOUSE = new Set(Object.keys(scoring.LIGHTHOUSE_NEEDS));
+const MAP_CLASSES = ["yes", "part", "no", "na"];
+// The total score, colored with the same bands as the list's score bars.
+const { MAP_TOTAL } = pageLogic;
+const mapChoice = key => key === MAP_TOTAL.key ? MAP_TOTAL : CRITERIA.find(c => c.key === key);
+
+// A button for the total score, then one per metric, grouped like the scoring metrics.
+// Narrow screens get the same choices as a dropdown instead (see the CSS).
+function mapControls() {
+  const option = c => `<option value="${c.key}">${esc(c.label)}</option>`;
+  $("#map-controls").innerHTML =
+    `<label class="map-select">Color the map by <select id="map-metric">` +
+    `<optgroup label="Overall">${option(MAP_TOTAL)}</optgroup>` +
+    Object.keys(GROUPS).map(g => `<optgroup label="${GROUPS[g]}">${CRITERIA.filter(c => c.group === g).map(option).join("")}</optgroup>`).join("") +
+    `</select></label>` +
+    `<section><h3>Overall</h3><div><button type="button" data-key="${MAP_TOTAL.key}" aria-pressed="false">${MAP_TOTAL.label}</button></div></section>` +
+    Object.keys(GROUPS).map(g =>
+    `<section><h3>${GROUPS[g]}</h3><div>` +
+    CRITERIA.filter(c => c.group === g).map(c =>
+      `<button type="button" data-key="${c.key}" aria-pressed="false">${esc(c.label)}</button>`).join("") +
+    `</div></section>`).join("");
+}
+
+// Color the circles by the chosen metric, fade those the filters hide, and update
+// the buttons and the legend.
+function updateMap() {
+  const shown = new Set(filtered().map(d => d.state));
+  const c = mapChoice(mapMetric);
+  const counts = new Map();  // legend counts, for the circles the filters show
+  const circles = document.querySelectorAll("#map a");
+  let showing = 0;
+  circles.forEach(a => {
+    const d = rows.find(r => r.state === a.dataset.state);
+    const isShown = shown.has(d.state);
+    a.classList.remove(...MAP_CLASSES);
+    a.classList.toggle("out", !isShown);
+    let label = `${d.state}, ${d.total} of 100`;
+    if (c) {
+      const [cls, text, spoken = text] = pageLogic.mapAnswer(d, c);
+      a.classList.add(cls);
+      if (isShown) counts.set(text, { cls, n: (counts.get(text)?.n || 0) + 1 });
+      label = `${d.state}, ${c.label}: ${spoken}`;
+    }
+    if (isShown) showing++;
+    // The same text for screen readers and, as a tooltip, for mouse users.
+    a.setAttribute("aria-label", label);
+    a.querySelector("title").textContent = label;
+  });
+  document.querySelectorAll("#map-controls button").forEach(b => b.setAttribute("aria-pressed", b.dataset.key === mapMetric));
+  $("#map-metric").value = mapMetric;
+  const order = ["Yes", "90–100", "75–100", "50–89", "50–74", "No", "Print only", "0–49", "N/A", "Not tested"];
+  $("#map-legend").innerHTML = c
+    ? `<strong>${c === MAP_TOTAL ? c.label : `${esc(GROUPS[c.group])}: ${critLink(c)}`}</strong>` +
+      [...counts].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
+        .map(([text, { cls, n }]) => `<span><span class="swatch ${cls}" aria-hidden="true"></span>${text} (${n})</span>`).join("") +
+      (showing < circles.length ? `<span>Showing ${showing} of ${circles.length} that match the filters</span>` : "")
+    : "";
+}
+
+function methodology() {
+  $("#method").innerHTML = `<table><thead><tr><th>Section</th><th>Criterion</th><th class="num">Max points</th></tr></thead><tbody>` +
+    CRITERIA.map(c => `<tr><td>${GROUPS[c.group]}</td><td>${critLink(c)}</td><td class="num">${c.max}</td></tr>`).join("") +
+    `<tr><th colspan="2">Total</th><th class="num">${CRITERIA.reduce((a, c) => a + c.max, 0)}</th></tr></tbody></table>` +
+    `<p>Lighthouse criteria award points on a sliding scale based on the page's Lighthouse score. See the <a href="${METRICS_URL}">full scoring metrics</a> for what each criterion means and why it matters.</p>`;
+}
+
+// Downloads the governments that match the filters, with the same columns and format as
+// the published data.csv, from assets/js/export.js. Benchmark sites aren't included.
+function toCsv() {
+  const shown = new Set(filtered());
+  const { cols, records } = dataExport.exportRows(rows.map(d => d.raw), CRITERIA);
+  const blob = new Blob([dataExport.toCsv(cols, records.filter((r, i) => shown.has(rows[i])))], { type: "text/csv" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "procurement-software-landscape.csv" });
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// Saves the filters, the map's metric, and an open government in the page address.
+function syncHash() {
+  const f = currentFilters();
+  const hash = pageLogic.encodeHash({ ...f, metrics: f.metrics.map(({ c, yes }) => ({ key: c.key, yes })), map: mapMetric, open: [...open] });
+  history.replaceState(null, "", hash || location.pathname);
+}
+
+// Sets the filters, the map's metric, and an open government from the page address.
+function readHash() {
+  const s = pageLogic.decodeHash(location.hash, CRITERIA);
+  $("#q").value = s.q;
+  document.querySelectorAll("#type-list input").forEach(i => i.checked = s.types.includes(i.value));
+  document.querySelectorAll("#vendor-list input").forEach(i => i.checked = s.vendors.includes(i.value));
+  document.querySelectorAll("#metric-list input").forEach(i =>
+    i.checked = s.metrics.some(m => m.key === i.dataset.key && m.yes === (i.value === "yes")));
+  updateSummaries();
+  mapMetric = s.map;
+  if (s.state) open.add(s.state);
+}
+
+// When the data was last published. The build writes the Lighthouse scores and points
+// into the data file each time, so its Last-Modified header, which GitHub Pages sets to
+// the deploy time, is when the scores were last updated, even without a commit. Shows
+// nothing if the header is missing.
+function showLastUpdated(res) {
+  const date = new Date(res.headers.get("Last-Modified") || "");
+  if (!isNaN(date)) $("#updated").textContent = `, last updated ${date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}`;
+}
+
+async function init() {
+  // The filters update the list as they change, so pressing Enter in the search box
+  // shouldn't submit the form and reload the page. Set up before the data loads.
+  $("form.controls").addEventListener("submit", e => e.preventDefault());
+  try {
+    const res = await fetch(DATA_URL, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status} loading ${DATA_URL}`);
+    const data = jsyaml.load(await res.text());
+    const all = (Array.isArray(data) ? data : []).map(normalize).filter(d => d.state);
+    rows = all.filter(d => !d.benchmark);
+    benchmarks = all.filter(d => d.benchmark);
+    showLastUpdated(res);
+  } catch (e) {
+    $("#main").innerHTML = `<div class="error" role="alert"><strong>Could not load the landscape.</strong> ${esc(e.message)}</div>`;
+    return;
+  }
+  // Competition ranking, as in data.json and data.csv: ties share a rank. Benchmark
+  // sites are already left out of rows.
+  const rank = dataExport.ranks(rows, d => d.total, () => false);
+  rows.forEach(d => d.rank = rank.get(d));
+
+  fillChecks("type-list", rows.flatMap(d => d.type.split(/,\s*/)));
+  fillChecks("vendor-list", rows.flatMap(d => d.vendor.split(/;\s*/)));
+  fillMetrics();
+  $("#benchmark").hidden = !benchmarks.length;
+  readHash();
+  stats();
+  mapControls();
+  map();
+  methodology();
+  render();
+  if (open.size) document.getElementById("d-" + [...open][0].replace(/\W+/g, "-"))?.scrollIntoView();
+
+  $("#metric-list").addEventListener("input", exclusiveYesNo);
+  ["#q", "#type-list", "#vendor-list", "#metric-list"].forEach(s => $(s).addEventListener("input", () => { updateSummaries(); render(); syncHash(); }));
+  const menus = document.querySelectorAll(".menu");
+  menus.forEach(menu => {
+    menu.querySelector(".menu-clear").addEventListener("click", () => {
+      menu.querySelectorAll("input").forEach(i => i.checked = false);
+      updateSummaries();
+      render();
+      syncHash();
+    });
+    // Only one menu open at a time; close on Escape or a click outside it.
+    menu.addEventListener("toggle", () => { if (menu.open) menus.forEach(m => m !== menu && (m.open = false)); });
+    menu.addEventListener("keydown", e => {
+      if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+    });
+  });
+  document.addEventListener("click", e => menus.forEach(m => { if (m.open && !m.contains(e.target)) m.open = false; }));
+  document.querySelectorAll("th[data-key] button").forEach(b => b.addEventListener("click", () => {
+    const key = b.parentElement.dataset.key;
+    sort = { key, dir: sort.key === key ? -sort.dir : (["state", "name", "vendor", "rank"].includes(key) ? 1 : -1) };
+    render();
+  }));
+  $("#main").addEventListener("click", e => {
+    const b = e.target.closest(".state-btn");
+    if (!b) return;
+    const s = b.dataset.state;
+    open.has(s) ? open.delete(s) : open.add(s);
+    render();
+    syncHash();
+    document.querySelector(`.state-btn[data-state="${CSS.escape(s)}"]`)?.focus();
+  });
+  // A button colors the map by the total score or that metric.
+  $("#map-controls").addEventListener("click", e => {
+    const b = e.target.closest("button[data-key]");
+    if (!b) return;
+    mapMetric = b.dataset.key;
+    updateMap();
+    syncHash();
+  });
+  $("#map-metric").addEventListener("change", e => {
+    mapMetric = e.target.value;
+    updateMap();
+    syncHash();
+  });
+  // A map circle opens that government's details in the table and scrolls to them,
+  // clearing the filters first if they hide it.
+  $("#map").addEventListener("click", e => {
+    const a = e.target.closest("a[data-state]");
+    if (!a) return;
+    e.preventDefault();
+    const s = a.dataset.state;
+    if (!filtered().some(d => d.state === s)) {
+      $("#q").value = "";
+      document.querySelectorAll(".menu input").forEach(i => i.checked = false);
+      updateSummaries();
+    }
+    open.add(s);
+    render();
+    syncHash();
+    const id = "d-" + s.replace(/\W+/g, "-");
+    document.getElementById(id)?.scrollIntoView({ block: "center" });
+    document.querySelector(`.state-btn[data-state="${CSS.escape(s)}"]`)?.focus({ preventScroll: true });
+  });
+  $("#expand-all").addEventListener("click", () => {
+    const list = filtered();
+    const all = list.every(d => open.has(d.state));
+    list.forEach(d => all ? open.delete(d.state) : open.add(d.state));
+    render();
+    syncHash();
+  });
+  $("#csv").addEventListener("click", toCsv);
+  window.addEventListener("hashchange", () => {
+    open.clear();
+    readHash();
+    render();
+    if (open.size) document.getElementById("d-" + [...open][0].replace(/\W+/g, "-"))?.scrollIntoView();
+  });
+}
+init();

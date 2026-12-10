@@ -59,7 +59,7 @@ The same checks run automatically on every pull request. If they find a problem,
 
 ## Changing the site or the scripts
 
-The site is a single page, [`index.html`](./index.html), which reads the data file in the browser. The scoring metrics page is [`Scoring-Metrics.md`](./Scoring-Metrics.md), rendered by GitHub Pages with [`_layouts/default.html`](./_layouts/default.html). The scripts in [`scripts/`](./scripts) check the data, collect Lighthouse scores, and check links. The [README](./README.md) explains each of them.
+The site is a single page, [`index.html`](./index.html), which reads the data file in the browser. Its script is [`assets/js/page.js`](./assets/js/page.js); the parts the tests check are in [`assets/js/page-logic.js`](./assets/js/page-logic.js). The scoring metrics page is [`Scoring-Metrics.md`](./Scoring-Metrics.md), rendered by GitHub Pages with [`_layouts/default.html`](./_layouts/default.html). The scripts in [`scripts/`](./scripts) check the data, collect Lighthouse scores, and check links. The [README](./README.md) explains each of them.
 
 - **Preview the site** with any static file server, such as `python -m http.server 8000`, and open http://localhost:8000/. The page can't load its data when opened as a file.
 - **Keep the metric list in step.** If you rename a heading in `Scoring-Metrics.md`, update its `anchor` in the `CRITERIA` list in [`assets/js/metrics.js`](./assets/js/metrics.js). If you add, remove, or rename a metric, also update the list of metrics in the [correction form](./.github/ISSUE_TEMPLATE/correction.yml). The data checks catch all of these.
