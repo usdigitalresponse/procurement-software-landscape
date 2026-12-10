@@ -29,10 +29,11 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
 | `scripts/version-assets.js` | Adds the commit to the pages' script and stylesheet URLs when the site is built, such as `assets/js/page.js?v=1a2b3c4`, so browsers never mix a new page with a cached old script or stylesheet. See [Asset versions](#asset-versions). |
 | `tests/` | Tests for the scoring rules, the scripts, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
-| `.github/workflows/check-data.yml` | Checks the data, runs the tests, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
+| `.github/workflows/check-data.yml` | Checks the data, runs the tests, checks the JavaScript with ESLint, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
+| `eslint.config.js` | ESLint's settings for the "lint" check. It imports nothing, so ESLint runs with `npx` and the repository needs no installed packages. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/pages.yml` | Builds and publishes the site, with fresh Lighthouse scores, saves the scores and a dated copy of `data.json` to the `lighthouse-scores` branch, checks links weekly, and scores the site's own pages with Lighthouse. |
 | `.github/actions/restore-scores/` | Reads the stored Lighthouse scores from the `lighthouse-scores` branch, for both workflows. See [Lighthouse scores](#lighthouse-scores). |
-| `.github/dependabot.yml` | Opens a pull request each month when the actions the workflows use have new versions. It can't see `LIGHTHOUSE_VERSION` in `pages.yml` or `assets/js/js-yaml.min.js`, so update those by hand. |
+| `.github/dependabot.yml` | Opens a pull request each month when the actions the workflows use have new versions. It can't see `LIGHTHOUSE_VERSION` in `pages.yml`, `ESLINT_VERSION` in `check-data.yml`, or `assets/js/js-yaml.min.js`, so update those by hand. |
 | `.github/ISSUE_TEMPLATE/correction.yml` | The correction form for reporting a wrong answer, link, or system detail. See [Reporting a correction](#reporting-a-correction). |
 | `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2 (MIT license), used to read the data file. To update it, copy `dist/js-yaml.min.js` from the npm package for a new 4.x version, keeping the license line at the top. Version 5 reads dates and empty files differently, and its browser copy is in a different place, so moving to it needs changes to the page and the scripts too. |
 | `assets/css/` | The pages' styles: `landscape.css` for the landscape page and `scoring-metrics.css` for the Scoring metrics page. Keep the parts they share, such as the colors, fonts, header, and footer, in step. |
@@ -156,10 +157,11 @@ To check the links yourself, install Node.js 22 or later and run `node scripts/c
 
 ### Automatic checks
 
-Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page layout, the scripts or the scoring rules, the tests, or the correction form is pushed to `main` or opened as a pull request, the "Check data" workflow runs three checks:
+Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page layout, the scripts or the scoring rules, the tests, the ESLint settings, or the correction form is pushed to `main` or opened as a pull request, the "Check data" workflow runs four checks:
 
 - **check:** runs `scripts/check-data.js` on the data file, described below.
 - **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the landscape page's filters, sorting, map colors and page address, and the link check's handling of sign-in pages and issues. They don't need a network connection.
+- **lint:** checks the JavaScript in `assets/js`, `scripts`, and `tests` with [ESLint](https://eslint.org/)'s recommended rules, which catch mistakes such as misspelled or unused variables and unreachable code. The settings are in `eslint.config.js`, and the ESLint version is `ESLINT_VERSION` in `check-data.yml`.
 - **build:** runs the same steps as the site build, with the latest stored Lighthouse scores but without scanning or publishing, so a change that would stop the site from being published fails on its pull request instead of after it's merged. It also checks that the built pages load versioned scripts and stylesheets (see [Asset versions](#asset-versions)).
 
 `scripts/check-data.js` runs again on the published copy of the data file each time the site is built, after the Lighthouse scores are added, and a failed check stops the site from being published. It checks that:
@@ -190,7 +192,11 @@ node scripts/check-data.js
 node --test
 ```
 
-When you change a script, the scoring rules, or `assets/js/page-logic.js`, add or update a test in `tests/` for the change. The tests use Node.js's built-in test runner, so there's nothing to install.
+```bash
+npx eslint@10.16.0
+```
+
+When you change a script, the scoring rules, or `assets/js/page-logic.js`, add or update a test in `tests/` for the change. The tests use Node.js's built-in test runner, so there's nothing to install. `npx` downloads ESLint the first time you run it; use the same version as `ESLINT_VERSION` in `check-data.yml`.
 
 ## Using the data
 

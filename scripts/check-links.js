@@ -98,7 +98,7 @@ function isSignInRedirect(original, final) {
   try {
     const a = new URL(original), b = new URL(final);
     return a.href !== b.href && !isSignInPage(a) && isSignInPage(b);
-  } catch (e) {
+  } catch {
     return false;
   }
 }

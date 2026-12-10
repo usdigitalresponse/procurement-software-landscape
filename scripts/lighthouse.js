@@ -80,7 +80,7 @@ const endedOnSignIn = (url, stored) => Number.isInteger(stored?.performance) && 
 const BOT_CHECK_PATH = /\/browser_check\/?$/i;
 const BOT_CHECK_HOST = /(^|\.)perfdrive\.com$/i;
 const isBotCheck = u => {
-  try { const x = new URL(u); return BOT_CHECK_PATH.test(x.pathname) || BOT_CHECK_HOST.test(x.hostname); } catch (e) { return false; }
+  try { const x = new URL(u); return BOT_CHECK_PATH.test(x.pathname) || BOT_CHECK_HOST.test(x.hostname); } catch { return false; }
 };
 // True if the stored scores for url are from a scan that ended on a bot check.
 const endedOnBotCheck = (url, stored) => Number.isInteger(stored?.performance) && !!stored.finalUrl && isBotCheck(stored.finalUrl) && !isBotCheck(url);
@@ -128,7 +128,7 @@ function runOnce(url) {
 
   if (res.error) return { error: res.error.code === "ETIMEDOUT" ? "timed out" : res.error.message };
   let lhr;
-  try { lhr = JSON.parse(res.stdout); } catch (e) {
+  try { lhr = JSON.parse(res.stdout); } catch {
     return { error: (res.stderr || "").trim().split("\n").pop() || `Lighthouse exited with code ${res.status}` };
   }
   if (lhr.runtimeError) return { error: `${lhr.runtimeError.code}: ${lhr.runtimeError.message}` };
@@ -184,7 +184,7 @@ function scan(resultsFile, urls) {
 // True if two final URLs are the same page: the same site and path. The query and
 // fragment are left out, since some sites add a session ID that changes every visit.
 function samePage(a, b) {
-  const page = u => { try { const x = new URL(u); return x.origin + x.pathname; } catch (e) { return null; } };
+  const page = u => { try { const x = new URL(u); return x.origin + x.pathname; } catch { return null; } };
   return !!a && !!b && page(a) !== null && page(a) === page(b);
 }
 
