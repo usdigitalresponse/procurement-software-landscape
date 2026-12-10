@@ -1718,6 +1718,21 @@
           "measured": "2026-12-08T18:52:24.394Z"
         }
       ]
+    },
+    "https://app.az.gov/page.aspx/en/bpm/process_manage_extranet/13979": {
+      "performance": 81,
+      "accessibility": 93,
+      "finalUrl": "https://app.az.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-10T17:38:04.594Z",
+      "checked": "2026-12-10T17:38:04.594Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 81,
+          "accessibility": 93,
+          "measured": "2026-12-10T17:38:04.594Z"
+        }
+      ]
     }
   }
 }
