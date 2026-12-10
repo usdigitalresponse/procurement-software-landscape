@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Load scripts, fonts, images, and the data file only from this site. Keep in step with
+     _layouts/default.html; see "Changing the site or the scripts" in CONTRIBUTING.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <title>Procurement Software Landscape</title>
 <meta name="description" content="Catalogs and scores the public solicitation websites of U.S. states, territories, and DC.">
 <link rel="icon" href="assets/favicon.jpeg" type="image/jpeg">
