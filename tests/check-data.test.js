@@ -65,6 +65,20 @@ test("the landscape page loads the metric list and map layout instead of its own
   }
 });
 
+test("both pages have the same Content-Security-Policy, which allows scripts only from this site", () => {
+  const policy = file => {
+    const m = read(file).match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+    assert.ok(m, `${file} has a Content-Security-Policy`);
+    return m[1];
+  };
+  const page = policy("index.html");
+  assert.equal(policy("_layouts/default.html"), page);
+  const directives = Object.fromEntries(page.split(";").map(d => d.trim().split(/\s+/)).map(([name, ...sources]) => [name, sources]));
+  assert.deepEqual(directives["default-src"], ["'none'"]);
+  assert.deepEqual(directives["script-src"], ["'self'"]);
+  assert.deepEqual(directives["base-uri"], ["'none'"]);
+});
+
 test("every map position is a two-letter abbreviation and a whole or half step", () => {
   for (const [abbr, [x, row]] of Object.entries(MAP_HEX)) {
     assert.match(abbr, /^[A-Z]{2}$/);
