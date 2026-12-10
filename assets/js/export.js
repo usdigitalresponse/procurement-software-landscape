@@ -1,6 +1,6 @@
 // Ranking, and the rows and CSV of the published data. scripts/export-data.js uses it to
 // write data.json and data.csv when the site is built, and the landscape page
-// (index.html) uses it for ranks and for its Download CSV button, so they all agree.
+// (assets/js/page.js) uses it for ranks and for its Download CSV button, so they all agree.
 //
 // In the browser this file defines window.dataExport, and needs assets/js/scoring.js
 // loaded first. In Node.js, require() it.

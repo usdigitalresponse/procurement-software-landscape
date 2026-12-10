@@ -52,8 +52,17 @@ test("the landscape page loads the metric list and map layout instead of its own
   for (const src of ["export.js", "page-logic.js"]) {
     assert.ok(html.indexOf("assets/js/scoring.js") < html.indexOf(`assets/js/${src}`), `scoring.js loads before ${src}`);
   }
-  assert.doesNotMatch(html, /const CRITERIA = \[/);
-  assert.doesNotMatch(html, /const MAP_HEX = \{/);
+  // page.js uses all of them, so it loads last. The page has no script of its own, so a
+  // Content-Security-Policy can leave out inline scripts.
+  const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map(m => m[0]);
+  assert.equal(scripts.at(-1), '<script src="assets/js/page.js"></script>');
+  assert.ok(scripts.every(s => / src="/.test(s)), "every script is loaded from a file");
+  assert.doesNotMatch(html, / on[a-z]+="/, "no inline event handlers");
+  const page = read("assets/js/page.js");
+  for (const text of [html, page]) {
+    assert.doesNotMatch(text, /const CRITERIA = \[/);
+    assert.doesNotMatch(text, /const MAP_HEX = \{/);
+  }
 });
 
 test("every map position is a two-letter abbreviation and a whole or half step", () => {

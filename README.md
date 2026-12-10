@@ -17,7 +17,8 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `assets/js/metrics.js` | The list of metrics: each one's answer field, points field, maximum points, label, and heading in `Scoring-Metrics.md`. The landscape page and the scripts both use it. See [Points](#points). |
 | `assets/js/map-layout.js` | Each government's position on the landscape page's map. See [The map](#the-map). |
 | `assets/js/export.js` | Ranks the governments and writes the rows of `data.json` and `data.csv`. The build and the landscape page's Download CSV button both use it. See [Using the data](#using-the-data). |
-| `assets/js/page-logic.js` | The landscape page's logic that doesn't touch the page itself: filtering and sorting the list, the summary figures, the map's colors, and the filters saved in the page address. It's kept apart from `index.html` so the tests can check it. |
+| `assets/js/page-logic.js` | The landscape page's logic that doesn't touch the page itself: filtering and sorting the list, the summary figures, the map's colors, and the filters saved in the page address. It's kept apart from `assets/js/page.js` so the tests can check it. |
+| `assets/js/page.js` | The landscape page's script: it loads the data file and draws the map, the summary figures, and the list of sites. `index.html` loads it last, after the other files in `assets/js`. |
 | [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
 | [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `Procurement-Software-Landscape.yaml` in the browser. |
 | `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md`. |

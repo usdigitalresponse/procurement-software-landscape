@@ -1,7 +1,7 @@
 // The landscape page's logic that doesn't touch the page itself: turning a record into a
 // row, filtering and sorting, the summary figures, the map's colors, and the filters
-// saved in the page address. index.html calls these, and tests/page-logic.test.js tests
-// them, since the page's own code can't run outside a browser.
+// saved in the page address. assets/js/page.js calls these, and tests/page-logic.test.js
+// tests them, since the page's own code can't run outside a browser.
 //
 // In the browser this file defines window.pageLogic, and needs assets/js/scoring.js
 // loaded first. In Node.js, require() it.
