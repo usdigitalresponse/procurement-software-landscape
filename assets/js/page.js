@@ -21,7 +21,6 @@ const groupMax = g => CRITERIA.filter(c => c.group === g).reduce((a, c) => a + c
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const isUrl = v => /^https?:\/\//i.test(String(v || "").trim());
-const color = pct => pct >= 75 ? "var(--score-good)" : pct >= 50 ? "var(--score-mid)" : "var(--score-bad-bar)";
 const extLink = u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}<span class="sr-only"> (opens in a new tab)</span></a>`;
 // Escape note text, then turn any bare URLs in it into links.
 const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => extLink(u.replace(/&amp;/g, "&")));
@@ -35,11 +34,15 @@ const open = new Set();
 // colors, and the page address) is in assets/js/page-logic.js, where it's tested.
 const normalize = r => pageLogic.normalize(r, CRITERIA);
 
+// A score and its bar. The bar's color comes from its class; its width is set by sizeBars
+// once it's on the page, since the Content-Security-Policy blocks style attributes in HTML.
 function scoreCell(v, max) {
   const pct = max ? (v / max) * 100 : 0;
+  const band = pct >= 75 ? "good" : pct >= 50 ? "mid" : "bad";
   return `<div class="score"><span>${v}<span class="sr-only"> of ${max}</span></span>` +
-    `<span class="bar" aria-hidden="true"><span style="width:${pct}%;background:${color(pct)}"></span></span></div>`;
+    `<span class="bar" aria-hidden="true"><span class="${band}" data-pct="${pct}"></span></span></div>`;
 }
+const sizeBars = root => root.querySelectorAll(".bar > span[data-pct]").forEach(s => { s.style.width = s.dataset.pct + "%"; });
 
 // lighthouse is true for a Lighthouse score, which is a whole number, or "" when the page
 // hasn't been tested.
@@ -172,6 +175,8 @@ function render() {
   $("#count").textContent = `Showing ${list.length} of ${rows.length} sites`;
   $("#tbl tbody").innerHTML = list.map(rowHtml).join("") || `<tr><td colspan="8">No sites match these filters.</td></tr>`;
   $("#benchmark tbody").innerHTML = benchmarks.map(rowHtml).join("");
+  sizeBars($("#tbl"));
+  sizeBars($("#benchmark"));
   $("#expand-all").textContent = list.length && list.every(d => open.has(d.state)) ? "Collapse all" : "Expand all";
   updateMap();
 }
