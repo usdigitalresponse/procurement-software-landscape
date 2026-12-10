@@ -1,8 +1,10 @@
 # Checks the data and the scripts before a change reaches main, whenever the data file,
 # the landscape page, the metric list and scoring rules (assets/js), the styles (assets/css),
-# the scoring metrics page, the correction form, the scripts, or their tests change:
+# the scoring metrics page, the correction form, the scripts, their tests, or the ESLint
+# settings change:
 # - "check" checks the data file against the scoring rules;
 # - "test" runs the tests in tests/;
+# - "lint" checks the JavaScript with ESLint, using the settings in eslint.config.js;
 # - "build" runs the same build steps as the "Build and publish site" workflow, without
 #   scanning or publishing, so a change that would break publishing fails here instead.
 # Keep the job IDs, since they're the names of the checks GitHub shows on pull requests.
@@ -20,6 +22,7 @@ on:
       - assets/css/**
       - scripts/**
       - tests/**
+      - eslint.config.js
       - .github/ISSUE_TEMPLATE/correction.yml
       - .github/workflows/check-data.yml
       - .github/actions/**
@@ -33,10 +36,16 @@ on:
       - assets/css/**
       - scripts/**
       - tests/**
+      - eslint.config.js
       - .github/ISSUE_TEMPLATE/correction.yml
       - .github/workflows/check-data.yml
       - .github/actions/**
   workflow_dispatch:
+
+env:
+  # The ESLint version the "lint" job runs. Dependabot can't see it, so update it by hand,
+  # along with the version in eslint.config.js's comments and in CONTRIBUTING.md.
+  ESLINT_VERSION: 10.16.0
 
 permissions:
   contents: read
@@ -59,6 +68,15 @@ jobs:
         with:
           node-version: 22
       - run: node --test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npx --yes "eslint@$ESLINT_VERSION"
 
   build:
     runs-on: ubuntu-latest
