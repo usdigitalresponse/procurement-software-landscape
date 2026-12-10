@@ -55,7 +55,7 @@ test("the landscape page loads the metric list and map layout instead of its own
   // page.js uses all of them, so it loads last. The page has no script of its own, so a
   // Content-Security-Policy can leave out inline scripts.
   const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map(m => m[0]);
-  assert.equal(scripts.at(-1), '<script src="assets/js/page.js"></script>');
+  assert.equal(scripts.at(-1), '<script src="assets/js/page.js">');
   assert.ok(scripts.every(s => / src="/.test(s)), "every script is loaded from a file");
   assert.doesNotMatch(html, / on[a-z]+="/, "no inline event handlers");
   const page = read("assets/js/page.js");
