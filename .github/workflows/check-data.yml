@@ -1,6 +1,6 @@
 # Checks the data and the scripts before a change reaches main, whenever the data file,
-# the landscape page, the metric list and scoring rules (assets/js), the scoring metrics page, the
-# correction form, the scripts, or their tests change:
+# the landscape page, the metric list and scoring rules (assets/js), the styles (assets/css),
+# the scoring metrics page, the correction form, the scripts, or their tests change:
 # - "check" checks the data file against the scoring rules;
 # - "test" runs the tests in tests/;
 # - "build" runs the same build steps as the "Build and publish site" workflow, without
@@ -17,6 +17,7 @@ on:
       - Scoring-Metrics.md
       - _layouts/**
       - assets/js/**
+      - assets/css/**
       - scripts/**
       - tests/**
       - .github/ISSUE_TEMPLATE/correction.yml
@@ -29,6 +30,7 @@ on:
       - Scoring-Metrics.md
       - _layouts/**
       - assets/js/**
+      - assets/css/**
       - scripts/**
       - tests/**
       - .github/ISSUE_TEMPLATE/correction.yml
