@@ -113,6 +113,10 @@ jobs:
       # After the Lighthouse scores and dates are written, so the files match the site.
       - name: Write data.json and data.csv
         run: node scripts/export-data.js "${{ steps.pages.outputs.base_url }}/"
+      # So each deploy's pages load that deploy's scripts and stylesheets, never copies
+      # a browser cached from the last deploy. Only this build's copy of the pages changes.
+      - name: Add the version to the pages' script and stylesheet URLs
+        run: node scripts/version-assets.js "${GITHUB_SHA::7}"
       - uses: actions/jekyll-build-pages@v1
       - uses: actions/upload-pages-artifact@v5
       # For the save-scores job, which stores them once the site is published.

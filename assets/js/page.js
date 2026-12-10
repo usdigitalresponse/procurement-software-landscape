@@ -7,7 +7,8 @@
 // The data, as the build publishes it: data.json, written by scripts/export-data.js.
 const DATA_URL = "data.json";
 // The data file itself, for a local preview, where no build has written data.json. Read
-// with js-yaml, which is loaded only then.
+// with js-yaml, which is loaded only then. scripts/version-assets.js doesn't version this
+// URL, since it isn't in a <script> tag, but the published site never loads it.
 const YAML_URL = "Procurement-Software-Landscape.yaml";
 const YAML_LIB = "assets/js/js-yaml.min.js";
 

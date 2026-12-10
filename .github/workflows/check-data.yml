@@ -7,6 +7,7 @@
 # - "lint" checks the JavaScript with ESLint, using the settings in eslint.config.js;
 # - "build" runs the same build steps as the "Build and publish site" workflow, without
 #   scanning or publishing, so a change that would break publishing fails here instead.
+#   It also checks that the built pages load versioned scripts and stylesheets.
 # Keep the job IDs, since they're the names of the checks GitHub shows on pull requests.
 name: Check data
 
@@ -98,4 +99,13 @@ jobs:
         run: node scripts/check-data.js
       - name: Write data.json and data.csv
         run: node scripts/export-data.js https://usdigitalresponse.github.io/procurement-software-landscape/
+      - name: Add the version to the pages' script and stylesheet URLs
+        run: node scripts/version-assets.js "${GITHUB_SHA::7}"
       - uses: actions/jekyll-build-pages@v1
+      - name: Check the built pages load versioned scripts and stylesheets
+        run: |
+          v="?v=${GITHUB_SHA::7}"
+          grep -qF "assets/js/page.js$v\"" _site/index.html
+          grep -qF "assets/css/landscape.css$v\"" _site/index.html
+          grep -qF "assets/css/scoring-metrics.css$v\"" _site/Scoring-Metrics.html
+          echo "The built pages' script and stylesheet URLs end in $v."
