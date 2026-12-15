@@ -2195,6 +2195,21 @@
           "measured": "2026-12-15T19:47:44.496Z"
         }
       ]
+    },
+    "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bpm/process_manage_extranet/1038": {
+      "performance": 89,
+      "accessibility": 100,
+      "finalUrl": "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-15T19:51:34.978Z",
+      "checked": "2026-12-15T19:51:34.978Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 89,
+          "accessibility": 100,
+          "measured": "2026-12-15T19:51:34.978Z"
+        }
+      ]
     }
   }
 }
