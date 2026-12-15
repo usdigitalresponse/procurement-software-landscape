@@ -2150,6 +2150,21 @@
           "measured": "2026-12-14T06:51:28.395Z"
         }
       ]
+    },
+    "https://vendor.myfloridamarketplace.com/search/bids/detail/17277": {
+      "performance": 78,
+      "accessibility": 100,
+      "finalUrl": "https://vendor.myfloridamarketplace.com/search/bids/detail/17277",
+      "measured": "2026-12-15T18:10:55.516Z",
+      "checked": "2026-12-15T18:10:55.516Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 78,
+          "accessibility": 100,
+          "measured": "2026-12-15T18:10:55.516Z"
+        }
+      ]
     }
   }
 }
