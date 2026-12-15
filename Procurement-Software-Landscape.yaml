@@ -85,7 +85,7 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': Yes
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -415,7 +415,7 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': Yes
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -535,7 +535,7 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -685,7 +685,7 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -775,7 +775,7 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -1225,7 +1225,7 @@
     'Project summary': Yes
     'Data export of posting': No
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -1435,7 +1435,7 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -1585,7 +1585,7 @@
     'Project summary': Yes
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': Yes
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -1645,7 +1645,7 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
@@ -1705,7 +1705,7 @@
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': No
-    'Closed postings stay public': ""
+    'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
