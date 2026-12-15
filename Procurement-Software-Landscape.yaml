@@ -789,8 +789,8 @@
     'Notices list URL': 'https://guest.supplier.systems.state.mn.us/psc/fmssupap/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL'
     'Sample posting URL': N/A
     'Sample posting closes': ""
-    Note: ""
-    'Answers checked': ""
+    Note: 'The list leaves out some opportunities, such as professional and technical contracts and construction, which the Office of State Procurement lists separately. Postings open without an address of their own. The postings checked named a contact but no email, so Contact name and email is No. Each posting''s bid package includes an Event Bid Package XML file that hasn''t been checked as a data export. A Radware bot check can appear while browsing (checked December 2026).'
+    'Answers checked': '2026-12-15'
     'Web design system in use': No
     'Data standard is published': No
     'Notices list has a direct URL': Yes
@@ -801,7 +801,7 @@
     'Lighthouse measured, notices list': ""
     'Direct URL to an individual posting': No
     'Individual posting page': Yes
-    'Contact name and email': Yes
+    'Contact name and email': No
     'Project summary': No
     'Data export of posting': No
     'Documents without registration': Yes
