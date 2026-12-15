@@ -4,7 +4,7 @@
   "site": "https://usdigitalresponse.github.io/procurement-software-landscape/",
   "methodology": "https://usdigitalresponse.github.io/procurement-software-landscape/Scoring-Metrics.html",
   "source": "https://github.com/usdigitalresponse/procurement-software-landscape",
-  "generated": "2026-12-15T18:28:17.534Z",
+  "generated": "2026-12-15T18:48:02.436Z",
   "metrics": [
     {
       "points": "G1",
@@ -736,7 +736,7 @@
       "Total": 78
     },
     {
-      "Rank": 46,
+      "Rank": 45,
       "Government": "Guam",
       "Abbreviation": "GU",
       "Benchmark": false,
@@ -981,7 +981,7 @@
       "Total": 29
     },
     {
-      "Rank": 44,
+      "Rank": 43,
       "Government": "Iowa",
       "Abbreviation": "IA",
       "Benchmark": false,
@@ -1324,7 +1324,7 @@
       "Total": 74
     },
     {
-      "Rank": 48,
+      "Rank": 47,
       "Government": "Michigan",
       "Abbreviation": "MI",
       "Benchmark": false,
@@ -1373,7 +1373,7 @@
       "Total": 20
     },
     {
-      "Rank": 40,
+      "Rank": 47,
       "Government": "Minnesota",
       "Abbreviation": "MN",
       "Benchmark": false,
@@ -1384,8 +1384,8 @@
       "Notices list URL": "https://guest.supplier.systems.state.mn.us/psc/fmssupap/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL",
       "Sample posting URL": "N/A",
       "Sample posting closes": "",
-      "Note": "",
-      "Answers checked": "",
+      "Note": "The list leaves out some opportunities, such as professional and technical contracts and construction, which the Office of State Procurement lists separately. Postings open without an address of their own. The postings checked named a contact but no email, so Contact name and email is No. Each posting's bid package includes an Event Bid Package XML file that hasn't been checked as a data export. A Radware bot check can appear while browsing (checked December 2026).",
+      "Answers checked": "2026-12-15",
       "Web design system in use": "No",
       "Data standard is published": "No",
       "Notices list has a direct URL": "Yes",
@@ -1396,7 +1396,7 @@
       "Lighthouse measured, notices list": "",
       "Direct URL to an individual posting": "No",
       "Individual posting page": "Yes",
-      "Contact name and email": "Yes",
+      "Contact name and email": "No",
       "Project summary": "No",
       "Data export of posting": "No",
       "Documents without registration": "Yes",
@@ -1413,13 +1413,13 @@
       "N5": 0,
       "P1": 0,
       "P2": 5,
-      "P3": 5,
+      "P3": 0,
       "P4": 0,
       "P5": 0,
       "P6": 5,
       "P7": 0,
       "P8": 0,
-      "Total": 25
+      "Total": 20
     },
     {
       "Rank": 13,
@@ -1520,7 +1520,7 @@
       "Total": 40
     },
     {
-      "Rank": 44,
+      "Rank": 43,
       "Government": "Montana",
       "Abbreviation": "MT",
       "Benchmark": false,
@@ -2696,7 +2696,7 @@
       "Total": 42
     },
     {
-      "Rank": 47,
+      "Rank": 46,
       "Government": "Washington",
       "Abbreviation": "WA",
       "Benchmark": false,
