@@ -28,7 +28,7 @@ Lighthouse scores are measured automatically each week, so please don't report a
 
 ## Checking a government's answers
 
-Work through each yes-or-no metric in [Scoring-Metrics.md](./Scoring-Metrics.md) for the government's site:
+Work through each yes-or-no metric in [Scoring-Metrics.md](./Scoring-Metrics.md) for the government's site. Its section [How the data is collected](./Scoring-Metrics.md#how-the-data-is-collected) explains how each answer is tested, and how borderline cases have been decided.
 
 1. **Use a private browser window, signed out.** The metrics are about what the public can see without registering, so don't use an account you're signed in to.
 2. **Start from the notices list.** Check whether its URL leads straight to the list, whether it includes local governments' notices, and whether it offers a data export.
