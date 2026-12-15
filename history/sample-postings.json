@@ -517,6 +517,17 @@
           "finalUrl": "https://utah.bonfirehub.com/opportunities/237998",
           "error": null
         }
+      },
+      {
+        "url": "https://utah.bonfirehub.com/opportunities/263586",
+        "closes": "2027-01-13",
+        "firstSeen": "2026-12-15",
+        "lastSeen": "2026-12-15",
+        "lastScan": {
+          "checked": "2026-12-15T19:47:44.496Z",
+          "finalUrl": "https://utah.bonfirehub.com/opportunities/263586",
+          "error": null
+        }
       }
     ],
     "Vermont": [

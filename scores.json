@@ -2180,6 +2180,21 @@
           "measured": "2026-12-15T18:21:37.183Z"
         }
       ]
+    },
+    "https://utah.bonfirehub.com/opportunities/263586": {
+      "performance": 100,
+      "accessibility": 93,
+      "finalUrl": "https://utah.bonfirehub.com/opportunities/263586",
+      "measured": "2026-12-15T19:47:44.496Z",
+      "checked": "2026-12-15T19:47:44.496Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 100,
+          "accessibility": 93,
+          "measured": "2026-12-15T19:47:44.496Z"
+        }
+      ]
     }
   }
 }
