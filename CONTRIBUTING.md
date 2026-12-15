@@ -34,7 +34,7 @@ Work through each yes-or-no metric in [Scoring-Metrics.md](./Scoring-Metrics.md)
 2. **Start from the notices list.** Check whether its URL leads straight to the list, whether it includes local governments' notices, and whether it offers a data export.
 3. **Open a current posting.** Check whether its URL leads straight to it, and whether it shows a contact name and email, a plain-language project summary, a data export, and documents you can open without registering. If the record's `Sample posting URL` has closed, pick a current one and update the link.
 4. **Check the system details:** `System name`, `System type`, and `Vendor`.
-5. **Write down anything unusual in the `Note`,** such as a CAPTCHA, a planned move to a new system, or why a borderline answer went the way it did. Say when you checked, such as "(checked November 2026)".
+5. **Write down anything unusual in the `Note`,** such as a CAPTCHA, a planned move to a new system, or why a borderline answer went the way it did. Keep it short, and end it with when you checked, such as "(checked November 2026)". The [README](./README.md#updating-the-data) describes what belongs in a note.
 
 Then update the record as described in [Updating a record](#updating-a-record), including the `Answers checked` date, even if no answers changed.
 
