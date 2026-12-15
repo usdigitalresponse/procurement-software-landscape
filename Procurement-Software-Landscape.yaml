@@ -1537,10 +1537,10 @@
     Vendor: Ivalua
     'Public site URL': 'https://vtbuysprocurement.vermont.gov/'
     'Notices list URL': 'https://vtbuys.suppliers.vermont.gov/page.aspx/en/rfp/request_browse_public'
-    'Sample posting URL': 'https://vtbuys.suppliers.vermont.gov/page.aspx/en/bpm/process_manage_extranet/942'
-    'Sample posting closes': ""
-    Note: 'A CAPTCHA appears before the notices list and posting pages load (checked October 2026).'
-    'Answers checked': ""
+    'Sample posting URL': 'https://vtbuys.suppliers.vermont.gov/page.aspx/en/bpm/process_manage_extranet/1038'
+    'Sample posting closes': '2027-01-12'
+    Note: 'A CAPTCHA appears before the notices list and posting pages load, and before each document downloads. Postings show no contact, and the list names the responsible buyer without an email, so Contact name and email is No. The Solicitation Summary field holds only submission instructions, so Project summary is No (checked December 2026).'
+    'Answers checked': '2026-12-15'
     'Web design system in use': No
     'Data standard is published': No
     'Notices list has a direct URL': Yes
@@ -1555,7 +1555,7 @@
     'Project summary': No
     'Data export of posting': Print
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': No
     'Lighthouse performance, posting page': 48
     'Lighthouse accessibility, posting page': 93
     'Lighthouse measured, posting page': ""
