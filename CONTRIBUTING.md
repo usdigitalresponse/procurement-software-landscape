@@ -22,7 +22,7 @@ Use the [correction form](https://github.com/usdigitalresponse/procurement-softw
 - evidence: a link to the page that shows it, and a screenshot if the page needs steps to reach or may change;
 - the date you checked.
 
-Please check against the definition of the metric in [Scoring-Metrics.md](./Scoring-Metrics.md). Many questions come down to a detail in a definition. For example, a print button or a PDF doesn't count as a data export, and a CAPTCHA doesn't lower a score.
+Please check against the definition of the metric in [Scoring-Metrics.md](./Scoring-Metrics.md). Many questions come down to a detail in a definition. For example, a print button or a PDF doesn't count as a data export, and a CAPTCHA doesn't change any yes-or-no answers, though it can cost the page its Lighthouse points, which are measured automatically.
 
 Lighthouse scores are measured automatically each week, so please don't report a different score from your own Lighthouse run. Scores vary between runs and between computers. Do report a Lighthouse score if the page it was measured on is the wrong page.
 
