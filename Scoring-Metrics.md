@@ -30,35 +30,38 @@ Every link is also checked automatically once a week. A broken link is reported 
 
 ## How the data is collected
 
-The yes-or-no answers come from a person visiting each government's site and working through the metrics on this page. The Lighthouse scores and link checks are automated, as described in [How current the scores are](#how-current-the-scores-are).
+A person answers the yes-or-no questions by visiting each government's website and going through the metrics on this page. The Lighthouse scores and the link checks are done by computer, as described in [How current the scores are](#how-current-the-scores-are).
 
-### Visiting a site
+### How we visit a site
 
-- **As a member of the public.** Sites are visited in a private browser window, signed out, since the metrics are about what anyone can see without registering.
-- **The central site only.** Each government is scored on the site its central procurement office uses to post solicitations. Agencies' own sites, and separate sites for construction or other kinds of contracts, aren't scored, though a note may mention them.
-- **Starting from the notices list,** then opening at least one current posting. Where postings differ, several are opened, and the answer follows what most current postings do.
-- **Bot checks are cleared by hand.** A CAPTCHA or similar check is passed the way any visitor would pass it. It doesn't change the yes-or-no answers, but it can stop the automated Lighthouse scan.
+- **We visit as a member of the public.** We use a private browser window and don't sign in, because the metrics are about what anyone can see without an account.
+- **We score one site per government:** the one its central purchasing office uses to post solicitations. We don't score individual agencies' own sites, or separate sites for construction or other kinds of contracts. A note may mention them.
+- **We start with the notices list, then open a current posting.** If postings on the same site look different from each other, we open several, and answer based on what most of them do.
+- **We get past "Are you a robot?" checks ourselves,** the way any visitor would. These checks, such as a CAPTCHA, don't change the yes-or-no answers. They can block the automated Lighthouse test, though.
 
-### Testing the answers
+### How we decide each answer
 
-- **Direct URLs** are tested by copying the address of the notices list or a posting, and opening it in a new private window. It counts as a direct URL if it leads straight to the page, after any bot check, without searching, clicking through, or signing in.
-- **Contact name and email** needs a named person and an email address on the posting itself. A shared mailbox alone, such as a purchasing office's general address, isn't counted as the contact's email.
-- **Project summary** needs a plain-language description on the posting page itself. Instructions on how to bid, or a summary only inside the attached documents, don't count.
-- **Data exports** must give the information in a data format, such as CSV, Excel or JSON. A print button or a PDF is recorded as Print for a posting, and as No for the notices list.
-- **Documents without registration** are tested by opening a document from a posting. A document behind a CAPTCHA still counts, as long as no sign-in is needed.
-- **Local listings** needs notices from cities, counties or school districts on the same list. A few special districts alone haven't been counted.
+- **Direct URL:** we copy the web address of the notices list or the posting, and paste it into a new private window. If it opens the page without searching, clicking through, or signing in, the answer is Yes. Getting past a robot check first is fine.
+- **Contact name and email:** the posting must show a person's name and an email address. A shared inbox on its own, such as a purchasing office's general email, doesn't count.
+- **Project summary:** the posting page must describe the work in plain language. A summary that's only in the attached documents doesn't count, and neither do instructions on how to submit a bid.
+- **Data export:** the site must offer a download in a format other programs can read, such as a spreadsheet (CSV or Excel) or JSON. A print button or a PDF doesn't count. For a posting we record it as "Print" so you can see what the site offers, but it earns no points.
+- **Documents without registration:** we open one of a posting's documents. If it opens without signing in, the answer is Yes, even if a robot check comes first.
+- **Includes local listings:** the notices list must include notices from cities, counties, or school districts. So far, a list with only a few special districts, such as water districts, hasn't counted.
 
 ### Sample postings
 
-Each record links to one current posting as its sample, which the weekly Lighthouse scan uses for the posting page. It's usually a posting from the central procurement office that closes at least a few weeks after it's chosen. When it closes, it's replaced with a current one, unless the site's closed postings stay public.
+Each government's record links to one current posting, called its sample posting. The weekly Lighthouse test uses it to score the posting page. We usually pick a posting from the central purchasing office that stays open for at least a few more weeks. When it closes, we replace it with a current one, unless the site keeps closed postings public.
 
 ### Closed postings
 
-Whether closed postings stay public is recorded, but not scored yet. It's tested by opening an earlier sample posting's link after it has closed. Where postings have no link of their own, it's tested by looking for a closed, archive or award view of the notices list instead. That counts as Yes only if closed postings stay listed there with their details. A view that keeps only recently awarded postings counts as No.
+We record whether a site keeps a posting public after it closes. This doesn't earn points yet.
 
-### Recording a judgment call
+- **If postings have their own web address,** we open an earlier sample posting after it has closed. If it still opens without signing in, the answer is Yes.
+- **If they don't,** we look for a way to see closed postings on the notices list, such as a "closed", "archive", or "awards" view. The answer is Yes only if closed postings stay there with their details. If only recently awarded postings stay, the answer is No.
 
-When an answer is borderline, the record's note says why it went the way it did, such as "so Contact name and email is No". Each record also shows when its answers were last checked. Corrections are welcome. The [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml) asks for the evidence needed to recheck an answer.
+### Close calls
+
+When an answer could have gone either way, the government's note on the landscape page explains the decision. Each government's details also show when we last checked its answers. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml). It asks for what you saw, so we can check it again.
 
 ## Web design system in use (5 pts)
 
