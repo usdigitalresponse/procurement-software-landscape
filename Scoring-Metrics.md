@@ -49,10 +49,14 @@ Each government's details on the landscape page link to one current posting, cal
 
 ### Closed postings
 
-We record whether a site keeps a posting public after it closes. This doesn't earn points yet.
+We also record whether a site keeps a posting public after it closes. Each government's details on the landscape page show the answer. It doesn't earn points yet.
 
-- **If postings have their own web address,** we open an earlier sample posting after it has closed. If it still opens without signing in, the answer is Yes.
-- **If they don't,** we look for a way to see closed postings on the notices list, such as a "closed", "archive", or "awards" view. The answer is Yes only if closed postings stay there with their details. If only recently awarded postings stay, the answer is No.
+How we check depends on the site:
+
+- **If each posting has its own web address,** we open an earlier sample posting after it has closed. If it still opens without signing in, the answer is Yes. If it's gone, or needs a sign-in, the answer is No.
+- **If postings don't have their own web address,** we look on the notices list for a way to see closed postings, such as a "closed", "archive", or "awards" view. If closed postings stay there with their details, the answer is Yes. If only some stay, such as recently awarded ones, the answer is No.
+
+If we haven't been able to check yet, the landscape page says "Not checked yet".
 
 ### Close calls
 
