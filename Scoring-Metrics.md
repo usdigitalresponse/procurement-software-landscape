@@ -37,16 +37,7 @@ A person answers the yes-or-no questions by visiting each government's website a
 - **We visit as a member of the public.** We use a private browser window and don't sign in, because the metrics are about what anyone can see without an account.
 - **We score one site per government:** the one its central purchasing office uses to post solicitations. We don't score individual agencies' own sites, or separate sites for construction or other kinds of contracts. A note may mention them.
 - **We start with the notices list, then open a current posting.** If postings on the same site look different from each other, we open several, and answer based on what most of them do.
-- **We get past "Are you a robot?" checks ourselves,** the way any visitor would. These checks, such as a CAPTCHA, don't change the yes-or-no answers. They can block the automated Lighthouse test, though.
-
-### How we decide each answer
-
-- **Direct URL:** we copy the web address of the notices list or the posting, and paste it into a new private window. If it opens the page without searching, clicking through, or signing in, the answer is Yes. Getting past a robot check first is fine.
-- **Contact name and email:** the posting must show a person's name and an email address. A shared inbox on its own, such as a purchasing office's general email, doesn't count.
-- **Project summary:** the posting page must describe the work in plain language. A summary that's only in the attached documents doesn't count, and neither do instructions on how to submit a bid.
-- **Data export:** the site must offer a download in a format other programs can read, such as a spreadsheet (CSV or Excel) or JSON. A print button or a PDF doesn't count. For a posting we record it as "Print" so you can see what the site offers, but it earns no points.
-- **Documents without registration:** we open one of a posting's documents. If it opens without signing in, the answer is Yes, even if a robot check comes first.
-- **Includes local listings:** the notices list must include notices from cities, counties, or school districts. So far, a list with only a few special districts, such as water districts, hasn't counted.
+- **We get past "Are you a robot?" checks ourselves,** such as a CAPTCHA, the way any visitor would.
 
 ### Sample postings
 
@@ -87,7 +78,7 @@ Ideally, every government procurement agency adopts a universal standard like OC
 
 This metric is focused specifically on the webpage for the notices list for active competitive solicitation postings (like RFPs). When a webpage has a direct URL it can be shared easily with other people.
 
-This is a yes-or-no binary metric worth ten (10) points. Yes indicates that a government (or a vendor on their behalf) maintains a public website where their current competitive solicitation posting notices are listed and that the URL of that website leads directly to the list without additional navigation by the user.  
+This is a yes-or-no binary metric worth ten (10) points. Yes indicates that a government (or a vendor on their behalf) maintains a public website where their current competitive solicitation posting notices are listed and that the URL of that website leads directly to the list without additional navigation by the user. To test this, we paste the URL into a new private browser window. It meets the metric if it opens the list without searching, clicking through, or signing in.
    
 Public notice of intended government actions is an important part of how a government ensures actions are transparent, trustworthy, and defensible. Procurement is built on the idea of full and open competition, where all responsible sources will be considered. An easily sharable, bookmarkable, and even crawlable notices list makes it easier for the opportunity to be discovered by new vendors. This metric is given extra weight because competition and vendor discovery is so vital to the goals of a notices list.
 
@@ -97,7 +88,7 @@ Ideally, every government’s notices list website URL is something easy like `s
 
 This metric looks at the solicitation posting notices list webpage and whether the notices included in the lists are exclusive to the executive agencies of a government or if they also include notices from local jurisdictions like cities, counties, and districts. This metric examines a notices list webpage whether it has a dedicated URL or not.
 
-This is a yes-or-no binary metric worth five (5) points. Yes indicates that the public facing notices list website maintained by the government includes notices from local jurisdictions.
+This is a yes-or-no binary metric worth five (5) points. Yes indicates that the public facing notices list website maintained by the government includes notices from local jurisdictions. So far, a list whose only local notices come from a few special districts, such as water districts, hasn't met this metric.
 
 Vendors with the potential to provide a good or service often would like to provide it to all levels of government. This could mean visiting multiple websites, with different user experiences, to discover potential opportunities. A joined up service, where notices about opportunities from multiple public agencies are all available, can increase vendor participation and competition on government projects by decreasing the barriers to discovery and participation.
 
@@ -139,7 +130,7 @@ A Lighthouse accessibility score is a starting point, not a full accessibility r
 
 This metric is focused specifically on the webpage for an individual solicitation posting (like an ITB or RFP). When a webpage has a direct URL it can be shared easily with other people, scraped by AI or other information services, and generally circulated more easily.
 
-This is a yes-or-no binary metric worth twenty-five (25) points. Yes indicates that a government (or a vendor on their behalf) maintains a public webpage for an individual solicitation posting notice and that the URL of that webpage leads directly to the posting without additional navigation by the user. This is the most important metric, worth 25% of the available points.
+This is a yes-or-no binary metric worth twenty-five (25) points. Yes indicates that a government (or a vendor on their behalf) maintains a public webpage for an individual solicitation posting notice and that the URL of that webpage leads directly to the posting without additional navigation by the user. To test this, we paste the URL into a new private browser window. It meets the metric if it opens the posting without searching, clicking through, or signing in. This is the most important metric, worth 25% of the available points.
 
 This metric receives the most weight because for government procurement, advertising the solicitation publicly is the underlying thing that demonstrates it is fair. Giving interested persons equal opportunity to compete for the government’s business is the foundation of public procurement. The point of the notice is to be distributed and discovered, so it should be as easy as possible to do so. 
 
@@ -161,7 +152,7 @@ This further differentiates those agencies who do not have a direct URL, but do 
 
 This metric looks at content on an individual posting webpage and determines if the information listed includes a name and email address as the point of contact for that solicitation. 
 
-This is a yes-or-no binary metric worth five (5) points. Yes indicates that the webpage for an individual posting includes the name and email address of the person responsible for conducting a solicitation. A posting must include both a name and an email address.
+This is a yes-or-no binary metric worth five (5) points. Yes indicates that the webpage for an individual posting includes the name and email address of the person responsible for conducting a solicitation. A posting must include both a name and an email address. A shared inbox on its own, such as a purchasing office's general email address, doesn't count as the person's email address.
 
 It should be easy to get human assistance. Procurement processes often require that vendors communicate with a single point of contact during an active solicitation for reasons of equality and fairness. The government must uphold their side of that requirement by clearly providing that single point of contact. Email is the preferred method of communication for this purpose because it is in writing and a commonly used tool, but providing a phone number is encouraged as well. The person's name is necessary to create accountability for government actions and ensure inherently governmental functions are performed by qualified government officials. The public, media, researchers, and other governments may have a need to contact the government too. 
 
@@ -169,7 +160,7 @@ It should be easy to get human assistance. Procurement processes often require t
 
 This metric looks at content on an individual posting webpage and determines if the information listed includes a simple project summary that provides enough information for a potential vendor to determine if the solicitation is targeted at them and worth reviewing in full.  
 
-This is a yes-or-no binary metric worth five (5) points. Yes indicates that the webpage for an individual posting includes a project summary with sufficient detail. The summary should include plain language, not abbreviated words or acronyms.  
+This is a yes-or-no binary metric worth five (5) points. Yes indicates that the webpage for an individual posting includes a project summary with sufficient detail. The summary should include plain language, not abbreviated words or acronyms. Instructions on how to submit a bid don't count as a project summary.
 
 A good service should have no dead ends, the service should consider the needs of the unqualified users as well. The goal of a solicitation is to identify qualified vendors and encourage them to respond. In accomplishing that goal the inverse is also intended, to identify unqualified vendors and discourage them from responding. By providing clear information up front about what a solicitation intended to accomplish, vendors who are targeted should know right away they should be interested and vendors who are not should not spend any additional time making that determination.
 
