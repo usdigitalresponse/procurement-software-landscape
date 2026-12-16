@@ -28,6 +28,38 @@ Each site's score comes from two kinds of checks, and each site's details on the
 
 Every link is also checked automatically once a week. A broken link is reported so a person can recheck that site, but a link check doesn't change any answers.
 
+## How the data is collected
+
+The yes-or-no answers come from a person visiting each government's site and working through the metrics on this page. The Lighthouse scores and link checks are automated, as described in [How current the scores are](#how-current-the-scores-are).
+
+### Visiting a site
+
+- **As a member of the public.** Sites are visited in a private browser window, signed out, since the metrics are about what anyone can see without registering.
+- **The central site only.** Each government is scored on the site its central procurement office uses to post solicitations. Agencies' own sites, and separate sites for construction or other kinds of contracts, aren't scored, though a note may mention them.
+- **Starting from the notices list,** then opening at least one current posting. Where postings differ, several are opened, and the answer follows what most current postings do.
+- **Bot checks are cleared by hand.** A CAPTCHA or similar check is passed the way any visitor would pass it. It doesn't change the yes-or-no answers, but it can stop the automated Lighthouse scan.
+
+### Testing the answers
+
+- **Direct URLs** are tested by copying the address of the notices list or a posting, and opening it in a new private window. It counts as a direct URL if it leads straight to the page, after any bot check, without searching, clicking through, or signing in.
+- **Contact name and email** needs a named person and an email address on the posting itself. A shared mailbox alone, such as a purchasing office's general address, isn't counted as the contact's email.
+- **Project summary** needs a plain-language description on the posting page itself. Instructions on how to bid, or a summary only inside the attached documents, don't count.
+- **Data exports** must give the information in a data format, such as CSV, Excel or JSON. A print button or a PDF is recorded as Print for a posting, and as No for the notices list.
+- **Documents without registration** are tested by opening a document from a posting. A document behind a CAPTCHA still counts, as long as no sign-in is needed.
+- **Local listings** needs notices from cities, counties or school districts on the same list. A few special districts alone haven't been counted.
+
+### Sample postings
+
+Each record links to one current posting as its sample, which the weekly Lighthouse scan uses for the posting page. It's usually a posting from the central procurement office that closes at least a few weeks after it's chosen. When it closes, it's replaced with a current one, unless the site's closed postings stay public.
+
+### Closed postings
+
+Whether closed postings stay public is recorded, but not scored yet. It's tested by opening an earlier sample posting's link after it has closed. Where postings have no link of their own, it's tested by looking for a closed, archive or award view of the notices list instead. That counts as Yes only if closed postings stay listed there with their details. A view that keeps only recently awarded postings counts as No.
+
+### Recording a judgment call
+
+When an answer is borderline, the record's note says why it went the way it did, such as "so Contact name and email is No". Each record also shows when its answers were last checked. Corrections are welcome. The [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml) asks for the evidence needed to recheck an answer.
+
 ## Web design system in use (5 pts)
 
 A web design system (WDS) is a library of user interface components and visual style guides for websites operated by a government. The [U.S. Web Design System (USWDS)](https://designsystem.digital.gov/) is an example of a web design system. The [Delaware bids website](https://mmp.delaware.gov/Bids/) is an example of a solicitation posting notices list website using a WDS.
