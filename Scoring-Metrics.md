@@ -41,7 +41,11 @@ A person answers the yes-or-no questions by visiting each government's website a
 
 ### Sample postings
 
-Each government's record links to one current posting, called its sample posting. The weekly Lighthouse test uses it to score the posting page. We usually pick a posting from the central purchasing office that stays open for at least a few more weeks. When it closes, we replace it with a current one, unless the site keeps closed postings public.
+Each government's details on the landscape page link to one current posting, called its sample posting. It gives visitors an example to look at, and it's the page the weekly Lighthouse test uses to score the posting page. When we answer the questions about postings, we may look at other postings too.
+
+- **How we choose it:** we pick a posting from the central purchasing office that will stay open for at least a few more weeks.
+- **When it closes:** many sites take a posting down, or put it behind a sign-in, once it closes. So when the sample posting closes, we replace it with a current one. If the site keeps closed postings public, the old link keeps working, so we may leave it.
+- **When there isn't one:** if a site's postings don't have their own web address, there's no link to use, so the government has no sample posting.
 
 ### Closed postings
 
