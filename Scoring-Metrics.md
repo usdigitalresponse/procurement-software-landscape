@@ -1,12 +1,12 @@
 # Metrics used in evaluating public solicitation posting websites of states, territories, and DC
 
-For each listed metric it (1) explains what the metric is, (2) explains how the metric is scored, and (3) explains why the metric is important.
+For each listed metric we explain (1) what the metric is, (2) how the metric is scored, and (3) why the metric is important.
 
-Throughout this document, the term “solicitation posting” is used to describe the process of public advertising of a contracting opportunity. There are many other terms, including notices, bids, opportunities, tenders, proposals, and a series of acronyms like ITB, IFB, RFQ, RFI, RFP, RFS, ITN, RFA, RFR, etc. that are generally meant to be captured under this term.
+Throughout this document, the terms “solicitation” and "posting" are used to describe the process of public advertising of a contracting opportunity. There are many other terms, including notices, bids, opportunities, tenders, proposals, and a series of acronyms like ITB, IFB, RFQ, RFI, RFP, RFS, ITN, RFA, RFR, etc. that are generally meant to be captured under these terms.
 
-This evaluation only considers information that is publicly available, meaning that it can be accessed by a member of the public without registration. We feel that procurement information is most useful when it is broadly and easily accessible. Potential vendors are not the only users of information from solicitation posting notices. Governments often look to each other for examples of similar work, and it benefits the broader government procurement community if information is more easily accessible. 
+This evaluation considers only publicly available information, meaning that it can be accessed by a member of the public without registration. We feel that procurement information is most useful when it is broadly and easily accessible. Potential vendors are not the only users of information from solicitation posting notices. Governments often look to each other for examples of similar work, and it benefits the broader government procurement community if information is more easily accessible.
 
-The total score available from all metrics is 100 points.
+The current total available from all scored metrics is 100 points.
 
 ## How current the scores are
 
