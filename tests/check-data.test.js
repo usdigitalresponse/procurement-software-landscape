@@ -118,6 +118,15 @@ test("Print isn't an answer: a print button or PDF is recorded as No", () => {
   assert.match(errors[0], /"Data export of posting" is "Print"/);
 });
 
+test("only Includes local listings can be N/A", () => {
+  assert.deepEqual(errorsAfter(r => { r[field("N2")] = "N/A"; }), []);
+  for (const key of criteria.filter(c => c.key !== "N2" && !["N4", "N5", "P7", "P8"].includes(c.key)).map(c => c.key)) {
+    const errors = errorsAfter(r => { r[field(key)] = "N/A"; });
+    assert.equal(errors.length, 1, key);
+    assert.match(errors[0], /is N\/A, but only "Includes local listings" can be N\/A/, key);
+  }
+});
+
 test("Lighthouse scores must be whole numbers from 0 to 100, or \"\" for not tested", () => {
   for (const score of [101, -1, 95.5, "95", "0", null]) {
     const errors = errorsAfter(r => { r[field("N4")] = score; });
