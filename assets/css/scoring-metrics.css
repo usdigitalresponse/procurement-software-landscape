@@ -30,6 +30,13 @@ main { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1rem; }
 main h1 { font-family: var(--heading); font-weight: 600; font-size: 2rem; line-height: 1.25; color: var(--accent-dark); margin: 0 0 1rem; }
 main h2 { font-family: var(--heading); font-weight: 600; font-size: 1.3rem; color: var(--accent-dark); margin: 2.25rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 main h2:target { background: #fff5c2; }
+/* Subheadings and lists styled like usdigitalresponse.org: Lora subheadings, and a blue
+   chevron in place of each bullet. Only Lora's 600 weight is bundled, so use it rather
+   than a faked bold. */
+main h3 { font-family: var(--heading); font-weight: 600; font-size: 1.15rem; line-height: 1.35; color: var(--accent-dark); margin: 1.75rem 0 .5rem; }
+main ul { list-style: none; margin: .75rem 0 1.25rem; padding: 0; }
+main li { position: relative; padding-left: 1.25rem; margin-bottom: .5rem; }
+main li::before { content: ""; position: absolute; left: .1rem; top: .55em; width: .45rem; height: .45rem; border-top: 3px solid var(--button); border-right: 3px solid var(--button); transform: rotate(45deg); }
 code { background: var(--panel); padding: .1rem .3rem; border-radius: .2rem; font-size: .9em; word-break: break-word; }
 footer { margin-top: 2.5rem; padding: 1.75rem var(--gutter) 1.25rem; background: var(--accent-dark); color: #fff; font-size: .875rem; }
 footer p { margin: 0 0 .5rem; }
