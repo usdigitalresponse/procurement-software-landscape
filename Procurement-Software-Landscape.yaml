@@ -1655,7 +1655,7 @@
     'System name': WISBuy
     'System type': ERP
     Vendor: 'PeopleSoft by Oracle'
-    'Public site URL': 'https://esupplier.wi.gov/psp/esupplier/SUPPLIER/ERP/h/?tab=WI_BIDDER'
+    'Public site URL': 'https://esupplier.wi.gov/'
     'Notices list URL': 'https://esupplier.wi.gov/psp/esupplier/SUPPLIER/ERP/c/WI_SS_BIDDER_FLU.WI_SS_BDR_BIDS_FLU.GBL'
     'Sample posting URL': N/A
     'Sample posting closes': ""
