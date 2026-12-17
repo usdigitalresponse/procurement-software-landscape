@@ -53,7 +53,7 @@
     'Individual posting page': Yes
     'Contact name and email': No
     'Project summary': Yes
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': No
     'Lighthouse performance, posting page': 75
@@ -83,7 +83,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': ""
@@ -233,7 +233,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': ""
     'Lighthouse performance, posting page': ""
@@ -263,7 +263,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': Yes
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': ""
@@ -473,7 +473,7 @@
     'Individual posting page': Yes
     'Contact name and email': No
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': 69
@@ -623,7 +623,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': ""
     'Lighthouse performance, posting page': ""
@@ -683,7 +683,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
@@ -713,7 +713,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': Yes
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': 67
@@ -773,7 +773,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': No
     'Lighthouse performance, posting page': ""
@@ -1283,7 +1283,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': Yes
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': 94
@@ -1343,7 +1343,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': Yes
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': ""
@@ -1373,7 +1373,7 @@
     'Individual posting page': Yes
     'Contact name and email': No
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': 48
@@ -1463,7 +1463,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': 86
@@ -1553,7 +1553,7 @@
     'Individual posting page': Yes
     'Contact name and email': No
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': No
     'Lighthouse performance, posting page': 48
@@ -1583,7 +1583,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': Yes
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': Yes
     'Lighthouse performance, posting page': ""
@@ -1643,7 +1643,7 @@
     'Individual posting page': Yes
     'Contact name and email': Yes
     'Project summary': No
-    'Data export of posting': Print
+    'Data export of posting': No
     'Documents without registration': Yes
     'Closed postings stay public': No
     'Lighthouse performance, posting page': ""

@@ -101,7 +101,7 @@ The landscape page opens with a map that shows each state, DC, and territory as 
 - **Layout:** the circles sit on a hex grid, so each is the same distance from its neighbors. The states follow [PresentationGO's circle tile grid map of the USA](https://www.presentationgo.com/), with DC to the right and the territories near Hawaii and Florida. Each position is set in the `MAP_HEX` list in `assets/js/map-layout.js`, keyed by abbreviation, as `[x, row]`. Odd rows are shifted half a step, so their `x` values end in `.5`.
 - **Colors:** the map uses the USDR palette: navy, USDR Blue, and peach, getting lighter as the answer gets worse, so the order reads even without color. It opens colored by total score. Readers can choose any metric instead, with the buttons beside the map, or the dropdown on narrow screens.
   - Total score uses the same bands as the list's score bars: 75–100 navy, 50–74 blue, and 0–49 peach. In the list, low-score bars are USDR orange, because peach is too faint for a thin bar.
-  - Yes-or-no metrics show Yes in navy, No and "Print only" in peach (a print button or PDF earns no points), and N/A as a white circle with a dashed outline.
+  - Yes-or-no metrics show Yes in navy, No in peach, and N/A as a white circle with a dashed outline.
   - Lighthouse metrics use Lighthouse's own bands: 90–100 navy, 50–89 blue, 0–49 peach, and "Not tested" as a dashed white circle.
 - **Legend:** below the map, it counts how many of the governments the filters show have each answer.
 - **Links:** a chosen metric is saved in the page address, such as `#map=P1` for the direct URL to an individual posting, so shared links open with the same coloring. Total score is the default, so it doesn't appear in the address.
@@ -169,7 +169,7 @@ Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page
 - every record has all of the fields above, with no misspelled or extra fields, no government appears twice, and each abbreviation is two capital letters used only once;
 - each link is a full `http://` or `https://` address, or `N/A`;
 - each date is a real date in quotes, like `'2026-11-12'`, and not in the future, or `""`;
-- each answer is `Yes`, `No`, `N/A`, or `Print`, and each Lighthouse score is a whole number from 0 to 100, or `""` for not tested;
+- each answer is `Yes`, `No`, or `N/A`, and each Lighthouse score is a whole number from 0 to 100, or `""` for not tested;
 - the records have no points fields, or, in the published copy, each points field and `Total` match what the answers earn;
 - the metric list in `assets/js/metrics.js` is complete, with no repeated keys or fields, and its maximums add up to 100;
 - each `anchor` in `assets/js/metrics.js` matches a heading in `Scoring-Metrics.md`;

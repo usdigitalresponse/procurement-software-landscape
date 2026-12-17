@@ -102,8 +102,6 @@
       return v >= 90 ? ["yes", "90–100"] : v >= 50 ? ["part", "50–89"] : ["no", "0–49"];
     }
     if (/^yes$/i.test(v)) return ["yes", "Yes"];
-    // A print button or PDF doesn't meet the metric, so it's colored like No.
-    if (/^print$/i.test(v)) return ["no", "Print only"];
     if (/^no$/i.test(v)) return ["no", "No"];
     return ["na", "N/A"];
   }

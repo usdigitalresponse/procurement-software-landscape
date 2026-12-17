@@ -93,7 +93,6 @@ test("the map colors Lighthouse scores by Lighthouse's bands, and yes-or-no answ
   assert.deepEqual(answer("N4", 0), ["no", "0–49"], "0 is a real score");
   assert.deepEqual(answer("N4", ""), ["na", "Not tested"]);
   assert.deepEqual(answer("P5", "Yes"), ["yes", "Yes"]);
-  assert.deepEqual(answer("P5", "Print"), ["no", "Print only"]);
   assert.deepEqual(answer("P5", "No"), ["no", "No"]);
   assert.deepEqual(answer("N2", "N/A"), ["na", "N/A"]);
 });
