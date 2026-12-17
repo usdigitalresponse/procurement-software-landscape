@@ -13,7 +13,7 @@ const { LIGHTHOUSE_NEEDS, scoreRecord } = require("../assets/js/scoring.js");
 const { CRITERIA } = require("../assets/js/metrics.js");
 const { MAP_HEX } = require("../assets/js/map-layout.js");
 
-const ANSWERS = ["Yes", "No", "N/A", "Print"];
+const ANSWERS = ["Yes", "No", "N/A"];
 const TEXT_FIELDS = ["Government", "Abbreviation", "System name", "System type", "Vendor"];
 const URL_FIELDS = ["Public site URL", "Notices list URL", "Sample posting URL"];
 // Dates, as 'YYYY-MM-DD' or "" when not recorded. "Answers checked" is entered by hand;

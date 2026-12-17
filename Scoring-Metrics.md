@@ -16,7 +16,6 @@ Each yes-or-no metric is answered with one of these values. Only Yes earns point
 
 - **Yes:** the site meets the metric, and earns its full points.
 - **No:** the site doesn't meet the metric, and earns no points.
-- **Print:** used for the data export of a posting. The page offers a print button or a PDF of the posting, but no export in a data format. It's recorded apart from No to show what the page offers, but it doesn't meet the metric and earns no points.
 - **N/A:** the metric isn't scored for this government. It's currently used for local listings in DC and the territories. It earns no points.
 
 ## How current the scores are

@@ -112,6 +112,12 @@ test("answers must be one of the allowed values", () => {
   assert.match(errors[0], /"Contact name and email" is "Maybe"/);
 });
 
+test("Print isn't an answer: a print button or PDF is recorded as No", () => {
+  const errors = errorsAfter(r => { r[field("P5")] = "Print"; });
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /"Data export of posting" is "Print"/);
+});
+
 test("Lighthouse scores must be whole numbers from 0 to 100, or \"\" for not tested", () => {
   for (const score of [101, -1, 95.5, "95", "0", null]) {
     const errors = errorsAfter(r => { r[field("N4")] = score; });

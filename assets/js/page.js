@@ -59,7 +59,7 @@ function answerPill(val, pts, max, lighthouse) {
       ? `<span class="pill ${pts >= max ? "yes" : pts > 0 ? "part" : "no"}">${val}/100</span>`
       : `<span class="pill na">Not tested</span>`;
   }
-  const cls = /^yes$/i.test(v) ? "yes" : /^n\/a$/i.test(v) ? "na" : /^(no|print)$/i.test(v) || !v ? "no" : "part";
+  const cls = /^yes$/i.test(v) ? "yes" : /^n\/a$/i.test(v) ? "na" : /^no$/i.test(v) || !v ? "no" : "part";
   return `<span class="pill ${cls}">${esc(v || "—")}</span>`;
 }
 
@@ -286,7 +286,7 @@ function updateMap() {
   });
   document.querySelectorAll("#map-controls button").forEach(b => b.setAttribute("aria-pressed", b.dataset.key === mapMetric));
   $("#map-metric").value = mapMetric;
-  const order = ["Yes", "90–100", "75–100", "50–89", "50–74", "No", "Print only", "0–49", "N/A", "Not tested"];
+  const order = ["Yes", "90–100", "75–100", "50–89", "50–74", "No", "0–49", "N/A", "Not tested"];
   $("#map-legend").innerHTML = c
     ? `<strong>${c === MAP_TOTAL ? c.label : `${esc(GROUPS[c.group])}: ${critLink(c)}`}</strong>` +
       [...counts].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))

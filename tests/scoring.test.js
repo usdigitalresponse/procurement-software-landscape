@@ -25,7 +25,7 @@ test("a perfect record earns 100", () => {
 });
 
 test("only Yes earns points", () => {
-  for (const answer of ["No", "N/A", "Print", "yes", "", undefined]) {
+  for (const answer of ["No", "N/A", "yes", "", undefined]) {
     const r = perfect();
     r[field("P5")] = answer;
     const points = scoreRecord(r, criteria);
