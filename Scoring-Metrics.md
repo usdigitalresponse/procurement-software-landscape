@@ -2,7 +2,7 @@
 
 For each listed metric we explain (1) what the metric is, (2) how the metric is scored, and (3) why the metric is important.
 
-Throughout this document, the terms “solicitation” and "posting" are used to describe the process of public advertising of a contracting opportunity. There are many other terms, including notices, bids, opportunities, tenders, proposals, and a series of acronyms like ITB, IFB, RFQ, RFI, RFP, RFS, ITN, RFA, RFR, etc. that are generally meant to be captured under these terms.
+Throughout this document, the terms "solicitation" and "posting" are used to describe the process of public advertising of a contracting opportunity. There are many other terms, including notices, bids, opportunities, tenders, proposals, and a series of acronyms like ITB, IFB, RFQ, RFI, RFP, RFS, ITN, RFA, RFR, etc. that are generally meant to be captured under these terms.
 
 This evaluation considers only publicly available information, meaning that it can be accessed by a member of the public without registration. We feel that procurement information is most useful when it is broadly and easily accessible. Potential vendors are not the only users of information from solicitation posting notices. Governments often look to each other for examples of similar work, and it benefits the broader government procurement community if information is more easily accessible.
 
