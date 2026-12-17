@@ -8,25 +8,16 @@ This evaluation considers only publicly available information, meaning that it c
 
 The current total available from all scored metrics is 100 points.
 
-## How current the scores are
-
-Each site's score comes from two kinds of checks, and each site's details on the landscape page show a date for each.
-
-- **Answers checked:** the yes-or-no answers, worth 80 points, are checked by a person visiting the site. They aren't rechecked on a schedule. They're updated when a site changes, such as when a government moves to a new system or a link stops working. The date shows when a person last checked them, or "Not recorded" if that date isn't known.
-- **Lighthouse scores measured:** the four Lighthouse scores, worth 20 points, are measured automatically once a week, and each page's score is the median of its last three weekly scores. The date shows when each page was last measured. If a page can't be scanned, it keeps its last scores and their date. If a page's last scan ended on a sign-in page, which usually means a sample posting has closed, it shows "Not tested" and earns no Lighthouse points until the link is replaced with a current one. If a page's last scan ended on a bot check, such as a CAPTCHA, it also shows "Not tested" and earns no Lighthouse points. Unlike a closed posting, this usually lasts as long as the site uses the check, because the check appears on every page of that kind.
-
-Every link is also checked automatically once a week. A broken link is reported so a person can recheck that site, but a link check doesn't change any answers.
-
 ## How the data is collected
 
-A person answers the yes-or-no questions by visiting each government's website and going through the metrics on this page. The Lighthouse scores and the link checks are done by computer, as described in [How current the scores are](#how-current-the-scores-are).
+A person answers the yes-or-no questions by visiting each government's website and going through the metrics on this page. The Lighthouse scores and the link checks are done by computer, once a week.
 
 ### How we visit a site
 
 - **We visit as a member of the public.** We use a private browser window and don't sign in, because the metrics are about what anyone can see without an account.
 - **We score one site per government:** the one its central purchasing office uses to post solicitations. We don't score individual agencies' own sites, or separate sites for construction or other kinds of contracts. A note may mention them.
 - **We start with the notices list, then open a current posting.** If postings on the same site look different from each other, we open several, and answer based on what most of them do.
-- **We get past "Are you a robot?" checks ourselves,** such as a CAPTCHA, the way any visitor would. These checks don't count against a site's answers: a page behind one still counts as public, and its URL still counts as a direct URL. They can cost a site its Lighthouse points, though, as described in [How current the scores are](#how-current-the-scores-are).
+- **We get past "Are you a robot?" checks ourselves,** such as a CAPTCHA, the way any visitor would. These checks don't count against a site's answers: a page behind one still counts as public, and its URL still counts as a direct URL. They can cost a site its Lighthouse points, though, as each Lighthouse metric explains.
 
 ### Sample postings
 
