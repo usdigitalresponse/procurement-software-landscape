@@ -58,11 +58,9 @@ How we check depends on the site:
 
 If we haven't been able to check yet, the landscape page says "Not checked yet".
 
-### Close calls and corrections
+### Close calls
 
-- **Close calls:** when an answer could have gone either way, we explain the decision in a note. You'll find it in the government's details on the landscape page.
-- **When we last checked:** each government's details also show the date we last checked its answers. A site may have changed since then.
-- **Corrections:** if you think an answer is wrong, use the "Report a correction" link in the government's details. It opens our [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml) with the government filled in. The form asks what looks wrong, what it should be, and for evidence, such as a link or a screenshot, so we can check it again. You'll need a free GitHub account to send it.
+When an answer could have gone either way, the government's note explains why. The note, and the date we last checked the answers, are in each government's details on the landscape page. If an answer looks wrong, use the "Report a correction" link there.
 
 ## Web design system in use (5 pts)
 
