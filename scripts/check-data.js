@@ -14,6 +14,9 @@ const { CRITERIA } = require("../assets/js/metrics.js");
 const { MAP_HEX } = require("../assets/js/map-layout.js");
 
 const ANSWERS = ["Yes", "No", "N/A"];
+// The only metrics that can be answered N/A, by key: local listings, for DC and the
+// territories, which have no local governments of that kind to list.
+const NA_KEYS = ["N2"];
 const TEXT_FIELDS = ["Government", "Abbreviation", "System name", "System type", "Vendor"];
 const URL_FIELDS = ["Public site URL", "Notices list URL", "Sample posting URL"];
 // Dates, as 'YYYY-MM-DD' or "" when not recorded. "Answers checked" is entered by hand;
@@ -168,6 +171,10 @@ function check(data, criteria, metricsMd, mapTiles, today = new Date()) {
         // "" means the page hasn't been tested. 0 is a real score.
         if (answer !== "" && (!Number.isInteger(answer) || answer < 0 || answer > 100)) { err(`"${c.field}" is ${JSON.stringify(answer)}; it should be a whole number from 0 to 100, or "" when the page hasn't been tested.`); answersOk = false; }
       } else if (!ANSWERS.includes(answer)) { err(`"${c.field}" is ${JSON.stringify(answer)}; it should be one of ${ANSWERS.join(", ")}.`); answersOk = false; }
+      else if (answer === "N/A" && !NA_KEYS.includes(c.key)) {
+        const naFields = criteria.filter(d => NA_KEYS.includes(d.key)).map(d => `"${d.field}"`).join(", ");
+        err(`"${c.field}" is N/A, but only ${naFields} can be N/A. Use Yes or No.`); answersOk = false;
+      }
     }
 
     // Points fields are left out of the data file in the repository, and written into

@@ -169,7 +169,7 @@ Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page
 - every record has all of the fields above, with no misspelled or extra fields, no government appears twice, and each abbreviation is two capital letters used only once;
 - each link is a full `http://` or `https://` address, or `N/A`;
 - each date is a real date in quotes, like `'2026-11-12'`, and not in the future, or `""`;
-- each answer is `Yes`, `No`, or `N/A`, and each Lighthouse score is a whole number from 0 to 100, or `""` for not tested;
+- each answer is `Yes` or `No`, or `N/A` for `Includes local listings` only, and each Lighthouse score is a whole number from 0 to 100, or `""` for not tested;
 - the records have no points fields, or, in the published copy, each points field and `Total` match what the answers earn;
 - the metric list in `assets/js/metrics.js` is complete, with no repeated keys or fields, and its maximums add up to 100;
 - each `anchor` in `assets/js/metrics.js` matches a heading in `Scoring-Metrics.md`;
