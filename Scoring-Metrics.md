@@ -6,8 +6,6 @@ Throughout this document, the term “solicitation posting” is used to describ
 
 This evaluation only considers information that is publicly available, meaning that it can be accessed by a member of the public without registration. We feel that procurement information is most useful when it is broadly and easily accessible. Potential vendors are not the only users of information from solicitation posting notices. Governments often look to each other for examples of similar work, and it benefits the broader government procurement community if information is more easily accessible. 
 
-A CAPTCHA, or a similar check that a visitor is a person, does not count against a site's yes-or-no answers. A page behind a CAPTCHA still counts as publicly available, and its URL still counts as a direct URL if it leads to the page once the check is passed. A CAPTCHA can cost a site its Lighthouse points, though. The weekly Lighthouse scan is automated and does not try to get past these checks, so when a check stops it, the page shows "Not tested" and earns no Lighthouse points. See [How current the scores are](#how-current-the-scores-are).
-
 The total score available from all metrics is 100 points.
 
 ## How current the scores are
@@ -28,7 +26,7 @@ A person answers the yes-or-no questions by visiting each government's website a
 - **We visit as a member of the public.** We use a private browser window and don't sign in, because the metrics are about what anyone can see without an account.
 - **We score one site per government:** the one its central purchasing office uses to post solicitations. We don't score individual agencies' own sites, or separate sites for construction or other kinds of contracts. A note may mention them.
 - **We start with the notices list, then open a current posting.** If postings on the same site look different from each other, we open several, and answer based on what most of them do.
-- **We get past "Are you a robot?" checks ourselves,** such as a CAPTCHA, the way any visitor would.
+- **We get past "Are you a robot?" checks ourselves,** such as a CAPTCHA, the way any visitor would. These checks don't count against a site's answers: a page behind one still counts as public, and its URL still counts as a direct URL. They can cost a site its Lighthouse points, though, as described in [How current the scores are](#how-current-the-scores-are).
 
 ### Sample postings
 
