@@ -10,7 +10,7 @@ The current total available from all scored metrics is 100 points.
 
 ## How the data is collected
 
-A person answers the yes-or-no questions by visiting each government's website and going through the metrics on this page. The Lighthouse scores and the link checks are done by computer, once a week.
+A person answers the yes-or-no questions by visiting each government's website and going through the metrics on this page. The Lighthouse scores and the link checks are done by computer, once a week. A broken link prompts a person to recheck that site, but doesn't change any answers.
 
 ### How we visit a site
 
@@ -40,7 +40,7 @@ If we haven't been able to check yet, the landscape page says "Not checked yet".
 
 ### Details
 
-Each government's details show when we last checked the answers and may have a note with additional context for some scores. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml).
+Each government's details show when we last checked the answers and when each Lighthouse score was last measured, and may have a note with additional context for some scores. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml).
 
 ## Web design system in use (5 pts)
 
@@ -180,7 +180,7 @@ Ideally, governments will modernize their solicitation processes and templates t
 
 This is a graded metric worth five (5) points derived from the Lighthouse performance score. Performance is scored on a scale of 0 to 100, with 90 to 100 considered good. A score of 90 or better is given five (5), four (4) points for 80-89, three (3) points for 70-79, two (2) points for 60-69, and one (1) point for 50-59. A score below 50 receives no points.   
 
-This metric is dependent on an individual solicitation posting having a direct URL. If it does not have a direct URL it could not be scored by Google Lighthouse and received a zero (0). Each page is tested automatically once a week using Lighthouse's desktop settings. Each week's score is the median of three tests, and the page's score is the median of its last three weekly scores, so one unusually slow or fast week doesn't change its points. A page that starts going somewhere new, such as a different page after a redirect, starts its weekly scores over. If a page can't be tested, it keeps its most recent score, including one from an earlier manual test, or receives a zero (0) if it has never been tested. If the test stops on a bot check, such as a CAPTCHA, it receives a zero (0), because Lighthouse scored the check instead of the page. The check doesn't change the answer for the direct URL. 
+This metric is dependent on an individual solicitation posting having a direct URL. If it does not have a direct URL it could not be scored by Google Lighthouse and received a zero (0). Each page is tested automatically once a week using Lighthouse's desktop settings. Each week's score is the median of three tests, and the page's score is the median of its last three weekly scores, so one unusually slow or fast week doesn't change its points. A page that starts going somewhere new, such as a different page after a redirect, starts its weekly scores over. If a page can't be tested, it keeps its most recent score, including one from an earlier manual test, or receives a zero (0) if it has never been tested. If the test stops on a bot check, such as a CAPTCHA, it receives a zero (0), because Lighthouse scored the check instead of the page. If the test ends on a sign-in page, which usually means the sample posting has closed, it receives a zero (0) until the link is replaced. The check doesn't change the answer for the direct URL. 
 
 Google Lighthouse is a widely used and trusted tool for auditing and evaluating websites. Good performance is important to giving users a positive experience that loads quickly and renders correctly. 
 
@@ -190,7 +190,7 @@ Google Lighthouse is a widely used and trusted tool for auditing and evaluating 
 
 This is a graded metric worth five (5) points derived from the Lighthouse accessibility score. Accessibility is scored on a scale of 0 to 100, with 90 to 100 considered good. A score of 90 or better is given five (5), four (4) points for 80-89, three (3) points for 70-79, two (2) points for 60-69, and one (1) point for 50-59. A score below 50 receives no points.   
 
-This metric is dependent on an individual solicitation posting having a direct URL. If it does not have a direct URL it could not be scored by Google Lighthouse and received a zero (0). Each page is tested automatically once a week using Lighthouse's desktop settings. Each week's score is the median of three tests, and the page's score is the median of its last three weekly scores, so one unusually slow or fast week doesn't change its points. A page that starts going somewhere new, such as a different page after a redirect, starts its weekly scores over. If a page can't be tested, it keeps its most recent score, including one from an earlier manual test, or receives a zero (0) if it has never been tested. If the test stops on a bot check, such as a CAPTCHA, it receives a zero (0), because Lighthouse scored the check instead of the page. The check doesn't change the answer for the direct URL. 
+This metric is dependent on an individual solicitation posting having a direct URL. If it does not have a direct URL it could not be scored by Google Lighthouse and received a zero (0). Each page is tested automatically once a week using Lighthouse's desktop settings. Each week's score is the median of three tests, and the page's score is the median of its last three weekly scores, so one unusually slow or fast week doesn't change its points. A page that starts going somewhere new, such as a different page after a redirect, starts its weekly scores over. If a page can't be tested, it keeps its most recent score, including one from an earlier manual test, or receives a zero (0) if it has never been tested. If the test stops on a bot check, such as a CAPTCHA, it receives a zero (0), because Lighthouse scored the check instead of the page. If the test ends on a sign-in page, which usually means the sample posting has closed, it receives a zero (0) until the link is replaced. The check doesn't change the answer for the direct URL. 
 
 Google Lighthouse is a widely used and trusted tool for auditing and evaluating websites. Good accessibility ensures that everyone, including people who use screen readers, keyboard navigation, or other assistive technology, can find and use public information about government contracting opportunities. 
 
