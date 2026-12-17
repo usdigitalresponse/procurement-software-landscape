@@ -49,7 +49,7 @@ If we haven't been able to check yet, the landscape page says "Not checked yet".
 
 ### Details
 
-Each government’s details show when we last checked the answers and may have a note with additional context for some scores. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml).
+Each government's details show when we last checked the answers and may have a note with additional context for some scores. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml).
 
 ## Web design system in use (5 pts)
 
@@ -57,13 +57,13 @@ A web design system (WDS) is a library of user interface components and visual s
 
 This is a yes-or-no binary metric worth five (5) points. Yes indicates that a government both has a WDS and is using that WDS on the website where notices are listed.
 
-Use of a web design system helps create better services. A good WDS makes government websites more consistent which makes it easier for visitors to navigate across multiple government services during a process. This matters for something like vendor registration where they may need to interact with websites for a small business office and a controller’s office in addition to a purchasing office.
+Use of a web design system helps create better services. A good WDS makes government websites more consistent which makes it easier for visitors to navigate across multiple government services during a process. This matters for something like vendor registration where they may need to interact with websites for a small business office and a controller's office in addition to a purchasing office.
 
 Ideally, every government has a web design system implemented, so that collaboratively developed, open source, or commercially acquired tools can be easily included without changing the overall user experience.  
 
 ## Data standard is published (5 pts)
 
-A published data standard is a public record of the fields and information that a government will collect and publish related to a government program or process. In this instance, we are specifically referring to a data standard for solicitation postings. A government can create their own data standard and publish it somewhere, or preferably they adopt the [Open Contracting Data Standard (OCDS)](https://www.open-contracting.org/data-standard/). The [UK’s find a tender service](https://www.find-tender.service.gov.uk/Search/Results) is an example of the OCDS in use.
+A published data standard is a public record of the fields and information that a government will collect and publish related to a government program or process. In this instance, we are specifically referring to a data standard for solicitation postings. A government can create their own data standard and publish it somewhere, or preferably they adopt the [Open Contracting Data Standard (OCDS)](https://www.open-contracting.org/data-standard/). The [UK's find a tender service](https://www.find-tender.service.gov.uk/Search/Results) is an example of the OCDS in use.
 
 This is a yes-or-no binary metric worth five (5) points. Yes indicates that a government has adopted the OCDS or publishes their own data standard related to solicitation postings.
 
@@ -79,7 +79,7 @@ This is a yes-or-no binary metric worth ten (10) points. Yes indicates that a go
    
 Public notice of intended government actions is an important part of how a government ensures actions are transparent, trustworthy, and defensible. Procurement is built on the idea of full and open competition, where all responsible sources will be considered. An easily sharable, bookmarkable, and even crawlable notices list makes it easier for the opportunity to be discovered by new vendors. This metric is given extra weight because competition and vendor discovery is so vital to the goals of a notices list.
 
-Ideally, every government’s notices list website URL is something easy like `state.gov/solicitations` so that government contracting opportunities are as easy as possible for potential vendors and the public to find.
+Ideally, every government's notices list website URL is something easy like `state.gov/solicitations` so that government contracting opportunities are as easy as possible for potential vendors and the public to find.
 
 ## Includes local listings (5 pts)
 
@@ -129,11 +129,11 @@ This metric is focused specifically on the webpage for an individual solicitatio
 
 This is a yes-or-no binary metric worth twenty-five (25) points. Yes indicates that a government (or a vendor on their behalf) maintains a public webpage for an individual solicitation posting notice and that the URL of that webpage leads directly to the posting without additional navigation by the user. To test this, we paste the URL into a new private browser window. It meets the metric if it opens the posting without searching, clicking through, or signing in. This is the most important metric, worth 25% of the available points.
 
-This metric receives the most weight because for government procurement, advertising the solicitation publicly is the underlying thing that demonstrates it is fair. Giving interested persons equal opportunity to compete for the government’s business is the foundation of public procurement. The point of the notice is to be distributed and discovered, so it should be as easy as possible to do so. 
+This metric receives the most weight because for government procurement, advertising the solicitation publicly is the underlying thing that demonstrates it is fair. Giving interested persons equal opportunity to compete for the government's business is the foundation of public procurement. The point of the notice is to be distributed and discovered, so it should be as easy as possible to do so. 
 
 Governments often pay for advertising their opportunities and vendors pay third-party services to find and aggregate opportunities. Both of those are workarounds for governments not making that information easily available. Everyone is using a service for the first time at some point, and the service should be as usable for them as a returning vendor.   
    
-Gone are the days where potential vendors find solicitation opportunities in the local newspaper’s public notices section, governments can and should make information directly available online. Public notice of intended government actions is an important part of how a government ensures actions are transparent, trustworthy, and defensible. Procurement is built on the idea of full and open competition, where all responsible sources will be considered. An easily sharable, bookmarkable, and even crawlable notice makes it easier for the opportunity to be discovered by new vendors. Public notice of a solicitation is often a legal requirement, where the intended purpose is the transparency and advertising of the government action being considered. An easily found, easily shared URL for a specific opportunity also helps other governments identify best practices and share information. 
+Gone are the days where potential vendors find solicitation opportunities in the local newspaper's public notices section, governments can and should make information directly available online. Public notice of intended government actions is an important part of how a government ensures actions are transparent, trustworthy, and defensible. Procurement is built on the idea of full and open competition, where all responsible sources will be considered. An easily sharable, bookmarkable, and even crawlable notice makes it easier for the opportunity to be discovered by new vendors. Public notice of a solicitation is often a legal requirement, where the intended purpose is the transparency and advertising of the government action being considered. An easily found, easily shared URL for a specific opportunity also helps other governments identify best practices and share information. 
 
 Ideally, every individual solicitation posting has a URL that is something easy like `state.gov/solicitations/RFP-2026-17-case-management-software` so that government contracting opportunities are as easy as possible for potential vendors and the public to find. Additionally, we would like to see public digital records of solicitations continue to exist, in alignment with government records retention schedules, with links to related records like award information, contract records, and payment records that are also public; but documenting that is beyond the scope of this project.
 
