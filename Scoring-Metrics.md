@@ -10,14 +10,6 @@ A CAPTCHA, or a similar check that a visitor is a person, does not count against
 
 The total score available from all metrics is 100 points.
 
-## Answer values
-
-Each yes-or-no metric is answered with one of these values. Only Yes earns points.
-
-- **Yes:** the site meets the metric, and earns its full points.
-- **No:** the site doesn't meet the metric, and earns no points.
-- **N/A:** the metric isn't scored for this government. It's only used for local listings, in DC and the territories. It earns no points.
-
 ## How current the scores are
 
 Each site's score comes from two kinds of checks, and each site's details on the landscape page show a date for each.
@@ -95,7 +87,7 @@ Ideally, every government’s notices list website URL is something easy like `s
 
 This metric looks at the solicitation posting notices list webpage and whether the notices included in the lists are exclusive to the executive agencies of a government or if they also include notices from local jurisdictions like cities, counties, and districts. This metric examines a notices list webpage whether it has a dedicated URL or not.
 
-This is a yes-or-no binary metric worth five (5) points. Yes indicates that the public facing notices list website maintained by the government includes notices from local jurisdictions. So far, a list whose only local notices come from a few special districts, such as water districts, hasn't met this metric.
+This is a yes-or-no binary metric worth five (5) points. Yes indicates that the public facing notices list website maintained by the government includes notices from local jurisdictions. DC and the territories are answered N/A, because they have no separate local governments to list, and earn no points. So far, a list whose only local notices come from a few special districts, such as water districts, hasn't met this metric.
 
 Vendors with the potential to provide a good or service often would like to provide it to all levels of government. This could mean visiting multiple websites, with different user experiences, to discover potential opportunities. A joined up service, where notices about opportunities from multiple public agencies are all available, can increase vendor participation and competition on government projects by decreasing the barriers to discovery and participation.
 
