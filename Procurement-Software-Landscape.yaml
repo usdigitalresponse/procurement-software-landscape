@@ -1675,7 +1675,7 @@
     'Project summary': Yes
     'Data export of posting': No
     'Documents without registration': Yes
-    'Closed postings stay public': ""
+    'Closed postings stay public': Yes
     'Lighthouse performance, posting page': ""
     'Lighthouse accessibility, posting page': ""
     'Lighthouse measured, posting page': ""
