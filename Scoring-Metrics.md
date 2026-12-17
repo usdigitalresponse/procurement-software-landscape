@@ -58,9 +58,9 @@ How we check depends on the site:
 
 If we haven't been able to check yet, the landscape page says "Not checked yet".
 
-### Close calls
+### Details
 
-When an answer could have gone either way, the government's note on the landscape page explains the decision. Each government's details also show when we last checked its answers. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml). It asks for what you saw, so we can check it again.
+Each government’s details show when we last checked the answers and may have a note with additional context for some scores. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml).
 
 ## Web design system in use (5 pts)
 
