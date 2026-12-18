@@ -10,37 +10,19 @@ The current total available from all scored metrics is 100 points.
 
 ## How the data is collected
 
-A person answers the yes-or-no questions by visiting each government's website and going through the metrics on this page. The Lighthouse scores and the link checks are done by computer, once a week. A broken link prompts a person to recheck that site, but doesn't change any answers.
+We started with a list of governments and potential website links from the National Association of State Procurement Officials (NASPO) annual survey of state practices. From there, we began visiting each website manually, updating and correcting those websites that were wrong or had changed. That information was collected in a Google Sheets file. We then began reviewing the websites individually and identifying the metrics used for comparing and evaluating the websites. We began drafting the metrics in a Google Docs file. We are currently only reviewing the one website each central purchasing office uses to post solicitations. States may have individual agencies' sites or separate sites for construction or other specific contract types.
 
-### How we visit a site
+Once the correct website was identified for each government and the metrics were written, we reviewed the notices list and multiple posting pages for current solicitations on each government website and collected answers to the yes-or-no metrics. Additionally, we collected point-in-time Lighthouse scores for each website and together those became the initial dataset.
 
-- **We visit as a member of the public.** We use a private browser window and don't sign in, because the metrics are about what anyone can see without an account.
-- **We score one site per government:** the one its central purchasing office uses to post solicitations. We don't score individual agencies' own sites, or separate sites for construction or other kinds of contracts. A note may mention them.
-- **We start with the notices list, then open a current posting.** If postings on the same site look different from each other, we open several, and answer based on what most of them do.
-- **We get past "Are you a robot?" checks ourselves,** such as a CAPTCHA, the way any visitor would. These checks don't count against a site's answers: a page behind one still counts as public, and its URL still counts as a direct URL. They can cost a site its Lighthouse points, though, as each Lighthouse metric explains.
+This website for publishing the findings was built in GitHub with the assistance of Claude Code. The Google Sheets dataset was converted to comma separated value (CSV) and then yet another markup language (YAML) and the Google Docs scoring metrics were converted to markdown (MD) formats to generate the initial website. Once the information was in GitHub, additional changes and updates to the data, the scoring metrics, and how they are presented are made with the assistance of Claude Code. More information about the website is available in the [readme file](https://github.com/usdigitalresponse/procurement-software-landscape#readme).
 
-### Sample postings
+Now that the information is live, updates are made in GitHub with assistance from Claude Code. We use GitHub Actions to automate scoring and calculations. Once a week and after some changes, the build of the site checks the URLs of the government websites, conducts automated Lighthouse testing, and calculates the scores from the data. The automated Lighthouse scoring may be blocked by bot checks for some sites, as each Lighthouse metric explains. A broken link opens an Issue in GitHub so we are notified to review that site, but doesn't change any answers.
 
-Each government's details on the landscape page link to one current posting, called its sample posting. It gives visitors an example to look at, and it's the page the weekly Lighthouse test uses to score the posting page. When we answer the questions about postings, we may look at other postings too.
+When we are reviewing broken links and updating expired postings, we visit in a private browser window without signing in, because the metrics are about what anyone can see. We start with the notices list, then open a few current postings. If postings differ, we open several and determine an answer based on what most of them do. We manually clear bot checks, such as a CAPTCHA, and they don't change the answers.
 
-- **How we choose it:** we pick a posting from the central purchasing office that will stay open for at least a few more weeks.
-- **When it closes:** many sites take a posting down, or put it behind a sign-in, once it closes. So when the sample posting closes, we replace it with a current one. If the site keeps closed postings public, the old link keeps working, so we may leave it.
-- **When there isn't one:** if a site's postings don't have their own web address, there's no link to use, so the government has no sample posting.
+For governments with direct URLs to postings, we link to one recent sample posting as an example, and that URL is used for Lighthouse scores. We try to pick one from the central purchasing office that will stay open for at least a few more weeks, and try to keep it current after it closes, but that process is not currently automated. If a site's postings don't have their own web address, the government has no sample posting. We are collecting data on whether a site keeps postings public after they close, though this doesn't earn points. As we update sample posting pages, we reopen the earlier posting, and the answer is Yes if it still opens. Until we've checked, the landscape page says "Not checked yet".
 
-### Closed postings
-
-We also record whether a site keeps a posting public after it closes. Each government's details on the landscape page show the answer. It doesn't earn points yet.
-
-How we check depends on the site:
-
-- **If each posting has its own web address,** we open an earlier sample posting after it has closed. If it still opens without signing in, the answer is Yes. If it's gone, or needs a sign-in, the answer is No.
-- **If postings don't have their own web address,** we look on the notices list for a way to see closed postings, such as a "closed", "archive", or "awards" view. If closed postings stay there with their details, the answer is Yes. If only some stay, such as recently awarded ones, the answer is No.
-
-If we haven't been able to check yet, the landscape page says "Not checked yet".
-
-### Details
-
-Each government's details show when we last checked the answers and when each Lighthouse score was last measured, and may have a note with additional context for some scores. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml).
+The details for each government show when we last checked the answers and when each Lighthouse score was last measured, and may have a note with additional context for some scores. If you think an answer is wrong, please tell us with the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml).
 
 ## Web design system in use (5 pts)
 
