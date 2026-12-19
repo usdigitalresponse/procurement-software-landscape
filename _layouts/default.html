@@ -28,13 +28,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <nav class="topbar" aria-label="Site">
-    <a class="brand" href="https://www.usdigitalresponse.org/"><img src="{{ '/assets/usdr-logo.svg' | relative_url }}" alt="U.S. Digital Response" width="101" height="32"></a>
+    <div class="brand-wrap"><a class="brand" href="https://www.usdigitalresponse.org/"><img src="{{ '/assets/usdr-logo.svg' | relative_url }}" alt="U.S. Digital Response" width="101" height="32"></a> <span class="beta">Beta</span></div>
     <ul class="site-nav">
       <li><a href="{{ '/' | relative_url }}">Landscape</a></li>
       <li><a href="{{ '/Scoring-Metrics.html' | relative_url }}"{% if page.url == '/Scoring-Metrics.html' %} aria-current="page"{% endif %}>Scoring metrics</a></li>
       <li><a href="https://github.com/usdigitalresponse/procurement-software-landscape">GitHub</a></li>
       <li><form class="gov-pick" id="gov-pick" hidden><label for="government-picker">Government</label> <select id="government-picker"><option value="">Choose one</option><!-- government options --></select> <button type="submit">Go</button></form></li>
-      <li><span class="beta">Beta</span></li>
     </ul>
   </nav>
 </header>
