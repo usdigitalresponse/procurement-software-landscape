@@ -304,22 +304,35 @@ test("merge stores the latest scan's checks", () => {
   }
 });
 
-test("the published checks cover each page in the data once, and skip scans that don't count", () => {
+test("the published scan log covers each scanned page in the data once", () => {
   const checks = { accessibility: [], performance: [{ id: "speed-index", title: "Speed Index", value: "2.0 s", url: null }] };
+  const recent = [{ performance: 70, accessibility: 80, measured: "2026-11-10T06:00:00Z" }];
   const data = [
     { "Notices list URL": "https://a.gov/bids", "Sample posting URL": "https://a.gov/bids/1" },
     { "Notices list URL": "https://a.gov/bids", "Sample posting URL": "N/A" },
     { "Notices list URL": "https://b.gov/bids", "Sample posting URL": "https://c.gov/bids/1" },
+    { "Notices list URL": "https://e.gov/bids", "Sample posting URL": "https://f.gov/bids/1" },
   ];
   const pages = {
-    "https://a.gov/bids": { performance: 70, accessibility: 80, finalUrl: "https://a.gov/bids", measured: "2026-11-10T06:00:00Z", checks },
-    "https://a.gov/bids/1": { performance: 70, accessibility: 80, finalUrl: "https://a.gov/bids/1", measured: "2026-11-10T06:00:00Z" },
-    "https://b.gov/bids": { performance: 60, accessibility: 70, finalUrl: "https://b.gov/page.aspx/en/bas/browser_check", measured: "2026-11-10T06:00:00Z", checks },
-    "https://c.gov/bids/1": { performance: 60, accessibility: 70, finalUrl: "https://c.gov/login", measured: "2026-11-10T06:00:00Z", checks },
-    "https://d.gov/": { performance: 60, accessibility: 70, finalUrl: "https://d.gov/", measured: "2026-11-10T06:00:00Z", checks },
+    "https://a.gov/bids": { performance: 70, accessibility: 80, finalUrl: "https://a.gov/bids", measured: "2026-11-10T06:00:00Z", checked: "2026-11-10T06:00:00Z", error: null, recent, checks },
+    "https://a.gov/bids/1": { performance: 70, accessibility: 80, finalUrl: "https://a.gov/bids/1", measured: "2026-11-10T06:00:00Z", checked: "2026-11-17T06:00:00Z", error: "timed out", recent },
+    "https://b.gov/bids": { performance: 60, accessibility: 70, finalUrl: "https://b.gov/page.aspx/en/bas/browser_check", measured: "2026-11-10T06:00:00Z", recent, checks },
+    "https://c.gov/bids/1": { performance: 60, accessibility: 70, finalUrl: "https://c.gov/login", measured: "2026-11-10T06:00:00Z", recent, checks },
+    "https://d.gov/": { performance: 60, accessibility: 70, finalUrl: "https://d.gov/", measured: "2026-11-10T06:00:00Z", recent, checks },
+    "https://e.gov/bids": { checked: "2026-11-10T06:00:00Z", error: "timed out" },
   };
+  const day = [{ performance: 70, accessibility: 80, measured: "2026-11-10" }];
   assert.deepEqual(checksFile(data, pages, "2026-11-10T07:00:00Z"), {
     generated: "2026-11-10T07:00:00Z",
-    pages: { "https://a.gov/bids": { measured: "2026-11-10", ...checks } },
+    pages: {
+      "https://a.gov/bids": { measured: "2026-11-10", recent: day, ended: null, failed: null, ...checks },
+      // A failed scan after the last good one is shown, with the last good scan.
+      "https://a.gov/bids/1": { measured: "2026-11-10", recent: day, ended: null, failed: { date: "2026-11-17", error: "timed out" } },
+      // Scans that don't count are shown with where they ended, and without checks.
+      "https://b.gov/bids": { measured: "2026-11-10", recent: day, ended: "bot check", finalUrl: "https://b.gov/page.aspx/en/bas/browser_check", failed: null },
+      "https://c.gov/bids/1": { measured: "2026-11-10", recent: day, ended: "sign-in", finalUrl: "https://c.gov/login", failed: null },
+      // A page that has never been scanned successfully shows its failed scan.
+      "https://e.gov/bids": { measured: "", recent: [], ended: null, failed: { date: "2026-11-10", error: "timed out" } },
+    },
   });
 });

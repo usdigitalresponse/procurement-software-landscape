@@ -10,7 +10,7 @@
 // "finalUrl" is the page Chrome ended up on in the latest successful scan.
 // "checks" explains the latest successful scan's scores: the accessibility checks the
 // page failed, and the measurements its performance score is based on. See
-// checksFromReport. The apply step publishes them as lighthouse-checks.json.
+// checksFromReport. The apply step publishes them, with a scan log, as lighthouse-checks.json.
 // "checked" is when the page was last scanned. "measured" is when the scores were
 // last collected successfully. A page is scanned at most once per calendar week
 // (Monday to Sunday, UTC), and a failed scan keeps the page's last good scores.
@@ -30,8 +30,8 @@
 //       score keep the score and date already in the data file, such as a score from an
 //       earlier manual test, or "" for not tested. A page whose last scan ended on a
 //       sign-in page or a bot check gets "" too, since the scan scored that page instead.
-//       Also writes lighthouse-checks.json, each page's stored checks, for the landscape
-//       page to show why a page got its scores.
+//       Also writes lighthouse-checks.json, each page's scan log and checks, for the landscape
+//       page to show how a page got its scores. See checksFile.
 //   node scripts/lighthouse.js report <results.json>
 //       Report the results of scanning the landscape's own pages, and warn about any
 //       score below 90. The workflow runs this after each publish.
@@ -344,18 +344,36 @@ function applyScores(text, pages, criteria) {
   return outText;
 }
 
-// The checks to publish, keyed by page URL: each notices list and sample posting page in
-// the data file that has stored checks, with the date of the scan they came from. Pages
-// whose last scan ended on a sign-in page or a bot check are left out, as their scores
-// are. data is the data file's records; pages is the "pages" part of the scores file.
+// The scan log to publish, keyed by page URL: for each notices list and sample posting
+// page in the data file that has been scanned,
+//   measured: the date of the latest successful scan
+//   recent: the weekly scans its published scores are the median of, as
+//     { performance, accessibility, measured }
+//   ended: "sign-in" or "bot check" if the last scan ended on one, so its scores don't
+//     count, with finalUrl, where it ended; otherwise null
+//   failed: { date, error } if the latest attempt failed after the last good scan,
+//     otherwise null
+//   accessibility and performance: the latest scan's checks, if it has any and its
+//     scores count.
+// data is the data file's records; pages is the "pages" part of the scores file.
 function checksFile(data, pages, generated) {
+  const day = s => String(s || "").slice(0, 10);
   const out = {};
   for (const r of data) {
     for (const p of PAGES) {
       const url = String(r[p.url] ?? "").trim();
       const stored = pages[url];
-      if (!isUrl(url) || out[url] || !stored?.checks || endedOnSignIn(url, stored) || endedOnBotCheck(url, stored)) continue;
-      out[url] = { measured: String(stored.measured || "").slice(0, 10), ...stored.checks };
+      if (!isUrl(url) || out[url] || !stored || !(Number.isInteger(stored.performance) || stored.error)) continue;
+      const ended = endedOnSignIn(url, stored) ? "sign-in" : endedOnBotCheck(url, stored) ? "bot check" : null;
+      const failed = stored.error && String(stored.checked || "") > String(stored.measured || "")
+        ? { date: day(stored.checked), error: String(stored.error).slice(0, 200) } : null;
+      out[url] = {
+        measured: day(stored.measured),
+        recent: (stored.recent || []).map(s => ({ performance: s.performance, accessibility: s.accessibility, measured: day(s.measured) })),
+        ended, ...(ended ? { finalUrl: stored.finalUrl } : {}),
+        failed,
+        ...(stored.checks && !ended ? stored.checks : {}),
+      };
     }
   }
   return { generated, pages: out };
@@ -368,7 +386,7 @@ function apply(scoresFile) {
   fs.writeFileSync(DATA_FILE, applyScores(text, pages, criteria));
   const checks = checksFile(yaml.load(text), pages, new Date().toISOString());
   writeJson(CHECKS_FILE, checks);
-  console.log(`Wrote Lighthouse checks for ${Object.keys(checks.pages).length} pages to ${path.basename(CHECKS_FILE)}.`);
+  console.log(`Wrote the Lighthouse scan log for ${Object.keys(checks.pages).length} pages to ${path.basename(CHECKS_FILE)}.`);
   const records = yaml.load(text).length;
   const scored = new Set(Object.entries(pages).filter(([, p]) => Number.isInteger(p.performance)).map(([u]) => u));
   const missing = dataUrls().filter(u => !scored.has(u));
