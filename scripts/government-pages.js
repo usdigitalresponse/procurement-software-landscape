@@ -40,12 +40,10 @@ function pickerOptions(governments, current = "") {
     .join("");
 }
 
-// One sentence on the government's rank and score, and one on its system.
+// The government's rank and score, in one sentence.
 function summary(r, ranked) {
   const score = `${r.Total} of 100 points`;
-  const place = r.Benchmark === true ? `An international benchmark, not ranked, with ${score}.` : `Ranked ${r.Rank} of ${ranked}, with ${score}.`;
-  const system = r["System name"] ? ` Its public solicitation website is ${esc(r["System name"])}${r.Vendor ? `, from ${esc(r.Vendor)}` : ""}.` : "";
-  return place + system;
+  return r.Benchmark === true ? `An international benchmark, not ranked, with ${score}.` : `Ranked ${r.Rank} of ${ranked}, with ${score}.`;
 }
 
 // The page's HTML: the template with its {{ }} values filled in. site is the published

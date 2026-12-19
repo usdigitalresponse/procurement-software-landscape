@@ -87,96 +87,119 @@ const LIGHTHOUSE_PAGES = [
   { label: "Posting page", measured: "Lighthouse measured, posting page", scores: ["P7", "P8"] },
 ];
 
-// When the record's two kinds of answers were last checked, and what each date covers:
-// the yes-or-no answers are checked by a person, and the Lighthouse scores automatically.
-function datesHtml(r) {
-  const manual = CRITERIA.filter(c => !LIGHTHOUSE.has(c.key));
-  const lighthouse = LIGHTHOUSE_PAGES.map(p => {
-    const date = fmtDate(r[p.measured]);
-    const scored = p.scores.some(k => Number.isInteger(r[CRITERIA.find(c => c.key === k).field]));
-    return `${p.label}: ${date ? date : scored ? "earlier manual test, date not recorded" : "not tested"}`;
-  }).join("<br>");
-  // Answers checked over a year ago may be out of date (the data check warns about them too).
-  const checked = String(r["Answers checked"] || "");
-  const old = pageLogic.answersOld(checked);
-  return `<h3>Dates</h3><dl class="links dates">
-    <dt>Answers checked</dt><dd>${fmtDate(checked) || "Not recorded"}${old ? " (over a year ago, so some answers may be out of date)" : ""}
-      <span class="hint">When a person last checked the ${manual.length} yes-or-no answers, worth ${manual.reduce((a, c) => a + c.max, 0)} points. They aren't rechecked automatically.</span></dd>
-    <dt>Lighthouse scores measured</dt><dd>${lighthouse}
-      <span class="hint">Measured automatically each week when the page can be scanned.</span></dd>
+// A government's details, as its row on the landscape (detail) and its own page
+// (governmentHtml) show them. Both use the same sections: the scores, then lists of
+// labels and values for its links, system, and dates, and a table of its Lighthouse
+// scores. Every date is in the Dates section.
+
+const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in to view" };
+const brokenLinksUrl = state => "https://github.com/usdigitalresponse/procurement-software-landscape/issues?q=" +
+  encodeURIComponent(`is:issue label:"broken links" in:title "Broken links: ${state}"`);
+const row = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+const newTab = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}<span class="sr-only"> (opens in a new tab)</span></a>`;
+
+// One section of the record's scores (g: "general", "notice", or "posting"): each metric's
+// answer and points.
+function groupHtml(d, g) {
+  const r = d.raw;
+  const items = CRITERIA.filter(c => c.group === g).map(c => {
+    const pts = d.points[c.key];
+    return `<li><span>${critLink(c)}</span><span>${answerPill(r[c.field], pts, c.max, LIGHTHOUSE.has(c.key))} <strong>${pts}</strong>/${c.max}</span></li>`;
+  }).join("");
+  return `<h3>${GROUPS[g]} <small>${d[g + "Score"]} / ${groupMax(g)} pts</small></h3><ul class="crit">${items}</ul>`;
+}
+
+function linksList(r) {
+  const link = v => isUrl(v) ? extLink(String(v).trim()) : "None";
+  return `<dl class="links">
+    ${row("Public site", link(r["Public site URL"]))}
+    ${row("Notices list", link(r["Notices list URL"]))}
+    ${row("Sample posting", link(r["Sample posting URL"]))}
+    ${row("Broken link reports", newTab(brokenLinksUrl(r.Government), "On GitHub"))}
   </dl>`;
 }
 
-// When the sample posting closes, if recorded, after its link. A closed one has usually
-// stopped working, so it says so.
-function postingClosesHtml(r) {
+function systemList(d) {
+  return `<dl class="links">
+    ${row("System", esc(d.name || "—"))}
+    ${row("Type", esc(d.type || "—"))}
+    ${row("Vendor", esc(d.vendor || "—"))}
+    ${row("Closed postings", CLOSED_POSTINGS[d.raw["Closed postings stay public"]] || "Not checked yet")}
+  </dl>`;
+}
+
+// When the answers were checked, each page was scanned, and the sample posting closes.
+function datesList(r) {
+  const checked = String(r["Answers checked"] || "");
   const closes = String(r["Sample posting closes"] || "");
-  if (!fmtDate(closes) || !isUrl(r["Sample posting URL"])) return "";
-  if (pageLogic.postingClosed(closes)) {
-    const stays = r["Closed postings stay public"] === "Yes";
-    return `<dd class="hint">Closed on ${fmtDate(closes)}${stays ? "" : ", so the link may no longer work"}.</dd>`;
-  }
-  return `<dd class="hint">Open until ${fmtDate(closes)}.</dd>`;
-}
-const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in to view" };
-
-// How each of the record's pages got its Lighthouse scores, from lighthouse-checks.json:
-// the weekly scans its scores are the median of, why a scan didn't count or failed, and
-// the latest scan's failed accessibility checks and performance measurements. Ends with a
-// link to the government's broken-link reports. Shows nothing until the file has loaded,
-// or if it isn't there (a local preview).
-const ENDED = {
-  "sign-in": "ended on a sign-in page, so its scores don't count. This usually means the sample posting has closed.",
-  "bot check": "ended on a bot check, such as a CAPTCHA, so its scores don't count.",
-};
-const brokenLinksUrl = state => "https://github.com/usdigitalresponse/procurement-software-landscape/issues?q=" +
-  encodeURIComponent(`is:issue label:"broken links" in:title "Broken links: ${state}"`);
-
-function checksHtml(r) {
-  const pages = pageLogic.lighthouseChecks(r, lighthouseCheckPages);
-  if (!pages.length) return "";
-  const link = x => x.url && isUrl(x.url)
-    ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}<span class="sr-only"> (opens in a new tab)</span></a>`
-    : esc(x.title);
-  return `<h3>Lighthouse scans</h3>` + pages.map(p => `<div class="checks">
-      <h4>${p.label}${fmtDate(p.measured) ? `, scanned ${fmtDate(p.measured)}` : ""}</h4>
-      ${p.recent.length ? `<p><strong>Weekly scans behind the scores:</strong></p><ul>${p.recent.map(s => `<li>${fmtDate(s.measured) || "Earlier"}: performance ${esc(s.performance)}, accessibility ${esc(s.accessibility)}</li>`).join("")}</ul>` : ""}
-      ${p.ended ? `<p>The last scan ${ENDED[p.ended] || "didn't count."}${p.finalUrl ? ` It ended on ${extLink(p.finalUrl)}.` : ""}</p>` : ""}
-      ${p.failed ? `<p>The scan on ${fmtDate(p.failed.date) || esc(p.failed.date)} failed (${esc(p.failed.error)}), so the page keeps its last good scores.</p>` : ""}
-      ${p.accessibility ? `<p><strong>Accessibility checks failed:</strong>${p.accessibility.length ? "" : " none"}</p>
-      ${p.accessibility.length ? `<ul>${p.accessibility.map(a => `<li>${link(a)}</li>`).join("")}</ul>` : ""}` : ""}
-      ${p.performance?.length ? `<p><strong>Performance measurements:</strong></p><ul>${p.performance.map(m => `<li>${link(m)}: ${esc(m.value)}</li>`).join("")}</ul>` : ""}
-    </div>`).join("") +
-    `<p class="checks-hint">Each score is the median of the weekly scans. The checks and measurements are from the latest scan, so its scores can differ a little. Lighthouse's automated checks find only some accessibility problems. <a href="${esc(brokenLinksUrl(r.Government))}" target="_blank" rel="noopener">Broken link reports for ${esc(r.Government)}<span class="sr-only"> (opens in a new tab)</span></a></p>`;
+  return `<dl class="links">
+    ${row("Answers checked", (fmtDate(checked) || "Not recorded") + (pageLogic.answersOld(checked) ? ", over a year ago, so some answers may be out of date" : ""))}
+    ${LIGHTHOUSE_PAGES.map(p => row(`${p.label} last scanned`, fmtDate(r[p.measured]) || "Not recorded")).join("")}
+    ${fmtDate(closes) && isUrl(r["Sample posting URL"]) ? row(pageLogic.postingClosed(closes) ? "Sample posting closed" : "Sample posting closes", fmtDate(closes)) : ""}
+  </dl>`;
 }
 
+// Each Lighthouse score and the weekly scans it's the median of, then what each page's
+// latest scan found, from lighthouse-checks.json, under a heading (h) for each page. The
+// scans and findings appear once that file has loaded, and not in a local preview.
+function lighthouseHtml(r, h) {
+  const scans = pageLogic.lighthouseChecks(r, lighthouseCheckPages);
+  const field = key => CRITERIA.find(c => c.key === key).field;
+  const checkLink = x => x.url && isUrl(x.url) ? newTab(x.url, esc(x.title)) : esc(x.title);
+  const table = `<table class="lh-table"><thead><tr><th scope="col">Page</th><th scope="col">Metric</th><th scope="col">Score</th><th scope="col">Weekly scans</th></tr></thead><tbody>${
+    LIGHTHOUSE_PAGES.flatMap(p => {
+      const recent = scans.find(s => s.label === p.label)?.recent || [];
+      return [["performance", "Performance", p.scores[0]], ["accessibility", "Accessibility", p.scores[1]]].map(([kind, metric, key]) => {
+        const score = r[field(key)];
+        return `<tr><th scope="row">${p.label}</th><td>${metric}</td><td>${Number.isInteger(score) ? score : "Not tested"}</td><td>${recent.length ? recent.map(s => s[kind]).join(", ") : "—"}</td></tr>`;
+      });
+    }).join("")}</tbody></table>`;
+  const found = scans.map(s => {
+    const rows = [
+      s.ended ? row("Latest scan", `Ended on a ${s.ended === "sign-in" ? "sign-in page" : "bot check"}, so its scores don't count`) : "",
+      s.failed ? row("Latest scan", `Failed (${esc(s.failed.error)}), so the page keeps its last good scores`) : "",
+      s.accessibility ? row("Accessibility checks failed", s.accessibility.length ? `<ul>${s.accessibility.map(a => `<li>${checkLink(a)}</li>`).join("")}</ul>` : "None") : "",
+      s.performance?.length ? row("Performance measurements", `<ul>${s.performance.map(m => `<li>${checkLink(m)}: ${esc(m.value)}</li>`).join("")}</ul>`) : "",
+    ].join("");
+    return rows ? `<${h}>${s.label}</${h}><dl class="links">${rows}</dl>` : "";
+  }).join("");
+  return table + found;
+}
+
+const notesHtml = d => d.notes.map(n => `<div class="note">${linkify(n)}</div>`).join("");
+const reportHtml = d => `<p class="report"><a href="${esc(correctionUrl(d.state))}">Report a correction for ${esc(d.state)}</a></p>`;
+
+// A government's details in its row on the landscape: the sections in one column, and its
+// scores in the other.
 function detail(d) {
   const r = d.raw;
-  const linkRow = (label, v) => `<dt>${label}</dt><dd>${isUrl(v) ? extLink(String(v).trim()) : esc(v || "N/A")}</dd>`;
-  const section = g => {
-    const items = CRITERIA.filter(c => c.group === g).map(c => {
-      const pts = d.points[c.key];
-      return `<li><span>${critLink(c)}</span><span>${answerPill(r[c.field], pts, c.max, LIGHTHOUSE.has(c.key))} <strong>${pts}</strong>/${c.max}</span></li>`;
-    }).join("");
-    return `<h3>${GROUPS[g]} <small>${d[g + "Score"]} / ${groupMax(g)} pts</small></h3><ul class="crit">${items}</ul>`;
-  };
-  // General is short, so it shares a column with the notices list.
-  const groups = `<div>${section("general")}${section("notice")}</div><div>${section("posting")}</div>`;
+  // The scores, all in one column.
+  const groups = `<div>${groupHtml(d, "general")}${groupHtml(d, "notice")}${groupHtml(d, "posting")}</div>`;
   return `<div class="detail-grid">
-    <div><p class="system"><strong>Government:</strong> ${esc(d.state)}<br><strong>Total:</strong> ${d.total} / 100 pts<br><strong>System:</strong> ${esc(d.name || "—")}<br><strong>Type:</strong> ${esc(d.type || "—")}<br><strong>Vendor:</strong> ${esc(d.vendor || "—")}</p>
-    <h3>Links</h3><dl class="links">
-      ${linkRow("Public site", r["Public site URL"])}
-      ${linkRow("Notices list", r["Notices list URL"])}
-      ${linkRow("Sample posting", r["Sample posting URL"])}${postingClosesHtml(r)}
-      <dt>Closed postings</dt><dd>${CLOSED_POSTINGS[r["Closed postings stay public"]] || "Not checked yet"}
-        <span class="hint">Whether a posting's page stays public after it closes. Not scored yet.</span></dd>
-    </dl>
-    ${datesHtml(r)}
-    ${checksHtml(r)}
-    ${d.notes.map(n => `<div class="note">${linkify(n)}</div>`).join("")}
-    ${governmentPages && !GOVERNMENT && /^[A-Za-z]{2}$/.test(d.abbr) ? `<p class="report"><a href="${esc(ROOT + d.abbr.toLowerCase() + "/")}">Open the page for ${esc(d.state)}</a>, to share or bookmark</p>` : ""}
-    <p class="report"><a href="${esc(correctionUrl(d.state))}">Report a correction for ${esc(d.state)}</a></p>
+    <div class="detail-info">
+    ${notesHtml(d)}
+    <h3>Links</h3>${linksList(r)}
+    <h3>System</h3>${systemList(d)}
+    <h3>Dates</h3>${datesList(r)}
+    <h3>Lighthouse</h3>${lighthouseHtml(r, "h4")}
+    ${governmentPages && /^[A-Za-z]{2}$/.test(d.abbr) ? `<p class="report"><a href="${esc(ROOT + d.abbr.toLowerCase() + "/")}">Open the page for ${esc(d.state)}</a>, to share or bookmark</p>` : ""}
+    ${reportHtml(d)}
     </div>${groups}</div>`;
+}
+
+// A government's own page, such as tx/. The page's heading already has its name, rank,
+// and score.
+function governmentHtml(d) {
+  const r = d.raw;
+  const card = g => `<div class="gov-group">${groupHtml(d, g)}</div>`;
+  return `<section><h2>Scores</h2>
+      <div class="gov-groups"><div>${card("general")}${card("notice")}</div><div>${card("posting")}</div></div>
+      ${notesHtml(d)}</section>
+    <section><h2>Links</h2>${linksList(r)}</section>
+    <section><h2>System</h2>${systemList(d)}</section>
+    <section><h2>Dates</h2>${datesList(r)}</section>
+    <section><h2>Lighthouse</h2>${lighthouseHtml(r, "h3")}</section>
+    ${reportHtml(d)}`;
 }
 
 // The filters as set on the page.
@@ -538,7 +561,7 @@ async function initGovernment() {
     const { records } = await loadData();
     const d = records.map(normalize).find(x => x.abbr.toLowerCase() === GOVERNMENT);
     if (!d) throw new Error(`No government has the code ${GOVERNMENT.toUpperCase()}.`);
-    const show = () => { box.innerHTML = detail(d); sizeBars(box); };
+    const show = () => { box.innerHTML = governmentHtml(d); sizeBars(box); };
     show();
     // As on the landscape, the Lighthouse scan log only adds to the details.
     fetch(CHECKS_URL, { cache: "no-cache" })

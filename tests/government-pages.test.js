@@ -25,10 +25,10 @@ test("the picker lists every government alphabetically, with the current one sel
   assert.match(pickerOptions([{ Government: "A & B <C>", Abbreviation: "AB" }]), /A &amp; B &lt;C&gt;/);
 });
 
-test("the summary gives the rank and score, and the system if there is one", () => {
-  assert.equal(summary(governments[0], 56), "Ranked 12 of 56, with 72 of 100 points. Its public solicitation website is ESBD, from Custom.");
+test("the summary gives the rank and score", () => {
+  assert.equal(summary(governments[0], 56), "Ranked 12 of 56, with 72 of 100 points.");
   assert.equal(summary(governments[1], 56), "Ranked 3 of 56, with 81 of 100 points.");
-  assert.match(summary(governments[2], 56), /^An international benchmark, not ranked, with 95 of 100 points\./);
+  assert.equal(summary(governments[2], 56), "An international benchmark, not ranked, with 95 of 100 points.");
 });
 
 test("a page fills in every value in the template", () => {
