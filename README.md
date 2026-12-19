@@ -6,22 +6,25 @@ This project evaluates and scores the websites that procurement agencies in U.S.
 
 **Get the data:** [JSON](https://usdigitalresponse.github.io/procurement-software-landscape/data.json) or [CSV](https://usdigitalresponse.github.io/procurement-software-landscape/data.csv). See [Using the data](#using-the-data).
 
-Each site is scored out of 100 points on whether its notices are easy to find, share, and use: direct links to the notices list and to individual postings, contact details, project summaries, data exports, access to documents without registration, and Google Lighthouse performance and accessibility. See [Scoring-Metrics.md](./Scoring-Metrics.md) for what each metric means, how it is scored, and why it matters.
+Each site is scored out of 100 points on whether its notices are easy to find, share, and use: direct links to the notices list and to individual postings, contact details, project summaries, data exports, access to documents without registration, local listings, Google Lighthouse performance and accessibility, and whether the government uses a web design system and publishes a data standard. See [Scoring-Metrics.md](./Scoring-Metrics.md) for what each metric means, how it is scored, and why it matters.
 
 ## What's in this repository
 
 | File | Purpose |
 |---|---|
 | [`Procurement-Software-Landscape.yaml`](./Procurement-Software-Landscape.yaml) | The data: one record per government, with links and answers to each metric. The points are worked out from the answers. |
+| [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `data.json`, which the build writes, or, in a local preview where there's no `data.json`, `Procurement-Software-Landscape.yaml` itself. |
+| [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
+| `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md`. |
 | `assets/js/scoring.js` | The scoring rules, which turn a record's answers into points. The landscape page and the scripts both use it. |
 | `assets/js/metrics.js` | The list of metrics: each one's answer field, points field, maximum points, label, and heading in `Scoring-Metrics.md`. The landscape page and the scripts both use it. See [Points](#points). |
-| `assets/js/map-layout.js` | Each government's position on the landscape page's map. See [The map](#the-map). |
 | `assets/js/export.js` | Ranks the governments and writes the rows of `data.json` and `data.csv`. The build and the landscape page's Download CSV button both use it. See [Using the data](#using-the-data). |
 | `assets/js/page-logic.js` | The landscape page's logic that doesn't touch the page itself: filtering and sorting the list, the summary figures, the map's colors, and the filters saved in the page address. It's kept apart from `assets/js/page.js` so the tests can check it. |
 | `assets/js/page.js` | The landscape page's script: it loads the data file and draws the map, the summary figures, and the list of sites. `index.html` loads it last, after the other files in `assets/js`. |
-| [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
-| [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `data.json`, which the build writes, or, in a local preview where there's no `data.json`, `Procurement-Software-Landscape.yaml` itself. |
-| `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md`. |
+| `assets/js/map-layout.js` | Each government's position on the landscape page's map. See [The map](#the-map). |
+| `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2 (MIT license), used by the scripts and tests to read the data file, and by the landscape page in a local preview, where there's no `data.json`. See [Automatic checks](#automatic-checks) for how to update it. |
+| `assets/css/` | The pages' styles: `landscape.css` for the landscape page and `scoring-metrics.css` for the Scoring metrics page. Keep the parts they share, such as the colors, fonts, header, and footer, in step. |
+| `assets/fonts/` | [Inter](https://github.com/rsms/inter) and [Lora](https://github.com/cyrealtype/Lora-Cyrillic), the site's fonts, Latin characters only, from Google Fonts. Both are under the SIL Open Font License; the license files are in the same folder. |
 | `scripts/check-data.js` | Checks the data file against the scoring rules. See [Automatic checks](#automatic-checks). |
 | `scripts/lighthouse.js` | Collects Lighthouse scores for each site. See [Lighthouse scores](#lighthouse-scores). |
 | `scripts/check-links.js` | Checks that every link in the data file works. See [Link check](#link-check). |
@@ -29,15 +32,12 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
 | `scripts/version-assets.js` | Adds the commit to the pages' script and stylesheet URLs when the site is built, such as `assets/js/page.js?v=1a2b3c4`, so browsers never mix a new page with a cached old script or stylesheet. See [Asset versions](#asset-versions). |
 | `tests/` | Tests for the scoring rules, the scripts, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
-| `.github/workflows/check-data.yml` | Checks the data, runs the tests, checks the JavaScript with ESLint, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
 | `eslint.config.js` | ESLint's settings for the "lint" check. It imports nothing, so ESLint runs with `npx` and the repository needs no installed packages. See [Automatic checks](#automatic-checks). |
+| `.github/workflows/check-data.yml` | Checks the data, runs the tests, checks the JavaScript with ESLint, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/pages.yml` | Builds and publishes the site, with fresh Lighthouse scores, saves the scores and a dated copy of `data.json` to the `lighthouse-scores` branch, checks links weekly, and scores the site's own pages with Lighthouse. |
 | `.github/actions/restore-scores/` | Reads the stored Lighthouse scores from the `lighthouse-scores` branch, for both workflows. See [Lighthouse scores](#lighthouse-scores). |
 | `.github/dependabot.yml` | Opens a pull request each month when the actions the workflows use have new versions. It can't see `LIGHTHOUSE_VERSION` in `pages.yml`, `ESLINT_VERSION` in `check-data.yml`, or `assets/js/js-yaml.min.js`, so update those by hand. |
 | `.github/ISSUE_TEMPLATE/correction.yml` | The correction form for reporting a wrong answer, link, or system detail. See [Reporting a correction](#reporting-a-correction). |
-| `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2 (MIT license), used by the scripts and tests to read the data file, and by the landscape page in a local preview, where there's no `data.json`. To update it, copy `dist/js-yaml.min.js` from the npm package for a new 4.x version, keeping the license line at the top. Version 5 reads dates and empty files differently, and its browser copy is in a different place, so moving to it needs changes to the page and the scripts too. |
-| `assets/css/` | The pages' styles: `landscape.css` for the landscape page and `scoring-metrics.css` for the Scoring metrics page. Keep the parts they share, such as the colors, fonts, header, and footer, in step. |
-| `assets/fonts/` | [Inter](https://github.com/rsms/inter) and [Lora](https://github.com/cyrealtype/Lora-Cyrillic), the site's fonts, Latin characters only, from Google Fonts. Both are under the SIL Open Font License; the license files are in the same folder. |
 
 The site is built and published to GitHub Pages by a GitHub Actions workflow each time a change is pushed to `main`. Changes appear on the site within a few minutes, or longer when the build has Lighthouse scans to run.
 
@@ -59,6 +59,7 @@ Edit `Procurement-Software-Landscape.yaml` directly. Each record has these kinds
 - **Sample posting closes:** the date the sample posting closes, as a quoted date like `'2027-02-04'`, or `""` when it isn't known or there's no sample posting. It can be in the future. Many sites take a posting down, or put it behind a sign-in or an error, once it closes, and some do it without the link breaking. Once the date has passed, the site notes it in the entry's details. Unless `Closed postings stay public` is `Yes`, the [data check](#automatic-checks) also warns, so the link can be replaced with an open posting. When you replace the link, update the date too.
 - **Closed postings stay public:** `Yes` if a posting's page stays public after it closes, `No` if it's taken down or needs a sign-in, or `""` when it hasn't been checked. It isn't scored yet, so the answers can be filled in before deciding its points. The site shows it in each entry's details.
 - **Answers:** one field per metric, named for the metric, such as `Contact name and email: Yes`, or a Lighthouse score from 0 to 100, or `""` when the page hasn't been tested. Lighthouse scores are collected automatically when the site is built; see [Lighthouse scores](#lighthouse-scores).
+
 ### Points
 
 The data file has no points fields. The points are worked out from the answers by `assets/js/scoring.js`: by the landscape page when it loads, and by the build, which writes them into the published copy of the data file, `data.json`, and `data.csv`. Each record there has one points field per metric, `G1` through `P8`, plus `Total`.
@@ -157,7 +158,7 @@ To check the links yourself, install Node.js 22 or later and run `node scripts/c
 
 ### Automatic checks
 
-Whenever a change to the data file, `index.html`, `Scoring-Metrics.md`, the page layout, the scripts or the scoring rules, the tests, the ESLint settings, or the correction form is pushed to `main` or opened as a pull request, the "Check data" workflow runs four checks:
+Whenever a change that affects the data, the pages, the scripts, or the checks is pushed to `main` or opened as a pull request, the "Check data" workflow runs four checks:
 
 - **check:** runs `scripts/check-data.js` on the data file, described below.
 - **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the landscape page's filters, sorting, map colors and page address, and the link check's handling of sign-in pages and issues. They don't need a network connection.
@@ -198,6 +199,8 @@ npx eslint@10.16.0
 
 When you change a script, the scoring rules, or `assets/js/page-logic.js`, add or update a test in `tests/` for the change. The tests use Node.js's built-in test runner, so there's nothing to install. `npx` downloads ESLint the first time you run it; use the same version as `ESLINT_VERSION` in `check-data.yml`.
 
+To update js-yaml, copy `dist/js-yaml.min.js` from the npm package for a new 4.x version into `assets/js/js-yaml.min.js`, keeping the license line at the top. Version 5 reads dates and empty files differently, and its browser copy is in a different place, so moving to it needs changes to the page and the scripts too.
+
 ## Using the data
 
 The published site offers the data in three formats, each with every government and the current Lighthouse scores, points, totals, and dates:
@@ -206,7 +209,7 @@ The published site offers the data in three formats, each with every government 
 - **CSV:** https://usdigitalresponse.github.io/procurement-software-landscape/data.csv
 - **YAML,** the source: https://usdigitalresponse.github.io/procurement-software-landscape/Procurement-Software-Landscape.yaml
 
-The JSON and CSV files use the data file's field names, described in [Updating the data](#updating-the-data), plus `Rank`, which ranks governments by `Total`, with ties sharing a rank. Benchmark sites, such as the United Kingdom, have `Benchmark` set to true and no rank, so they're easy to leave out. Each record has four dates, formatted like `2026-11-12`: `Answers checked`, when a person last checked the yes-or-no answers; `Sample posting closes`, when the sample posting closes; and `Lighthouse measured, notices list` and `Lighthouse measured, posting page`, when each page's Lighthouse scores were measured (UTC). A date that isn't recorded is empty. In the CSV, every value is quoted and empty values are blank.
+The JSON and CSV files use the data file's field names, described in [Updating the data](#updating-the-data), plus `Rank`, which ranks governments by `Total`, with ties sharing a rank. Benchmark sites, such as the United Kingdom, have `Benchmark` set to true and no rank, so they're easy to leave out. Each record has four dates, formatted like `2026-11-12`; see [Updating the data](#updating-the-data). A date that isn't recorded is empty. In the CSV, every value is quoted and empty values are blank.
 
 `data.json` also lists each metric, with its points field, its answer field, its maximum points, and a link to its definition, and `generated`, when the file was written. The files are rebuilt every time the site is, so their URLs don't change. They're written by `scripts/export-data.js` when the site is built, and aren't stored in this repository.
 
@@ -216,7 +219,7 @@ The landscape page's **Download CSV** button downloads the same columns, in the 
 
 Each day the site is published, a copy of its `data.json` is saved on the `lighthouse-scores` branch as `history/<date>.json`, such as `history/2026-12-07.json`. When the site is published more than once in a day, the day's file holds the last one. The Monday rescan means there's at least one file a week. Browse them at https://github.com/usdigitalresponse/procurement-software-landscape/tree/lighthouse-scores/history, or download one from a URL like https://raw.githubusercontent.com/usdigitalresponse/procurement-software-landscape/lighthouse-scores/history/2026-12-07.json.
 
-The history starts on the first publish after December 2026. Earlier scores weren't kept.
+The history starts in December 2026. Earlier scores weren't kept.
 
 ### Sample posting history
 
@@ -242,7 +245,7 @@ The form's list of metrics, in `.github/ISSUE_TEMPLATE/correction.yml`, must nam
 
 ## Code of Conduct
 
-This repository falls under [U.S. Digital Response’s Code of Conduct](./CODE_OF_CONDUCT.md), and we will hold all participants in issues, pull requests, discussions, and other spaces related to this project to that Code of Conduct. Please see [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) for the full code.
+This repository falls under [U.S. Digital Response's Code of Conduct](./CODE_OF_CONDUCT.md), and we will hold all participants in issues, pull requests, discussions, and other spaces related to this project to that Code of Conduct. Please see [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) for the full code.
 
 ## Contributing
 
