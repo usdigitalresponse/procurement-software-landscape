@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { applyScores, merge, median, weekStart } = require("../scripts/lighthouse.js");
+const { applyScores, merge, median, weekStart, checksFromReport, medianChecks, checksFile } = require("../scripts/lighthouse.js");
 const { check } = require("../scripts/check-data.js");
 const { scoreRecord } = require("../assets/js/scoring.js");
 const { criteria, data, dataText, yaml, mapTiles, metricsMd } = require("./helpers.js");
@@ -244,4 +244,82 @@ test("the scan week starts on Monday, UTC", () => {
   assert.equal(weekStart(new Date("2026-11-13T12:00:00Z")).toISOString(), "2026-11-09T00:00:00.000Z");  // a Friday
   assert.equal(weekStart(new Date("2026-11-09T00:00:00Z")).toISOString(), "2026-11-09T00:00:00.000Z");  // Monday
   assert.equal(weekStart(new Date("2026-11-15T23:59:59Z")).toISOString(), "2026-11-09T00:00:00.000Z");  // Sunday
+});
+
+// A small stand-in for a Lighthouse report: only the parts checksFromReport reads.
+const report = {
+  categories: { accessibility: { auditRefs: [
+    { id: "color-contrast", weight: 7 },
+    { id: "image-alt", weight: 10 },
+    { id: "tabindex", weight: 0 },
+    { id: "label", weight: 10 },
+  ] } },
+  audits: {
+    "color-contrast": { score: 0, title: "Background and foreground colors do not have a sufficient contrast ratio.", description: "Low-contrast text is hard to read. [Learn how](https://dequeuniversity.com/rules/axe/4.10/color-contrast)." },
+    "image-alt": { score: 1, title: "Image elements have `[alt]` attributes" },
+    "tabindex": { score: 0, title: "Some elements have a `[tabindex]` value greater than 0" },
+    "label": { score: null, title: "Form elements have associated labels" },
+    "first-contentful-paint": { displayValue: "1.2 s", title: "First Contentful Paint", description: "See [the docs](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/)." },
+    "largest-contentful-paint": { displayValue: "3.4 s", title: "Largest Contentful Paint" },
+  },
+};
+
+test("a scan keeps the failed accessibility checks and the main performance measurements", () => {
+  assert.deepEqual(checksFromReport(report), {
+    // Passed, unweighted, and not-applicable checks are left out.
+    accessibility: [{ id: "color-contrast", title: "Background and foreground colors do not have a sufficient contrast ratio.", url: "https://dequeuniversity.com/rules/axe/4.10/color-contrast" }],
+    performance: [
+      { id: "first-contentful-paint", title: "First Contentful Paint", value: "1.2 s", url: "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/" },
+      { id: "largest-contentful-paint", title: "Largest Contentful Paint", value: "3.4 s", url: null },
+    ],
+  });
+  assert.deepEqual(checksFromReport({}), { accessibility: [], performance: [] });
+});
+
+test("a scan's checks come from the run nearest each median score", () => {
+  const run = (performance, accessibility, name) => ({ performance, accessibility, checks: { performance: [name], accessibility: [name] } });
+  const runs = [run(50, 90, "a"), run(70, 80, "b"), run(90, 85, "c")];
+  assert.deepEqual(medianChecks(runs, 70, 85), { performance: ["b"], accessibility: ["c"] });
+  assert.deepEqual(medianChecks([{ performance: 70, accessibility: 80 }], 70, 80), { performance: [], accessibility: [] });
+});
+
+test("merge stores the latest scan's checks", () => {
+  const checks = { accessibility: [{ id: "color-contrast", title: "Contrast", url: null }], performance: [] };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lighthouse-test-"));
+  const log = console.log;
+  console.log = () => {};
+  try {
+    const scoresFile = path.join(dir, "scores.json");
+    const results = path.join(dir, "results.json");
+    fs.writeFileSync(scoresFile, JSON.stringify({ pages: {} }));
+    fs.writeFileSync(results, JSON.stringify({ "https://a.gov/": { performance: 70, accessibility: 80, finalUrl: "https://a.gov/", checked: "2026-11-10T06:00:00Z", checks } }));
+    merge(scoresFile, [results]);
+    fs.writeFileSync(results, JSON.stringify({ "https://a.gov/": { error: "timed out", checked: "2026-11-17T06:00:00Z" } }));
+    merge(scoresFile, [results]);
+    // A failed scan keeps the last good scan's checks with its scores.
+    assert.deepEqual(JSON.parse(fs.readFileSync(scoresFile, "utf8")).pages["https://a.gov/"].checks, checks);
+  } finally {
+    console.log = log;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the published checks cover each page in the data once, and skip scans that don't count", () => {
+  const checks = { accessibility: [], performance: [{ id: "speed-index", title: "Speed Index", value: "2.0 s", url: null }] };
+  const data = [
+    { "Notices list URL": "https://a.gov/bids", "Sample posting URL": "https://a.gov/bids/1" },
+    { "Notices list URL": "https://a.gov/bids", "Sample posting URL": "N/A" },
+    { "Notices list URL": "https://b.gov/bids", "Sample posting URL": "https://c.gov/bids/1" },
+  ];
+  const pages = {
+    "https://a.gov/bids": { performance: 70, accessibility: 80, finalUrl: "https://a.gov/bids", measured: "2026-11-10T06:00:00Z", checks },
+    "https://a.gov/bids/1": { performance: 70, accessibility: 80, finalUrl: "https://a.gov/bids/1", measured: "2026-11-10T06:00:00Z" },
+    "https://b.gov/bids": { performance: 60, accessibility: 70, finalUrl: "https://b.gov/page.aspx/en/bas/browser_check", measured: "2026-11-10T06:00:00Z", checks },
+    "https://c.gov/bids/1": { performance: 60, accessibility: 70, finalUrl: "https://c.gov/login", measured: "2026-11-10T06:00:00Z", checks },
+    "https://d.gov/": { performance: 60, accessibility: 70, finalUrl: "https://d.gov/", measured: "2026-11-10T06:00:00Z", checks },
+  };
+  assert.deepEqual(checksFile(data, pages, "2026-11-10T07:00:00Z"), {
+    generated: "2026-11-10T07:00:00Z",
+    pages: { "https://a.gov/bids": { measured: "2026-11-10", ...checks } },
+  });
 });

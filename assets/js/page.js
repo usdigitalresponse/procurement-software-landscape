@@ -33,6 +33,10 @@ const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => extLink(u.replac
 
 let rows = [];        // ranked sites
 let benchmarks = [];  // shown separately, not ranked
+// Why each page got its Lighthouse scores: the "pages" part of lighthouse-checks.json,
+// which scripts/lighthouse.js writes when the site is built, keyed by page URL.
+const CHECKS_URL = "lighthouse-checks.json";
+let lighthouseCheckPages = {};
 let sort = { key: "total", dir: -1 };
 const open = new Set();
 
@@ -105,6 +109,24 @@ function postingClosesHtml(r) {
 }
 const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in to view" };
 
+// Why each of the record's pages got its Lighthouse scores: the accessibility checks it
+// failed and the measurements behind its performance score, from its latest scan. Shows
+// nothing until lighthouse-checks.json has loaded, or if it isn't there (a local preview).
+function checksHtml(r) {
+  const pages = pageLogic.lighthouseChecks(r, lighthouseCheckPages);
+  if (!pages.length) return "";
+  const link = x => x.url && isUrl(x.url)
+    ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}<span class="sr-only"> (opens in a new tab)</span></a>`
+    : esc(x.title);
+  return `<h3>Lighthouse checks</h3>` + pages.map(p => `<div class="checks">
+      <h4>${p.label}${fmtDate(p.measured) ? `, scanned ${fmtDate(p.measured)}` : ""}</h4>
+      <p><strong>Accessibility checks failed:</strong>${p.accessibility.length ? "" : " none"}</p>
+      ${p.accessibility.length ? `<ul>${p.accessibility.map(a => `<li>${link(a)}</li>`).join("")}</ul>` : ""}
+      ${p.performance.length ? `<p><strong>Performance measurements:</strong></p><ul>${p.performance.map(m => `<li>${link(m)}: ${esc(m.value)}</li>`).join("")}</ul>` : ""}
+    </div>`).join("") +
+    `<p class="checks-hint">From each page's latest scan. The scores shown are the median of recent scans, so this scan's scores can differ a little. Lighthouse's automated checks find only some accessibility problems.</p>`;
+}
+
 function detail(d) {
   const r = d.raw;
   const linkRow = (label, v) => `<dt>${label}</dt><dd>${isUrl(v) ? extLink(String(v).trim()) : esc(v || "N/A")}</dd>`;
@@ -127,6 +149,7 @@ function detail(d) {
         <span class="hint">Whether a posting's page stays public after it closes. Not scored yet.</span></dd>
     </dl>
     ${datesHtml(r)}
+    ${checksHtml(r)}
     ${d.notes.map(n => `<div class="note">${linkify(n)}</div>`).join("")}
     <p class="report"><a href="${esc(correctionUrl(d.state))}">Report a correction for ${esc(d.state)}</a></p>
     </div>${groups}</div>`;
@@ -389,6 +412,20 @@ async function init() {
   methodology();
   render();
   if (open.size) document.getElementById("d-" + [...open][0].replace(/\W+/g, "-"))?.scrollIntoView();
+  // The Lighthouse checks only add to the details, so they load after the list is drawn,
+  // and the page works without them. Once they load, only the open details are redrawn,
+  // so keyboard focus in the list isn't lost; details opened later include them anyway.
+  fetch(CHECKS_URL, { cache: "no-cache" })
+    .then(res => res.ok ? res.json() : null)
+    .then(json => {
+      if (!json?.pages) return;
+      lighthouseCheckPages = json.pages;
+      [...rows, ...benchmarks].filter(d => open.has(d.state)).forEach(d => {
+        const cell = document.getElementById("d-" + d.state.replace(/\W+/g, "-"))?.querySelector("td");
+        if (cell) cell.innerHTML = detail(d);
+      });
+    })
+    .catch(() => {});
 
   $("#metric-list").addEventListener("input", exclusiveYesNo);
   ["#q", "#type-list", "#vendor-list", "#metric-list"].forEach(s => $(s).addEventListener("input", () => { updateSummaries(); render(); syncHash(); }));

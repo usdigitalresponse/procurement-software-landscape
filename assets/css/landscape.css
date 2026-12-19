@@ -176,6 +176,13 @@ tr.detail > td { background: #fbfcfd; padding: 1rem 1.25rem 1.5rem; }
 .report { margin: .75rem 0 0; font-size: .92rem; }
 .links .hint { display: block; color: var(--muted); font-size: .8rem; line-height: 1.4; margin-top: .15rem; }
 .note { background: var(--mid-bg); border-left: 4px solid var(--mid); padding: .5rem .75rem; margin-top: .75rem; font-size: .92rem; }
+/* "Lighthouse checks" in a government's details: why each page got its Lighthouse scores. */
+.checks { font-size: .92rem; margin: 0 0 .75rem; }
+.checks h4 { font-size: .875rem; color: var(--muted); margin: 0 0 .25rem; }
+.checks p { margin: .25rem 0; }
+.checks ul { margin: .15rem 0 .5rem; padding-left: 1.2rem; }
+.checks li { margin: .1rem 0; }
+.checks-hint { color: var(--muted); font-size: .8rem; line-height: 1.4; margin: 0 0 .75rem; }
 details.method { margin: 1.5rem 0; border: 1px solid var(--line); border-radius: .375rem; padding: .75rem 1rem; }
 details.method summary { cursor: pointer; }
 details.method summary h2 { display: inline; font-family: var(--heading); font-weight: 600; font-size: 1.25rem; color: var(--accent-dark); margin: 0; }

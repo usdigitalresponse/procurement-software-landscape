@@ -4,10 +4,13 @@
 //
 // The scores live in a JSON file (scores.json on the lighthouse-scores branch, which
 // the workflow reads and saves), keyed by URL:
-//   { "pages": { "<url>": { performance, accessibility, finalUrl, measured, checked, error, recent } } }
+//   { "pages": { "<url>": { performance, accessibility, finalUrl, measured, checked, error, recent, checks } } }
 // "recent" lists the page's last RECENT_SCANS successful scans, newest last, and
 // "performance" and "accessibility" are their medians.
 // "finalUrl" is the page Chrome ended up on in the latest successful scan.
+// "checks" explains the latest successful scan's scores: the accessibility checks the
+// page failed, and the measurements its performance score is based on. See
+// checksFromReport. The apply step publishes them as lighthouse-checks.json.
 // "checked" is when the page was last scanned. "measured" is when the scores were
 // last collected successfully. A page is scanned at most once per calendar week
 // (Monday to Sunday, UTC), and a failed scan keeps the page's last good scores.
@@ -27,6 +30,8 @@
 //       score keep the score and date already in the data file, such as a score from an
 //       earlier manual test, or "" for not tested. A page whose last scan ended on a
 //       sign-in page or a bot check gets "" too, since the scan scored that page instead.
+//       Also writes lighthouse-checks.json, each page's stored checks, for the landscape
+//       page to show why a page got its scores.
 //   node scripts/lighthouse.js report <results.json>
 //       Report the results of scanning the landscape's own pages, and warn about any
 //       score below 90. The workflow runs this after each publish.
@@ -41,6 +46,8 @@ const { isSignInRedirect } = require("./check-links.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_FILE = path.join(ROOT, "Procurement-Software-Landscape.yaml");
+// Written by the apply step, and published with the site. Not stored in the repository.
+const CHECKS_FILE = path.join(ROOT, "lighthouse-checks.json");
 
 // Each page's URL field, its two score fields, and the field for the date its scores
 // were measured.
@@ -112,6 +119,28 @@ function plan(scoresFile) {
   }
 }
 
+// The measurements Lighthouse bases a performance score on, in the order its report lists them.
+const PERFORMANCE_METRICS = ["first-contentful-paint", "largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift", "speed-index"];
+// The last "[text](url)" link in an audit's description, which is its "Learn more" link.
+const learnMore = description => [...String(description || "").matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].pop()?.[1] || null;
+// An audit's title without the backticks Lighthouse puts around code, such as `[aria-*]`.
+const plainTitle = title => String(title || "").replace(/`/g, "");
+
+// Why a Lighthouse report gave its scores, short enough to keep for every page:
+//   accessibility: the accessibility checks the page failed, as { id, title, url }
+//   performance: the measurements its performance score is based on, as { id, title, value, url }
+// url is Lighthouse's "Learn more" link for the check or measurement. Checks that don't
+// count toward the score (weight 0) and checks that didn't apply (score null) are left out.
+function checksFromReport(lhr) {
+  const audit = id => lhr.audits?.[id] || {};
+  const accessibility = (lhr.categories?.accessibility?.auditRefs || [])
+    .filter(ref => ref.weight > 0 && typeof audit(ref.id).score === "number" && audit(ref.id).score < 1)
+    .map(ref => ({ id: ref.id, title: plainTitle(audit(ref.id).title), url: learnMore(audit(ref.id).description) }));
+  const performance = PERFORMANCE_METRICS.filter(id => audit(id).displayValue)
+    .map(id => ({ id, title: plainTitle(audit(id).title), value: String(audit(id).displayValue), url: learnMore(audit(id).description) }));
+  return { accessibility, performance };
+}
+
 // Runs Lighthouse once. Returns { performance, accessibility } (0–100) or { error }.
 function runOnce(url) {
   const bin = process.env.LIGHTHOUSE_BIN || "lighthouse";
@@ -142,6 +171,17 @@ function runOnce(url) {
     // The page Chrome ended up on, after any redirects, including ones made by scripts.
     // The link check uses this to spot sample postings that now go to a sign-in page.
     finalUrl: lhr.finalDisplayedUrl || lhr.finalUrl || url,
+    checks: checksFromReport(lhr),
+  };
+}
+
+// The checks behind a scan's median scores: for each kind, the checks from the run whose
+// score is closest to the median, so they explain the score that's kept.
+function medianChecks(runs, performance, accessibility) {
+  const nearest = (kind, target) => runs.reduce((best, r) => Math.abs(r[kind] - target) < Math.abs(best[kind] - target) ? r : best);
+  return {
+    accessibility: nearest("accessibility", accessibility).checks?.accessibility || [],
+    performance: nearest("performance", performance).checks?.performance || [],
   };
 }
 
@@ -164,11 +204,14 @@ function scan(resultsFile, urls) {
     }
     const checked = new Date().toISOString();
     if (runs.length) {
+      const performance = median(runs.map(r => r.performance));
+      const accessibility = median(runs.map(r => r.accessibility));
       results[url] = {
-        performance: median(runs.map(r => r.performance)),
-        accessibility: median(runs.map(r => r.accessibility)),
+        performance,
+        accessibility,
         runs: runs.length,
         finalUrl: runs[runs.length - 1].finalUrl,
+        checks: medianChecks(runs, performance, accessibility),
         checked,
       };
       console.log(`${url}: performance ${results[url].performance}, accessibility ${results[url].accessibility} (${runs.length} of ${RUNS_PER_PAGE} runs)`);
@@ -214,6 +257,8 @@ function merge(scoresFile, resultsFiles) {
           performance: median(recent.map(s => s.performance)),
           accessibility: median(recent.map(s => s.accessibility)),
           finalUrl, measured: r.checked, checked: r.checked, error: null, recent,
+          // The latest scan's checks. Results from before checks were kept have none.
+          ...(r.checks ? { checks: r.checks } : {}),
         };
         ok++;
       }
@@ -299,11 +344,31 @@ function applyScores(text, pages, criteria) {
   return outText;
 }
 
+// The checks to publish, keyed by page URL: each notices list and sample posting page in
+// the data file that has stored checks, with the date of the scan they came from. Pages
+// whose last scan ended on a sign-in page or a bot check are left out, as their scores
+// are. data is the data file's records; pages is the "pages" part of the scores file.
+function checksFile(data, pages, generated) {
+  const out = {};
+  for (const r of data) {
+    for (const p of PAGES) {
+      const url = String(r[p.url] ?? "").trim();
+      const stored = pages[url];
+      if (!isUrl(url) || out[url] || !stored?.checks || endedOnSignIn(url, stored) || endedOnBotCheck(url, stored)) continue;
+      out[url] = { measured: String(stored.measured || "").slice(0, 10), ...stored.checks };
+    }
+  }
+  return { generated, pages: out };
+}
+
 function apply(scoresFile) {
   const { pages } = loadScores(scoresFile);
   const criteria = CRITERIA;
   const text = fs.readFileSync(DATA_FILE, "utf8");
   fs.writeFileSync(DATA_FILE, applyScores(text, pages, criteria));
+  const checks = checksFile(yaml.load(text), pages, new Date().toISOString());
+  writeJson(CHECKS_FILE, checks);
+  console.log(`Wrote Lighthouse checks for ${Object.keys(checks.pages).length} pages to ${path.basename(CHECKS_FILE)}.`);
   const records = yaml.load(text).length;
   const scored = new Set(Object.entries(pages).filter(([, p]) => Number.isInteger(p.performance)).map(([u]) => u));
   const missing = dataUrls().filter(u => !scored.has(u));
@@ -359,4 +424,4 @@ if (require.main === module) {
   }
   steps[cmd](file, rest);
 }
-module.exports = { applyScores, merge, median, weekStart };
+module.exports = { applyScores, merge, median, weekStart, checksFromReport, medianChecks, checksFile };

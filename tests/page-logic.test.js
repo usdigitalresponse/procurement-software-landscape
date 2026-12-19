@@ -132,3 +132,15 @@ test("answers checked over a year ago are old", () => {
   assert.equal(page.answersOld("2027-01-15", now), false);
   assert.equal(page.answersOld("", now), false);
 });
+
+test("a record's Lighthouse checks are shown only for pages with a score", () => {
+  const a = { measured: "2026-11-10", accessibility: [{ id: "color-contrast", title: "Contrast", url: null }], performance: [] };
+  const checks = { "https://a.gov/bids": a, "https://a.gov/bids/1": a };
+  const r = {
+    "Notices list URL": " https://a.gov/bids ", "Lighthouse performance, notices list": 70, "Lighthouse accessibility, notices list": 80,
+    "Sample posting URL": "https://a.gov/bids/1", "Lighthouse performance, posting page": "", "Lighthouse accessibility, posting page": "",
+  };
+  assert.deepEqual(page.lighthouseChecks(r, checks), [{ label: "Notices list", measured: "2026-11-10", accessibility: a.accessibility, performance: [] }]);
+  assert.deepEqual(page.lighthouseChecks(r, {}), []);
+  assert.deepEqual(page.lighthouseChecks(r, undefined), []);
+});
