@@ -200,3 +200,15 @@ footer :focus-visible { outline-color: #fff; }
   .controls .actions { margin-left: 0; }
   tr.detail > td { padding: .75rem .5rem 1rem; }
 }
+
+/* The government picker in the header, filled in by scripts/government-pages.js and shown
+   by assets/js/nav.js. Keep in step with assets/css/scoring-metrics.css. */
+.gov-pick { display: flex; align-items: center; gap: .4rem; margin: 0; font-weight: 400; }
+.gov-pick[hidden] { display: none; }
+.gov-pick label { font-size: .875rem; color: var(--muted); }
+.gov-pick select, .gov-pick button { font: inherit; font-size: .875rem; padding: .2rem .45rem; border: 1px solid var(--line); border-radius: .25rem; background: #fff; color: var(--ink); }
+.gov-pick select { max-width: 13rem; }
+.gov-pick button { background: var(--button); border-color: var(--button); color: #fff; font-weight: 600; cursor: pointer; }
+
+/* A government's page, such as tx/: its details, as in its row on the landscape. */
+.government-detail { border: 1px solid var(--line); border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }

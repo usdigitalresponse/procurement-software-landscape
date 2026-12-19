@@ -65,7 +65,7 @@ test("the landscape page loads the metric list and map layout instead of its own
   }
 });
 
-test("both pages have the same Content-Security-Policy, which allows scripts and styles only from this site", () => {
+test("every page has the same Content-Security-Policy, which allows scripts and styles only from this site", () => {
   const policy = file => {
     const m = read(file).match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
     assert.ok(m, `${file} has a Content-Security-Policy`);
@@ -73,13 +73,14 @@ test("both pages have the same Content-Security-Policy, which allows scripts and
   };
   const page = policy("index.html");
   assert.equal(policy("_layouts/default.html"), page);
+  assert.equal(policy("_government.html"), page);
   const directives = Object.fromEntries(page.split(";").map(d => d.trim().split(/\s+/)).map(([name, ...sources]) => [name, sources]));
   assert.deepEqual(directives["default-src"], ["'none'"]);
   assert.deepEqual(directives["script-src"], ["'self'"]);
   assert.deepEqual(directives["style-src"], ["'self'"]);
   assert.deepEqual(directives["base-uri"], ["'none'"]);
   // So the pages have no inline styles for the policy to block.
-  for (const file of ["index.html", "_layouts/default.html", "assets/js/page.js"]) {
+  for (const file of ["index.html", "_layouts/default.html", "_government.html", "assets/js/page.js", "assets/js/nav.js"]) {
     assert.doesNotMatch(read(file), /<style\b| style="/, `${file} has no inline styles`);
   }
 });

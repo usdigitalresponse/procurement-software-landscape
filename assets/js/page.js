@@ -1,22 +1,30 @@
 // The landscape page's script: it loads the data, scores it, and draws the map, the
-// summary figures, and the list of sites. index.html loads it last, after the files it
-// uses (scoring.js, export.js, page-logic.js, metrics.js, and map-layout.js).
+// summary figures, and the list of sites. On a government's page, such as tx/, it shows
+// only that government's details instead. index.html and the government pages load it
+// last, after the files it uses (scoring.js, export.js, page-logic.js, metrics.js, and
+// map-layout.js).
 // Logic that doesn't touch the page belongs in assets/js/page-logic.js, where the tests
 // can check it.
 
+// The site's root, found from this script's own URL (assets/js/page.js), so the files
+// below load from the same place on the landscape and on a government's page.
+const ROOT = new URL("../../", document.currentScript.src).href;
+// On a government's page, its code, such as "tx", from the page's #government section.
+const GOVERNMENT = document.getElementById("government")?.dataset.code || "";
+
 // The data, as the build publishes it: data.json, written by scripts/export-data.js.
-const DATA_URL = "data.json";
+const DATA_URL = ROOT + "data.json";
 // The data file itself, for a local preview, where no build has written data.json. Read
 // with js-yaml, which is loaded only then. scripts/version-assets.js doesn't version this
 // URL, since it isn't in a <script> tag, but the published site never loads it.
-const YAML_URL = "Procurement-Software-Landscape.yaml";
-const YAML_LIB = "assets/js/js-yaml.min.js";
+const YAML_URL = ROOT + "Procurement-Software-Landscape.yaml";
+const YAML_LIB = ROOT + "assets/js/js-yaml.min.js";
 
 // The metrics, from assets/js/metrics.js. Each answer field in the YAML earns points,
 // worked out by assets/js/scoring.js under the points field name (key): G = General,
 // N = Notices list, P = Individual posting.
 const { CRITERIA } = metrics;
-const METRICS_URL = "Scoring-Metrics.html";
+const METRICS_URL = ROOT + "Scoring-Metrics.html";
 // The correction form (.github/ISSUE_TEMPLATE/correction.yml), with the government filled in.
 const correctionUrl = state => "https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?" +
   new URLSearchParams({ template: "correction.yml", title: `Correction: ${state}`, government: state });
@@ -35,8 +43,11 @@ let rows = [];        // ranked sites
 let benchmarks = [];  // shown separately, not ranked
 // Why each page got its Lighthouse scores: the "pages" part of lighthouse-checks.json,
 // which scripts/lighthouse.js writes when the site is built, keyed by page URL.
-const CHECKS_URL = "lighthouse-checks.json";
+const CHECKS_URL = ROOT + "lighthouse-checks.json";
 let lighthouseCheckPages = {};
+// Whether the government pages exist: only on the published site, not in a local preview,
+// where the data comes from the data file instead of data.json.
+let governmentPages = true;
 let sort = { key: "total", dir: -1 };
 const open = new Set();
 
@@ -163,6 +174,7 @@ function detail(d) {
     ${datesHtml(r)}
     ${checksHtml(r)}
     ${d.notes.map(n => `<div class="note">${linkify(n)}</div>`).join("")}
+    ${governmentPages && !GOVERNMENT && /^[A-Za-z]{2}$/.test(d.abbr) ? `<p class="report"><a href="${esc(ROOT + d.abbr.toLowerCase() + "/")}">Open the page for ${esc(d.state)}</a>, to share or bookmark</p>` : ""}
     <p class="report"><a href="${esc(correctionUrl(d.state))}">Report a correction for ${esc(d.state)}</a></p>
     </div>${groups}</div>`;
 }
@@ -388,6 +400,7 @@ async function loadData() {
     return { records: (json.governments || []).map(r => pageLogic.fromExport(r, CRITERIA)), updated: json.generated };
   }
   if (res.status !== 404) throw new Error(`HTTP ${res.status} loading ${DATA_URL}`);
+  governmentPages = false;
   const [yamlRes] = await Promise.all([fetch(YAML_URL, { cache: "no-cache" }), loadScript(YAML_LIB)]);
   if (!yamlRes.ok) throw new Error(`HTTP ${yamlRes.status} loading ${YAML_URL}`);
   const data = jsyaml.load(await yamlRes.text());
@@ -517,4 +530,24 @@ async function init() {
     if (open.size) document.getElementById("d-" + [...open][0].replace(/\W+/g, "-"))?.scrollIntoView();
   });
 }
-init();
+
+// A government's page: only its details, the same as its row's on the landscape.
+async function initGovernment() {
+  const box = $("#government-detail");
+  try {
+    const { records } = await loadData();
+    const d = records.map(normalize).find(x => x.abbr.toLowerCase() === GOVERNMENT);
+    if (!d) throw new Error(`No government has the code ${GOVERNMENT.toUpperCase()}.`);
+    const show = () => { box.innerHTML = detail(d); sizeBars(box); };
+    show();
+    // As on the landscape, the Lighthouse scan log only adds to the details.
+    fetch(CHECKS_URL, { cache: "no-cache" })
+      .then(res => res.ok ? res.json() : null)
+      .then(json => { if (json?.pages) { lighthouseCheckPages = json.pages; show(); } })
+      .catch(() => {});
+  } catch (e) {
+    box.innerHTML = `<div class="error" role="alert"><strong>Could not load the scores.</strong> ${esc(e.message)}</div>`;
+  }
+}
+
+if (GOVERNMENT) initGovernment(); else init();

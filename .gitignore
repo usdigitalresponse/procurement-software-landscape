@@ -6,3 +6,7 @@ scratch.*
 /data.json
 /data.csv
 /lighthouse-checks.json
+
+# Written when the site is built by scripts/government-pages.js: a page for each
+# government, such as tx/index.html.
+/[a-z][a-z]/

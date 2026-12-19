@@ -43,3 +43,12 @@ footer p { margin: 0 0 .5rem; }
 footer a { color: #fff; }
 footer a:hover { color: var(--sky); }
 footer :focus-visible { outline-color: #fff; }
+
+/* The government picker in the header, filled in by scripts/government-pages.js and shown
+   by assets/js/nav.js. Keep in step with assets/css/landscape.css. */
+.gov-pick { display: flex; align-items: center; gap: .4rem; margin: 0; font-weight: 400; }
+.gov-pick[hidden] { display: none; }
+.gov-pick label { font-size: .875rem; color: var(--muted); }
+.gov-pick select, .gov-pick button { font: inherit; font-size: .875rem; padding: .2rem .45rem; border: 1px solid var(--line); border-radius: .25rem; background: #fff; color: var(--ink); }
+.gov-pick select { max-width: 13rem; }
+.gov-pick button { background: var(--button); border-color: var(--button); color: #fff; font-weight: 600; cursor: pointer; }
