@@ -161,7 +161,26 @@
     return /^\d{4}-\d{2}-\d{2}$/.test(String(closes || "")) && now - new Date(closes + "T00:00:00Z") > DAY;
   }
 
-  Object.assign(pageLogic, { normalize, fromExport, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, postingClosed });
+  // Each Lighthouse-scored page of a record: its label, its URL field, and its two score fields.
+  const LIGHTHOUSE_PAGES = [
+    { label: "Notices list", url: "Notices list URL", scores: ["Lighthouse performance, notices list", "Lighthouse accessibility, notices list"] },
+    { label: "Posting page", url: "Sample posting URL", scores: ["Lighthouse performance, posting page", "Lighthouse accessibility, posting page"] },
+  ];
+
+  // The Lighthouse checks to show in a record's details: for each of its pages that has a
+  // Lighthouse score and published checks, { label, measured, accessibility, performance }.
+  // checks is the "pages" part of lighthouse-checks.json, keyed by page URL. A page whose
+  // scores don't count, such as one whose last scan ended on a sign-in page, has no score
+  // in the record, so its checks aren't shown either.
+  function lighthouseChecks(r, checks) {
+    return LIGHTHOUSE_PAGES.flatMap(p => {
+      const c = checks?.[String(r[p.url] ?? "").trim()];
+      if (!c || !p.scores.some(f => Number.isInteger(r[f]))) return [];
+      return [{ label: p.label, measured: String(c.measured || ""), accessibility: c.accessibility || [], performance: c.performance || [] }];
+    });
+  }
+
+  Object.assign(pageLogic, { normalize, fromExport, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, postingClosed, lighthouseChecks });
 })(
   typeof module !== "undefined" && module.exports ? module.exports : (window.pageLogic = {}),
   typeof module !== "undefined" && module.exports ? require("./scoring.js") : window.scoring,

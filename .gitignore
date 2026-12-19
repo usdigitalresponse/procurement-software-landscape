@@ -1,6 +1,8 @@
 .DS_Store
 scratch.*
 
-# Written by scripts/export-data.js when the site is built.
+# Written when the site is built: data.json and data.csv by scripts/export-data.js,
+# lighthouse-checks.json by scripts/lighthouse.js apply.
 /data.json
 /data.csv
+/lighthouse-checks.json
