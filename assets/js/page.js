@@ -109,22 +109,34 @@ function postingClosesHtml(r) {
 }
 const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in to view" };
 
-// Why each of the record's pages got its Lighthouse scores: the accessibility checks it
-// failed and the measurements behind its performance score, from its latest scan. Shows
-// nothing until lighthouse-checks.json has loaded, or if it isn't there (a local preview).
+// How each of the record's pages got its Lighthouse scores, from lighthouse-checks.json:
+// the weekly scans its scores are the median of, why a scan didn't count or failed, and
+// the latest scan's failed accessibility checks and performance measurements. Ends with a
+// link to the government's broken-link reports. Shows nothing until the file has loaded,
+// or if it isn't there (a local preview).
+const ENDED = {
+  "sign-in": "ended on a sign-in page, so its scores don't count. This usually means the sample posting has closed.",
+  "bot check": "ended on a bot check, such as a CAPTCHA, so its scores don't count.",
+};
+const brokenLinksUrl = state => "https://github.com/usdigitalresponse/procurement-software-landscape/issues?q=" +
+  encodeURIComponent(`is:issue label:"broken links" in:title "Broken links: ${state}"`);
+
 function checksHtml(r) {
   const pages = pageLogic.lighthouseChecks(r, lighthouseCheckPages);
   if (!pages.length) return "";
   const link = x => x.url && isUrl(x.url)
     ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}<span class="sr-only"> (opens in a new tab)</span></a>`
     : esc(x.title);
-  return `<h3>Lighthouse checks</h3>` + pages.map(p => `<div class="checks">
+  return `<h3>Lighthouse scans</h3>` + pages.map(p => `<div class="checks">
       <h4>${p.label}${fmtDate(p.measured) ? `, scanned ${fmtDate(p.measured)}` : ""}</h4>
-      <p><strong>Accessibility checks failed:</strong>${p.accessibility.length ? "" : " none"}</p>
-      ${p.accessibility.length ? `<ul>${p.accessibility.map(a => `<li>${link(a)}</li>`).join("")}</ul>` : ""}
-      ${p.performance.length ? `<p><strong>Performance measurements:</strong></p><ul>${p.performance.map(m => `<li>${link(m)}: ${esc(m.value)}</li>`).join("")}</ul>` : ""}
+      ${p.recent.length ? `<p><strong>Weekly scans behind the scores:</strong></p><ul>${p.recent.map(s => `<li>${fmtDate(s.measured) || "Earlier"}: performance ${esc(s.performance)}, accessibility ${esc(s.accessibility)}</li>`).join("")}</ul>` : ""}
+      ${p.ended ? `<p>The last scan ${ENDED[p.ended] || "didn't count."}${p.finalUrl ? ` It ended on ${extLink(p.finalUrl)}.` : ""}</p>` : ""}
+      ${p.failed ? `<p>The scan on ${fmtDate(p.failed.date) || esc(p.failed.date)} failed (${esc(p.failed.error)}), so the page keeps its last good scores.</p>` : ""}
+      ${p.accessibility ? `<p><strong>Accessibility checks failed:</strong>${p.accessibility.length ? "" : " none"}</p>
+      ${p.accessibility.length ? `<ul>${p.accessibility.map(a => `<li>${link(a)}</li>`).join("")}</ul>` : ""}` : ""}
+      ${p.performance?.length ? `<p><strong>Performance measurements:</strong></p><ul>${p.performance.map(m => `<li>${link(m)}: ${esc(m.value)}</li>`).join("")}</ul>` : ""}
     </div>`).join("") +
-    `<p class="checks-hint">From each page's latest scan. The scores shown are the median of recent scans, so this scan's scores can differ a little. Lighthouse's automated checks find only some accessibility problems.</p>`;
+    `<p class="checks-hint">Each score is the median of the weekly scans. The checks and measurements are from the latest scan, so its scores can differ a little. Lighthouse's automated checks find only some accessibility problems. <a href="${esc(brokenLinksUrl(r.Government))}" target="_blank" rel="noopener">Broken link reports for ${esc(r.Government)}<span class="sr-only"> (opens in a new tab)</span></a></p>`;
 }
 
 function detail(d) {

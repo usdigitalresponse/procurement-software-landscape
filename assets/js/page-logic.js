@@ -161,22 +161,27 @@
     return /^\d{4}-\d{2}-\d{2}$/.test(String(closes || "")) && now - new Date(closes + "T00:00:00Z") > DAY;
   }
 
-  // Each Lighthouse-scored page of a record: its label, its URL field, and its two score fields.
+  // Each Lighthouse-scored page of a record: its label and its URL field.
   const LIGHTHOUSE_PAGES = [
-    { label: "Notices list", url: "Notices list URL", scores: ["Lighthouse performance, notices list", "Lighthouse accessibility, notices list"] },
-    { label: "Posting page", url: "Sample posting URL", scores: ["Lighthouse performance, posting page", "Lighthouse accessibility, posting page"] },
+    { label: "Notices list", url: "Notices list URL" },
+    { label: "Posting page", url: "Sample posting URL" },
   ];
 
-  // The Lighthouse checks to show in a record's details: for each of its pages that has a
-  // Lighthouse score and published checks, { label, measured, accessibility, performance }.
-  // checks is the "pages" part of lighthouse-checks.json, keyed by page URL. A page whose
-  // scores don't count, such as one whose last scan ended on a sign-in page, has no score
-  // in the record, so its checks aren't shown either.
+  // The Lighthouse scan log to show in a record's details: for each of its pages in
+  // lighthouse-checks.json, { label, measured, recent, ended, finalUrl, failed,
+  // accessibility, performance }. checks is that file's "pages" part, keyed by page URL;
+  // see checksFile in scripts/lighthouse.js. accessibility and performance are null when
+  // the scan has no checks to show, such as one that ended on a sign-in page.
   function lighthouseChecks(r, checks) {
     return LIGHTHOUSE_PAGES.flatMap(p => {
       const c = checks?.[String(r[p.url] ?? "").trim()];
-      if (!c || !p.scores.some(f => Number.isInteger(r[f]))) return [];
-      return [{ label: p.label, measured: String(c.measured || ""), accessibility: c.accessibility || [], performance: c.performance || [] }];
+      if (!c) return [];
+      const has = Array.isArray(c.accessibility) || Array.isArray(c.performance);
+      return [{
+        label: p.label, measured: String(c.measured || ""), recent: c.recent || [],
+        ended: c.ended || null, finalUrl: c.finalUrl || null, failed: c.failed || null,
+        accessibility: has ? c.accessibility || [] : null, performance: has ? c.performance || [] : null,
+      }];
     });
   }
 

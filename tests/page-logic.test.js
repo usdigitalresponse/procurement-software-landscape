@@ -133,14 +133,18 @@ test("answers checked over a year ago are old", () => {
   assert.equal(page.answersOld("", now), false);
 });
 
-test("a record's Lighthouse checks are shown only for pages with a score", () => {
-  const a = { measured: "2026-11-10", accessibility: [{ id: "color-contrast", title: "Contrast", url: null }], performance: [] };
-  const checks = { "https://a.gov/bids": a, "https://a.gov/bids/1": a };
-  const r = {
-    "Notices list URL": " https://a.gov/bids ", "Lighthouse performance, notices list": 70, "Lighthouse accessibility, notices list": 80,
-    "Sample posting URL": "https://a.gov/bids/1", "Lighthouse performance, posting page": "", "Lighthouse accessibility, posting page": "",
+test("a record's Lighthouse scan log lists each of its pages in the published file", () => {
+  const accessibility = [{ id: "color-contrast", title: "Contrast", url: null }];
+  const recent = [{ performance: 70, accessibility: 80, measured: "2026-11-10" }];
+  const checks = {
+    "https://a.gov/bids": { measured: "2026-11-10", recent, ended: null, failed: null, accessibility, performance: [] },
+    "https://a.gov/bids/1": { measured: "2026-11-10", recent, ended: "sign-in", finalUrl: "https://a.gov/login", failed: null },
   };
-  assert.deepEqual(page.lighthouseChecks(r, checks), [{ label: "Notices list", measured: "2026-11-10", accessibility: a.accessibility, performance: [] }]);
+  const r = { "Notices list URL": " https://a.gov/bids ", "Sample posting URL": "https://a.gov/bids/1" };
+  assert.deepEqual(page.lighthouseChecks(r, checks), [
+    { label: "Notices list", measured: "2026-11-10", recent, ended: null, finalUrl: null, failed: null, accessibility, performance: [] },
+    { label: "Posting page", measured: "2026-11-10", recent, ended: "sign-in", finalUrl: "https://a.gov/login", failed: null, accessibility: null, performance: null },
+  ]);
   assert.deepEqual(page.lighthouseChecks(r, {}), []);
   assert.deepEqual(page.lighthouseChecks(r, undefined), []);
 });
