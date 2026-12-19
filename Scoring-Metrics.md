@@ -8,7 +8,7 @@ This evaluation considers only publicly available information, meaning that it c
 
 The current total available from all scored metrics is 100 points.
 
-## How the data is collected
+## Methodology
 
 We started with a list of governments and potential website links from the [National Association of State Procurement Officials (NASPO)](https://www.naspo.org/) annual survey of state practices. From there, we began visiting each website manually, updating and correcting those websites that were wrong or had changed. That information was collected in a Google Sheets file. We then began reviewing the websites individually and identifying the metrics used for comparing and evaluating the websites. We began drafting the metrics in a Google Docs file. We are currently only reviewing the one website each central purchasing office uses to post solicitations. States may have individual agencies' sites or separate sites for construction or other specific contract types.
 
