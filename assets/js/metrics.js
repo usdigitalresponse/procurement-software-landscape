@@ -19,14 +19,14 @@
 
 (function (metrics) {
   metrics.CRITERIA = [
-    { group: "general", key: "G1", max: 5,  label: "Uses web design system", field: "Web design system in use", anchor: "web-design-system-in-use-5-pts" },
-    { group: "general", key: "G2", max: 5,  label: "Published data standard", field: "Data standard is published", anchor: "data-standard-is-published-5-pts" },
-    { group: "notice",  key: "N1", max: 10, label: "Direct URL to notices list", field: "Notices list has a direct URL", anchor: "solicitation-posting-notices-list-has-a-direct-url-10-pts" },
+    { group: "general", key: "G1", max: 5,  label: "Web design system in use", field: "Web design system in use", anchor: "web-design-system-in-use-5-pts" },
+    { group: "general", key: "G2", max: 5,  label: "Data standard is published", field: "Data standard is published", anchor: "data-standard-is-published-5-pts" },
+    { group: "notice",  key: "N1", max: 10, label: "Notices list has a direct URL", field: "Notices list has a direct URL", anchor: "solicitation-posting-notices-list-has-a-direct-url-10-pts" },
     { group: "notice",  key: "N2", max: 5,  label: "Includes local listings", field: "Includes local listings", anchor: "includes-local-listings-5-pts" },
     { group: "notice",  key: "N3", max: 5,  label: "Data export of notices list", field: "Data export of notices list", anchor: "data-export-of-notices-list-5-pts" },
     { group: "notice",  key: "N4", max: 5,  label: "Lighthouse performance", field: "Lighthouse performance, notices list", anchor: "lighthouse-performance-for-the-notices-list-5-pts" },
     { group: "notice",  key: "N5", max: 5,  label: "Lighthouse accessibility", field: "Lighthouse accessibility, notices list", anchor: "lighthouse-accessibility-for-the-notices-list-5-pts" },
-    { group: "posting", key: "P1", max: 25, label: "Direct URL to individual posting", field: "Direct URL to an individual posting", anchor: "direct-url-to-an-individual-posting-25-pts" },
+    { group: "posting", key: "P1", max: 25, label: "Direct URL to an individual posting", field: "Direct URL to an individual posting", anchor: "direct-url-to-an-individual-posting-25-pts" },
     { group: "posting", key: "P2", max: 5,  label: "Individual posting page", field: "Individual posting page", anchor: "individual-posting-page-5-pts" },
     { group: "posting", key: "P3", max: 5,  label: "Contact name and email", field: "Contact name and email", anchor: "contact-name-and-email-5-pts" },
     { group: "posting", key: "P4", max: 5,  label: "Project summary", field: "Project summary", anchor: "project-summary-5-pts" },

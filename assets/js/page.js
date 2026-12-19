@@ -103,7 +103,7 @@ function postingClosesHtml(r) {
   }
   return `<dd class="hint">Open until ${fmtDate(closes)}.</dd>`;
 }
-const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in" };
+const CLOSED_POSTINGS = { Yes: "Stay public", No: "Taken down, or need a sign-in to view" };
 
 function detail(d) {
   const r = d.raw;
@@ -296,10 +296,10 @@ function updateMap() {
 }
 
 function methodology() {
-  $("#method").innerHTML = `<table><thead><tr><th>Section</th><th>Criterion</th><th class="num">Max points</th></tr></thead><tbody>` +
+  $("#method").innerHTML = `<table><thead><tr><th>Section</th><th>Metric</th><th class="num">Max points</th></tr></thead><tbody>` +
     CRITERIA.map(c => `<tr><td>${GROUPS[c.group]}</td><td>${critLink(c)}</td><td class="num">${c.max}</td></tr>`).join("") +
     `<tr><th colspan="2">Total</th><th class="num">${CRITERIA.reduce((a, c) => a + c.max, 0)}</th></tr></tbody></table>` +
-    `<p>Lighthouse criteria award points on a sliding scale based on the page's Lighthouse score. See the <a href="${METRICS_URL}">full scoring metrics</a> for what each criterion means and why it matters.</p>`;
+    `<p>Lighthouse metrics earn points on a sliding scale based on the page's Lighthouse score. See the <a href="${METRICS_URL}">full scoring metrics</a> for what each metric means and why it matters.</p>`;
 }
 
 // Downloads the governments that match the filters, with the same columns and format as
