@@ -33,6 +33,7 @@
       <li><a href="{{ '/' | relative_url }}">Landscape</a></li>
       <li><a href="{{ '/Scoring-Metrics.html' | relative_url }}"{% if page.url == '/Scoring-Metrics.html' %} aria-current="page"{% endif %}>Scoring metrics</a></li>
       <li><a href="https://github.com/usdigitalresponse/procurement-software-landscape">GitHub</a></li>
+      <li><form class="gov-pick" id="gov-pick" hidden><label for="government-picker">Government</label> <select id="government-picker"><option value="">Choose one</option><!-- government options --></select> <button type="submit">Go</button></form></li>
       <li><span class="beta">Beta</span></li>
     </ul>
   </nav>
@@ -46,5 +47,6 @@
   <p>A <a href="https://www.usdigitalresponse.org/">U.S. Digital Response</a> project. <a href="{{ '/' | relative_url }}">Back to the landscape</a>.</p>
   <p>See something wrong? <a href="https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml">Report a correction on GitHub</a>.</p>
 </footer>
+<script src="{{ '/assets/js/nav.js' | relative_url }}"></script>
 </body>
 </html>

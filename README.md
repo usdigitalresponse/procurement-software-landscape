@@ -16,11 +16,13 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `data.json`, which the build writes, or, in a local preview where there's no `data.json`, `Procurement-Software-Landscape.yaml` itself. |
 | [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
 | `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md`. |
+| `_government.html` | The template for each government's page, such as `tx/`. Not published itself. See [Government pages](#government-pages). |
 | `assets/js/scoring.js` | The scoring rules, which turn a record's answers into points. The landscape page and the scripts both use it. |
 | `assets/js/metrics.js` | The list of metrics: each one's answer field, points field, maximum points, label, and heading in `Scoring-Metrics.md`. The landscape page and the scripts both use it. See [Points](#points). |
 | `assets/js/export.js` | Ranks the governments and writes the rows of `data.json` and `data.csv`. The build and the landscape page's Download CSV button both use it. See [Using the data](#using-the-data). |
 | `assets/js/page-logic.js` | The landscape page's logic that doesn't touch the page itself: filtering and sorting the list, the summary figures, the map's colors, and the filters saved in the page address. It's kept apart from `assets/js/page.js` so the tests can check it. |
 | `assets/js/page.js` | The landscape page's script: it loads the data file and draws the map, the summary figures, and the list of sites. `index.html` loads it last, after the other files in `assets/js`. |
+| `assets/js/nav.js` | The government picker in every page's header. See [Government pages](#government-pages). |
 | `assets/js/map-layout.js` | Each government's position on the landscape page's map. See [The map](#the-map). |
 | `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2 (MIT license), used by the scripts and tests to read the data file, and by the landscape page in a local preview, where there's no `data.json`. See [Automatic checks](#automatic-checks) for how to update it. |
 | `assets/css/` | The pages' styles: `landscape.css` for the landscape page and `scoring-metrics.css` for the Scoring metrics page. Keep the parts they share, such as the colors, fonts, header, and footer, in step. |
@@ -29,6 +31,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/lighthouse.js` | Collects Lighthouse scores for each site, and writes `lighthouse-checks.json`, a log of each page's scans. See [Lighthouse scores](#lighthouse-scores). |
 | `scripts/check-links.js` | Checks that every link in the data file works. See [Link check](#link-check). |
 | `scripts/export-data.js` | Writes `data.json` and `data.csv` when the site is built. See [Using the data](#using-the-data). |
+| `scripts/government-pages.js` | Writes each government's page, and fills in the government picker, when the site is built. See [Government pages](#government-pages). |
 | `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
 | `scripts/version-assets.js` | Adds the commit to the pages' script and stylesheet URLs when the site is built, such as `assets/js/page.js?v=1a2b3c4`, so browsers never mix a new page with a cached old script or stylesheet. See [Asset versions](#asset-versions). |
 | `tests/` | Tests for the scoring rules, the scripts, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
@@ -95,6 +98,14 @@ To change a rule, change `assets/js/scoring.js` and the matching definition in `
 
 If you rename a heading in `Scoring-Metrics.md`, update the matching `anchor` value in the `CRITERIA` list in `assets/js/metrics.js`, because the landscape page links each metric to its heading.
 
+### Government pages
+
+Each government has its own page, named by its `Abbreviation` in lowercase, such as https://usdigitalresponse.github.io/procurement-software-landscape/tx/. It has the government's name, rank, and score, its own title, description, and link preview, and the same details as its row on the landscape. A government's details on the landscape link to its page.
+
+The pages aren't stored in this repository. When the site is built, `scripts/government-pages.js` reads `data.json` and writes `<code>/index.html` for each government from the template `_government.html`. Jekyll leaves out files whose names start with `_`, so the template isn't published itself. The page loads the same scripts as the landscape, and `assets/js/page.js` shows only that government's details.
+
+The script also fills in the government picker in every page's header, where `index.html` and `_layouts/default.html` have `<!-- government options -->`. Choosing a government and pressing Go opens its page. The picker is hidden in a local preview, where there are no government pages.
+
 ### The map
 
 The landscape page opens with a map that shows each state, DC, and territory as an equal circle, labeled with its `Abbreviation`. Benchmark sites, such as the United Kingdom, aren't on the map.
@@ -121,7 +132,7 @@ The four Lighthouse scores and the two `Lighthouse measured` dates are not taken
 - If a page can't be scanned, it keeps its last good score, and the run's summary lists it with the reason. A page that has never been scanned keeps the score in the data file, such as one from an earlier manual test. If that score is `""`, the site shows "Not tested", and the page earns no Lighthouse points.
 - If a page's last scan ended on a sign-in page, its scores don't count, since the scan scored the sign-in page instead of the notices list or posting. This usually means a sample posting has closed. The page shows "Not tested" and earns no Lighthouse points until the link is replaced, the build's log lists it, and the [link check](#link-check) reports the link as broken. A sign-in page is one whose path has "login", "signin" or "logon" in it, or a PeopleSoft page with `?cmd=login`, which is where a PeopleSoft link goes when it needs a session the visitor doesn't have yet.
 - If a page's last scan ended on a bot check, such as the `browser_check` page some procurement platforms show first or Radware Bot Manager's page on `validate.perfdrive.com`, its scores don't count either, since the scan scored the check. In a visitor's browser, the check passes them on to the page, but the scan stops on it. The page shows "Not tested", and the build's log lists it, but the link check doesn't report the link, since it works. The scan doesn't try to get past these checks, so the page earns no Lighthouse points for as long as the site shows the check. This is deliberate: a page that automated tools can't reach loses its Lighthouse points, but the check doesn't change any yes-or-no answers, such as whether the page has a direct URL.
-- Each scan also keeps why the page got its scores: the accessibility checks it failed, and the main measurements Lighthouse bases the performance score on, such as how long the main content takes to appear. They come from the run whose score is nearest the median. The build publishes them in `lighthouse-checks.json`, with each page's weekly scans, where a scan that didn't count ended, and any failed scan. Each government's details on the landscape page show this under "Lighthouse scans", with each failed check linked to Lighthouse's explanation, and a link to the government's broken-link reports.
+- Each scan also keeps why the page got its scores: the accessibility checks it failed, and the main measurements Lighthouse bases the performance score on, such as how long the main content takes to appear. They come from the run whose score is nearest the median. The build publishes them in `lighthouse-checks.json`, with each page's weekly scans, where a scan that didn't count ended, and any failed scan. Each government's details, in its row on the landscape and on its own page, show this under "Lighthouse": a table of each score and the weekly scans behind it, then what the latest scan found, with each failed check linked to Lighthouse's explanation.
 - Pages are split into groups that are scanned at the same time, so a full rescan takes about 10 minutes.
 - After each publish, the workflow also scans the landscape's own two pages, the landscape and the scoring metrics, with the same settings. Their scores are listed in the run's summary, with a warning for any score below 90. They never fail the run.
 
@@ -238,7 +249,7 @@ The landscape page loads the data with `fetch`, so it needs to be served over HT
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000/. The Scoring metrics page is rendered by GitHub Pages (Jekyll), so locally you can read `Scoring-Metrics.md` directly instead.
+Then open http://localhost:8000/. The Scoring metrics page is rendered by GitHub Pages (Jekyll), so locally you can read `Scoring-Metrics.md` directly instead. The government pages are only written when the site is built, so a local preview has no government picker and no links to them.
 
 ## Reporting a correction
 

@@ -17,6 +17,7 @@ on:
     paths:
       - Procurement-Software-Landscape.yaml
       - index.html
+      - _government.html
       - Scoring-Metrics.md
       - _layouts/**
       - assets/js/**
@@ -31,6 +32,7 @@ on:
     paths:
       - Procurement-Software-Landscape.yaml
       - index.html
+      - _government.html
       - Scoring-Metrics.md
       - _layouts/**
       - assets/js/**
@@ -99,6 +101,10 @@ jobs:
         run: node scripts/check-data.js
       - name: Write data.json and data.csv
         run: node scripts/export-data.js https://usdigitalresponse.github.io/procurement-software-landscape/
+      # A page for each government, such as tx/, and the government picker in each
+      # page's header. After data.json is written, which it reads.
+      - name: Write the government pages
+        run: node scripts/government-pages.js
       - name: Add the version to the pages' script and stylesheet URLs
         run: node scripts/version-assets.js "${GITHUB_SHA::7}"
       - uses: actions/jekyll-build-pages@v1
@@ -108,4 +114,8 @@ jobs:
           grep -qF "assets/js/page.js$v\"" _site/index.html
           grep -qF "assets/css/landscape.css$v\"" _site/index.html
           grep -qF "assets/css/scoring-metrics.css$v\"" _site/Scoring-Metrics.html
-          echo "The built pages' script and stylesheet URLs end in $v."
+          grep -qF "assets/js/page.js$v\"" _site/tx/index.html
+          grep -qF "<option value=\"tx\">Texas</option>" _site/index.html
+          grep -qF "<option value=\"tx\">Texas</option>" _site/Scoring-Metrics.html
+          grep -qF "<option value=\"tx\" selected>Texas</option>" _site/tx/index.html
+          echo "The built pages' script and stylesheet URLs end in $v, and the government pages and picker are there."

@@ -8,10 +8,10 @@
 // for new URLs, which the browser hasn't cached.
 //
 // Both workflows run this in their copy of the repository just before the site is
-// built, so the published index.html and _layouts/default.html (the scoring metrics
-// page's layout) have versioned URLs. The repository's own files keep plain paths, so
-// they work when previewed locally. Run from the repository folder with Node.js 22 or
-// later:
+// built, so the published index.html, _layouts/default.html (the scoring metrics
+// page's layout), and government pages have versioned URLs. The repository's own
+// files keep plain paths, so they work when previewed locally. Run from the repository
+// folder with Node.js 22 or later:
 //   node scripts/version-assets.js <version>
 // The workflows use the commit's short SHA as the version.
 //
@@ -27,6 +27,12 @@ const fs = require("fs");
 const path = require("path");
 
 const FILES = ["index.html", "_layouts/default.html"];
+
+// The government pages, such as tx/index.html, which scripts/government-pages.js writes
+// before this runs: every two-letter folder with an index.html.
+const governmentPages = root => fs.readdirSync(root)
+  .filter(d => /^[a-z]{2}$/.test(d) && fs.existsSync(path.join(root, d, "index.html")))
+  .map(d => `${d}/index.html`);
 
 // Whether a URL is on this site: not http(s), protocol-relative, data:, and so on.
 const isLocal = url => !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url);
@@ -64,7 +70,7 @@ function main() {
     process.exit(2);
   }
   const root = path.join(__dirname, "..");
-  for (const file of FILES) {
+  for (const file of [...FILES, ...governmentPages(root)]) {
     const full = path.join(root, file);
     const { html, count } = versionAssets(fs.readFileSync(full, "utf8"), version);
     // Every page loads at least a stylesheet, so none changed means something's wrong.
