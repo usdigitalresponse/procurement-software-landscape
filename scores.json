@@ -5790,6 +5790,1189 @@
           }
         ]
       }
+    },
+    "https://www.find-tender.service.gov.uk/Notice/121079-2026": {
+      "performance": 77,
+      "accessibility": 100,
+      "finalUrl": "https://www.find-tender.service.gov.uk/Notice/121079-2026",
+      "measured": "2026-12-21T22:20:04.956Z",
+      "checked": "2026-12-21T22:20:04.956Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 77,
+          "accessibility": 100,
+          "measured": "2026-12-21T22:20:04.956Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "2.2 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "2.2 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.001",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "2.2 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://contracts.ocp.dc.gov/solicitations/details?id=DCKA-2027-R-0002": {
+      "performance": 69,
+      "accessibility": 94,
+      "finalUrl": "https://contracts.ocp.dc.gov/solicitations/details?id=DCKA-2027-R-0002",
+      "measured": "2026-12-21T22:20:42.753Z",
+      "checked": "2026-12-21T22:20:42.753Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 69,
+          "accessibility": 94,
+          "measured": "2026-12-21T22:20:42.753Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "aria-allowed-attr",
+            "title": "[aria-*] attributes do not match their roles",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.7 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.621",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.5 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1030-0H100-0H002-136380": {
+      "performance": 97,
+      "accessibility": 98,
+      "finalUrl": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1030-0H100-0H002-136380",
+      "measured": "2026-12-21T22:21:21.475Z",
+      "checked": "2026-12-21T22:21:21.475Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 97,
+          "accessibility": 98,
+          "measured": "2026-12-21T22:21:21.475Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.9 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.0 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.025",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.0 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://apps.das.nh.gov/NHProcurement/Bid/bid-317227": {
+      "performance": 93,
+      "accessibility": 100,
+      "finalUrl": "https://apps.das.nh.gov/NHProcurement/Bid/bid-317227",
+      "measured": "2026-12-21T22:22:02.709Z",
+      "checked": "2026-12-21T22:22:02.709Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 93,
+          "accessibility": 100,
+          "measured": "2026-12-21T22:22:02.709Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.6 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "0.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.122",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-24800-00018668&external=true&parentUrl=close": {
+      "performance": 94,
+      "accessibility": 93,
+      "finalUrl": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-24800-00018668&external=true&parentUrl=close",
+      "measured": "2026-12-21T22:22:42.862Z",
+      "checked": "2026-12-21T22:22:42.862Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 94,
+          "accessibility": 93,
+          "measured": "2026-12-21T22:22:42.862Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/target-size"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "1.0 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.041",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://www.txsmartbuy.gov/esbd/3202700032": {
+      "performance": 92,
+      "accessibility": 92,
+      "finalUrl": "https://www.txsmartbuy.gov/esbd/3202700032",
+      "measured": "2026-12-21T22:23:29.565Z",
+      "checked": "2026-12-21T22:23:29.565Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 92,
+          "accessibility": 92,
+          "measured": "2026-12-21T22:23:29.565Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/heading-order"
+          },
+          {
+            "id": "meta-viewport",
+            "title": "[user-scalable=\"no\"] is used in the <meta name=\"viewport\"> element or the [maximum-scale] attribute is less than 5.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.9 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.4 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "70 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.6 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110034100?anId=ANONYMOUS": {
+      "performance": 45,
+      "accessibility": 92,
+      "finalUrl": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110034100?anId=ANONYMOUS",
+      "measured": "2026-12-21T22:20:52.855Z",
+      "checked": "2026-12-21T22:20:52.855Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 45,
+          "accessibility": 92,
+          "measured": "2026-12-21T22:20:52.855Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "aria-allowed-attr",
+            "title": "[aria-*] attributes do not match their roles",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr"
+          },
+          {
+            "id": "aria-prohibited-attr",
+            "title": "Elements use prohibited ARIA attributes",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.9 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "9.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "460 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "4.2 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://hiepro.ehawaii.gov/public-display-solicitation.html?rfid=27000968": {
+      "performance": 85,
+      "accessibility": 92,
+      "finalUrl": "https://hiepro.ehawaii.gov/public-display-solicitation.html?rfid=27000968",
+      "measured": "2026-12-21T22:21:27.321Z",
+      "checked": "2026-12-21T22:21:27.321Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 85,
+          "accessibility": 92,
+          "measured": "2026-12-21T22:21:27.321Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast"
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/heading-order"
+          },
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/target-size"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "1.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "2.2 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.002",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.4 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://www.ms.gov/dfa/contract_bid_search/Bid/Details/47216?AppId=1": {
+      "performance": 96,
+      "accessibility": 74,
+      "finalUrl": "https://www.ms.gov/dfa/contract_bid_search/Bid/Details/47216?AppId=1",
+      "measured": "2026-12-21T22:22:00.413Z",
+      "checked": "2026-12-21T22:22:00.413Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 96,
+          "accessibility": 74,
+          "measured": "2026-12-21T22:22:00.413Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast"
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/heading-order"
+          },
+          {
+            "id": "input-button-name",
+            "title": "Input buttons do not have discernible text.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/input-button-name"
+          },
+          {
+            "id": "label",
+            "title": "Form elements do not have associated labels",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.5 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "0.7 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.112",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "0.5 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://www.njstart.gov/bso/external/bidDetail.sda?docId=27DPP01356&external=true&parentUrl=close": {
+      "performance": 95,
+      "accessibility": 93,
+      "finalUrl": "https://www.njstart.gov/bso/external/bidDetail.sda?docId=27DPP01356&external=true&parentUrl=close",
+      "measured": "2026-12-21T22:22:39.131Z",
+      "checked": "2026-12-21T22:22:39.131Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 95,
+          "accessibility": 93,
+          "measured": "2026-12-21T22:22:39.131Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/target-size"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "1.0 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "20 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.032",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.1 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://www.emarketplace.state.pa.us/Solicitations.aspx?SID=6100067191": {
+      "checked": "2026-12-21T22:29:25.572Z",
+      "error": "Runtime error encountered: The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+    },
+    "https://gvibuy.buyspeed.com/bso/external/bidDetail.sda?docId=BD-27-360-3602-4222&external=true&parentUrl=close": {
+      "performance": 96,
+      "accessibility": 98,
+      "finalUrl": "https://gvibuy.buyspeed.com/bso/external/bidDetail.sda?docId=BD-27-360-3602-4222&external=true&parentUrl=close",
+      "measured": "2026-12-21T22:29:58.675Z",
+      "checked": "2026-12-21T22:29:58.675Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 96,
+          "accessibility": 98,
+          "measured": "2026-12-21T22:29:58.675Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.9 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "0.9 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://caleprocure.ca.gov/event/7760/0000041212": {
+      "performance": 76,
+      "accessibility": 94,
+      "finalUrl": "https://caleprocure.ca.gov/event/7760/0000041212",
+      "measured": "2026-12-21T22:20:04.249Z",
+      "checked": "2026-12-21T22:20:04.249Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 76,
+          "accessibility": 94,
+          "measured": "2026-12-21T22:20:04.249Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "label",
+            "title": "Form elements do not have associated labels",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/label"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "1.1 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "3.5 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.045",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%28200,1316%29.XiSupplierPortalSummary?action=_open&csk.SupplierGroup=LUMA": {
+      "performance": 68,
+      "accessibility": 93,
+      "finalUrl": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%28200,1316%29.XiSupplierPortalSummary?action=_open&csk.SupplierGroup=LUMA&selectedPanel=Lines",
+      "measured": "2026-12-21T22:20:56.171Z",
+      "checked": "2026-12-21T22:20:56.171Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 68,
+          "accessibility": 93,
+          "measured": "2026-12-21T22:20:56.171Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/link-name"
+          },
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/target-size"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "2.5 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "2.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.007",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "3.1 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://das.nebraska.gov/materiel/purchasing/127274%20O5/127274%20O5.html": {
+      "performance": 94,
+      "accessibility": 98,
+      "finalUrl": "https://das.nebraska.gov/materiel/purchasing/127274%20O5/127274%20O5.html",
+      "measured": "2026-12-21T22:21:30.951Z",
+      "checked": "2026-12-21T22:21:30.951Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 94,
+          "accessibility": 98,
+          "measured": "2026-12-21T22:21:30.951Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/heading-order"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.9 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.4 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.035",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://evp.nc.gov/solicitations/details/?id=d36cecdc-57fd-f111-a2d0-001dd803db57": {
+      "performance": 78,
+      "accessibility": 94,
+      "finalUrl": "https://evp.nc.gov/solicitations/details/?id=d36cecdc-57fd-f111-a2d0-001dd803db57",
+      "measured": "2026-12-21T22:22:07.758Z",
+      "checked": "2026-12-21T22:22:07.758Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 78,
+          "accessibility": 94,
+          "measured": "2026-12-21T22:22:07.758Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/heading-order"
+          },
+          {
+            "id": "tabindex",
+            "title": "Some elements have a [tabindex] value greater than 0",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/tabindex"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.9 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "2.1 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.193",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.6 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://asg.pr.gov/subastas/27J-09190": {
+      "performance": 98,
+      "accessibility": 100,
+      "finalUrl": "https://asg.pr.gov/subastas/27J-09190",
+      "measured": "2026-12-21T22:22:43.319Z",
+      "checked": "2026-12-21T22:22:43.319Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "measured": "2026-12-21T22:22:43.319Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "0.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "10 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.015",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.1 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://mmp.delaware.gov/Bids/Details/9416": {
+      "performance": 80,
+      "accessibility": 100,
+      "finalUrl": "https://mmp.delaware.gov/Bids/Details/9416",
+      "measured": "2026-12-21T22:19:56.570Z",
+      "checked": "2026-12-21T22:19:56.570Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 80,
+          "accessibility": 100,
+          "measured": "2026-12-21T22:19:56.570Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "0.5 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "0.5 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.438",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "0.5 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://www.bidbuy.illinois.gov/bso/external/bidDetail.sda?docId=27-586SBE-CHFED-B-55344&external=true&parentUrl=close": {
+      "performance": 90,
+      "accessibility": 93,
+      "finalUrl": "https://www.bidbuy.illinois.gov/bso/external/bidDetail.sda?docId=27-586SBE-CHFED-B-55344&external=true&parentUrl=close",
+      "measured": "2026-12-21T22:20:39.099Z",
+      "checked": "2026-12-21T22:20:39.099Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 90,
+          "accessibility": 93,
+          "measured": "2026-12-21T22:20:39.099Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/target-size"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "1.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.4 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "10 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.076",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.3 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://nevadaepro.com/bso/external/bidDetail.sda?docId=44DOC-S4101&external=true&parentUrl=close": {
+      "performance": 93,
+      "accessibility": 93,
+      "finalUrl": "https://nevadaepro.com/bso/external/bidDetail.sda?docId=44DOC-S4101&external=true&parentUrl=close",
+      "measured": "2026-12-21T22:21:21.426Z",
+      "checked": "2026-12-21T22:21:21.426Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 93,
+          "accessibility": 93,
+          "measured": "2026-12-21T22:21:21.426Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "target-size",
+            "title": "Touch targets do not have sufficient size or spacing.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/target-size"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "1.0 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "1.4 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "10 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.068",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.1 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://public.ndbuys.nd.gov/page.aspx/en/bpm/process_manage_extranet/3854": {
+      "performance": 63,
+      "accessibility": 100,
+      "finalUrl": "https://public.ndbuys.nd.gov/page.aspx/en/bas/browser_check",
+      "measured": "2026-12-21T22:22:19.618Z",
+      "checked": "2026-12-21T22:22:19.618Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 63,
+          "accessibility": 100,
+          "measured": "2026-12-21T22:22:19.618Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "2.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "4.1 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "50 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "2.8 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
+    },
+    "https://scpro.sc.gov/page.aspx/en/bpm/process_manage_extranet/280": {
+      "checked": "2026-12-21T22:22:36.292Z",
+      "error": "Runtime error encountered: Lighthouse was unable to reliably load the page you requested. Make sure you are testing the correct URL and that the server is properly responding to all requests. (Status code: 503)"
     }
   }
 }
