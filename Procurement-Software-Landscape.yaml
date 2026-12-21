@@ -367,10 +367,10 @@
     Vendor: Jaggaer
     'Public site URL': 'https://app01.jaggaer.com/apps/Router/SupplierLogin?CustOrg=Georgia'
     'Notices list URL': 'https://ssl.doas.state.ga.us/gpr/'
-    'Sample posting URL': 'https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41900-eRFP-001835-2027&sourceSystemType=jag'
-    'Sample posting closes': '2026-12-21'
-    Note: 'Documents are public but hard to find. A posting''s Documents section links to a JAGGAER event that needs a supplier login, but the event''s "View as PDF" link on the JAGGAER public bid list includes the attachments (checked November 2026).'
-    'Answers checked': '2026-11-12'
+    'Sample posting URL': 'https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=SWC-eRFP-00024-2027&sourceSystemType=jag'
+    'Sample posting closes': '2027-01-15'
+    Note: 'Documents are public but take an extra step. A posting''s Documents section links to the event on the JAGGAER public bid list, where the "View as PDF" link includes the attachments (checked December 2026).'
+    'Answers checked': '2026-12-21'
     'Web design system in use': No
     'Data standard is published': No
     'Notices list has a direct URL': Yes
