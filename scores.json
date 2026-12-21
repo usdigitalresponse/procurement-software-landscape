@@ -6973,6 +6973,67 @@
     "https://scpro.sc.gov/page.aspx/en/bpm/process_manage_extranet/280": {
       "checked": "2026-12-21T22:22:36.292Z",
       "error": "Runtime error encountered: Lighthouse was unable to reliably load the page you requested. Make sure you are testing the correct URL and that the server is properly responding to all requests. (Status code: 503)"
+    },
+    "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=SWC-eRFP-00024-2027&sourceSystemType=jag": {
+      "performance": 82,
+      "accessibility": 95,
+      "finalUrl": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=SWC-eRFP-00024-2027&sourceSystemType=jag",
+      "measured": "2026-12-21T22:34:10.621Z",
+      "checked": "2026-12-21T22:34:10.621Z",
+      "error": null,
+      "recent": [
+        {
+          "performance": 82,
+          "accessibility": 95,
+          "measured": "2026-12-21T22:34:10.621Z"
+        }
+      ],
+      "checks": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast"
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "url": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main"
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "value": "1.4 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "value": "2.0 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "value": "0 ms",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "value": "0.115",
+            "url": "https://web.dev/articles/cls"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "value": "1.4 s",
+            "url": "https://developer.chrome.com/docs/lighthouse/performance/speed-index/"
+          }
+        ]
+      }
     }
   }
 }
