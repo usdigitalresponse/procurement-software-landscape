@@ -338,9 +338,9 @@
     'Public site URL': 'https://vendor.myfloridamarketplace.com/'
     'Notices list URL': 'https://vendor.myfloridamarketplace.com/search/bids'
     'Sample posting URL': 'https://vendor.myfloridamarketplace.com/search/bids/detail/17277'
-    'Sample posting closes': '2026-12-28'
+    'Sample posting closes': '2027-01-18'
     Note: 'The notices list URL opens an empty search form, and the URL doesn''t change after searching, so Notices list has a direct URL is No. Most agencies name a contact with their own email, though some give a shared mailbox, so Contact name and email is Yes. The only local bodies listed are special districts, so Includes local listings is No (checked December 2026).'
-    'Answers checked': '2026-12-10'
+    'Answers checked': '2026-12-21'
     'Web design system in use': No
     'Data standard is published': No
     'Notices list has a direct URL': No
