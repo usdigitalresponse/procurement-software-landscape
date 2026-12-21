@@ -138,6 +138,8 @@ jobs:
   # Checks every link in the data file once a week, and when the workflow is run by
   # hand. Broken links never fail the run or hold up publishing; instead the job opens
   # (or updates) a GitHub issue labeled "broken links", and closes it once they work.
+  # It also keeps a "sample postings" issue listing sample postings that have closed or
+  # close within two weeks, so they can be replaced in time.
   links:
     name: Check links
     # After saving the scores, so it uses the ones from this run's scans. It runs even
@@ -166,6 +168,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SCORES_FILE: ${{ runner.temp }}/${{ env.SCORES_DIR }}/scores.json
         run: node scripts/check-links.js
+      - name: List sample postings that have closed or close soon
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sample-postings.js
 
   deploy:
     name: Publish to GitHub Pages

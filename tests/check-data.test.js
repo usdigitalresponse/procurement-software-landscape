@@ -194,7 +194,7 @@ test("answers that are unrecorded or over a year old get a warning, not an error
   assert.deepEqual(warningsFor("2027-01-15"), []);
 });
 
-test("a sample posting's closing date can be in the future, and warns once it has passed, unless closed postings stay public", () => {
+test("a sample posting's closing date can be in the future, and warns once it has passed, even when closed postings stay public", () => {
   const today = new Date("2027-02-10T12:00:00Z");
   const run = (closes, url, stays = "") => {
     const records = data();
@@ -212,7 +212,7 @@ test("a sample posting's closing date can be in the future, and warns once it ha
   assert.deepEqual(closed.errors, []);
   assert.match(closed.warnings.join(), /closed on 2027-02-04\. Replace "Sample posting URL" with an open posting/);
   assert.match(run("2027-02-04", undefined, "No").warnings.join(), /closed on 2027-02-04/);
-  assert.deepEqual(run("2027-02-04", undefined, "Yes"), { errors: [], warnings: [] }, "a closed posting that stays public still works");
+  assert.match(run("2027-02-04", undefined, "Yes").warnings.join(), /closed on 2027-02-04/, "its Lighthouse scores are no longer for a current posting");
   assert.match(run("2027-03-01", "N/A").errors.join(), /but there's no "Sample posting URL"/);
   assert.match(run("2027-02-30").errors.join(), /isn't a real date/);
   assert.match(run("Feb 4").errors.join(), /should be a date like/);

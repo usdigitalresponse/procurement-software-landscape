@@ -356,4 +356,4 @@ if (require.main === module) {
     console.error(e);
   });
 }
-module.exports = { isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, SIGN_IN_FIELDS };
+module.exports = { isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, github, SIGN_IN_FIELDS };
