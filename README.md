@@ -30,6 +30,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/check-data.js` | Checks the data file against the scoring rules. See [Automatic checks](#automatic-checks). |
 | `scripts/lighthouse.js` | Collects Lighthouse scores for each site, and writes `lighthouse-checks.json`, a log of each page's scans. See [Lighthouse scores](#lighthouse-scores). |
 | `scripts/check-links.js` | Checks that every link in the data file works. See [Link check](#link-check). |
+| `scripts/sample-postings.js` | Lists the sample postings that have closed or close soon. See [Sample posting reminders](#sample-posting-reminders). |
 | `scripts/export-data.js` | Writes `data.json` and `data.csv` when the site is built. See [Using the data](#using-the-data). |
 | `scripts/government-pages.js` | Writes each government's page, and fills in the government picker, when the site is built. See [Government pages](#government-pages). |
 | `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
@@ -168,12 +169,24 @@ A `Notices list URL` or `Sample posting URL` also counts as broken if it now goe
 
 To check the links yourself, install Node.js 22 or later and run `node scripts/check-links.js` from the repository folder.
 
+### Sample posting reminders
+
+Every Monday, after the link check, the same workflow lists the sample postings whose `Sample posting closes` date has passed or falls within the next 14 days. It writes the list to the run's summary, and keeps one GitHub issue up to date, titled "Sample postings to replace" and labeled "sample postings":
+
+- it opens the issue when a sample posting comes due, and GitHub notifies people watching the repository;
+- each week after that, it updates the list, and adds a comment when more come due;
+- it closes the issue once none are due.
+
+Like the link check's issues, it holds a hidden marker, which is how the workflow finds it again. Leave the marker in place. Records without a `Sample posting closes` date aren't listed.
+
+To see the list yourself, run `node scripts/sample-postings.js` from the repository folder.
+
 ### Automatic checks
 
 Whenever a change that affects the data, the pages, the scripts, or the checks is pushed to `main` or opened as a pull request, the "Check data" workflow runs four checks:
 
 - **check:** runs `scripts/check-data.js` on the data file, described below.
-- **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores, checks, and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the landscape page's filters, sorting, map colors and page address, and the link check's handling of sign-in pages and issues. They don't need a network connection.
+- **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores, checks, and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the landscape page's filters, sorting, map colors and page address, the link check's handling of sign-in pages and issues, and the list of sample postings due for replacing. They don't need a network connection.
 - **lint:** checks the JavaScript in `assets/js`, `scripts`, and `tests` with [ESLint](https://eslint.org/)'s recommended rules, which catch mistakes such as misspelled or unused variables and unreachable code. The settings are in `eslint.config.js`, and the ESLint version is `ESLINT_VERSION` in `check-data.yml`.
 - **build:** runs the same steps as the site build, with the latest stored Lighthouse scores but without scanning or publishing, so a change that would stop the site from being published fails on its pull request instead of after it's merged. It also checks that the built pages load versioned scripts and stylesheets (see [Asset versions](#asset-versions)).
 
@@ -193,7 +206,7 @@ If a check fails, GitHub marks the commit or pull request with a red X, and the 
 
 - when a direct URL answer is `Yes` but the record has no link for that page;
 - when a record's `Answers checked` date is `""`, or more than a year ago, so the answers are due for a recheck. Each site's details on the landscape page also note answers checked over a year ago;
-- when a record's `Sample posting closes` date has passed and its closed postings don't stay public, so the sample posting is due for replacing.
+- when a record's `Sample posting closes` date has passed, so the sample posting is due for replacing.
 
 To run the checks and the tests yourself, install [Node.js](https://nodejs.org/) 22 or later and run these from the repository folder:
 

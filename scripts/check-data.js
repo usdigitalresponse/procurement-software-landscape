@@ -146,15 +146,16 @@ function check(data, criteria, metricsMd, mapTiles, today = new Date()) {
       (today - new Date(checkedOn + "T00:00:00Z")) / 86400000 > STALE_DAYS) {
       warn(`the answers were last checked on ${checkedOn}, over a year ago. Recheck them and update "Answers checked".`);
     }
-    // A sample posting that has closed usually stops working, often without the link
-    // breaking (some sites show an error at the same address), so warn once its date passes.
+    // Warn once the sample posting's date passes, so it gets replaced: a closed posting
+    // often stops working without the link breaking (some sites show an error at the same
+    // address), and even where closed postings stay public, its Lighthouse scores are no
+    // longer for a current posting.
     const closes = r[CLOSES_FIELD];
     const closesProblem = dateProblem(closes, CLOSES_FIELD in r, today, true);
     if (closesProblem) err(`"${CLOSES_FIELD}" ${closesProblem}`);
     else if (closes !== "" && !/^https?:\/\//.test(String(r["Sample posting URL"]))) {
       err(`"${CLOSES_FIELD}" is ${closes}, but there's no "Sample posting URL". Use "" when there's no sample posting.`);
-    } else if (closes !== "" && r["Closed postings stay public"] !== "Yes" && today - new Date(closes + "T00:00:00Z") > 86400000) {
-      // Where closed postings stay public, a closed sample posting still works.
+    } else if (closes !== "" && today - new Date(closes + "T00:00:00Z") > 86400000) {
       warn(`the sample posting closed on ${closes}. Replace "Sample posting URL" with an open posting, and update "${CLOSES_FIELD}".`);
     }
     for (const f of UNSCORED_FIELDS) {
