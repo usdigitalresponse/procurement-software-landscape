@@ -257,9 +257,9 @@ jobs:
         with:
           node-version: 22
       - run: npm install --global "lighthouse@$LIGHTHOUSE_VERSION"
-      - name: Scan the landscape and scoring metrics pages
+      - name: Scan the landscape, the scoring metrics page, and one government page
         env:
           SITE: ${{ needs.deploy.outputs.page_url }}
-        run: node scripts/lighthouse.js scan "$RUNNER_TEMP/self-check.json" "$SITE" "${SITE}Scoring-Metrics.html"
+        run: node scripts/lighthouse.js scan "$RUNNER_TEMP/self-check.json" "$SITE" "${SITE}Scoring-Metrics.html" "${SITE}tx/"
       - name: Report the scores
         run: node scripts/lighthouse.js report "$RUNNER_TEMP/self-check.json"

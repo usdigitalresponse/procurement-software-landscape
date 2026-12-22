@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { applyScores, merge, median, weekStart, checksFromReport, medianChecks, checksFile } = require("../scripts/lighthouse.js");
+const { applyScores, merge, median, weekStart, checksFromReport, medianChecks, checksFile, reportDetails } = require("../scripts/lighthouse.js");
 const { check } = require("../scripts/check-data.js");
 const { scoreRecord } = require("../assets/js/scoring.js");
 const { criteria, data, dataText, yaml, mapTiles, metricsMd } = require("./helpers.js");
@@ -335,4 +335,23 @@ test("the published scan log covers each scanned page in the data once", () => {
       "https://e.gov/bids": { measured: "", recent: [], ended: null, failed: { date: "2026-11-10", error: "timed out" } },
     },
   });
+});
+
+test("the self-scan report says why each page got its scores", () => {
+  const lines = reportDetails({
+    "https://example.org/": {
+      performance: 85,
+      accessibility: 100,
+      checks: {
+        performance: [{ id: "cumulative-layout-shift", title: "Cumulative Layout Shift", value: "0.288", url: "https://example.org/cls" }],
+        accessibility: [],
+      },
+    },
+    "https://example.org/b": { performance: 70, accessibility: 80, checks: { performance: [], accessibility: [{ id: "color-contrast", title: "Low contrast", url: null }] } },
+    "https://example.org/down": { error: "timed out" },
+  });
+  const text = lines.join("\n");
+  assert.match(text, /### https:\/\/example\.org\/\n\nPerformance measurements: \[Cumulative Layout Shift\]\(https:\/\/example\.org\/cls\) 0\.288\.\n\nNo failed accessibility checks\./);
+  assert.match(text, /Failed accessibility checks: Low contrast\./);
+  assert.doesNotMatch(text, /down/, "pages that couldn't be scanned are left out");
 });
