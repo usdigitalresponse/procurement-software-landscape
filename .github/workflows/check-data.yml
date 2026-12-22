@@ -18,6 +18,8 @@ on:
       - Procurement-Software-Landscape.yaml
       - index.html
       - _government.html
+      - 404.html
+      - _config.yml
       - Scoring-Metrics.md
       - _layouts/**
       - assets/js/**
@@ -33,6 +35,8 @@ on:
       - Procurement-Software-Landscape.yaml
       - index.html
       - _government.html
+      - 404.html
+      - _config.yml
       - Scoring-Metrics.md
       - _layouts/**
       - assets/js/**
@@ -118,4 +122,10 @@ jobs:
           grep -qF "<option value=\"tx\">Texas</option>" _site/index.html
           grep -qF "<option value=\"tx\">Texas</option>" _site/Scoring-Metrics.html
           grep -qF "<option value=\"tx\" selected>Texas</option>" _site/tx/index.html
-          echo "The built pages' script and stylesheet URLs end in $v, and the government pages and picker are there."
+          grep -qF "<option value=\"tx\">Texas</option>" _site/404.html
+          grep -q "href=\"/[^\"]*assets/css/scoring-metrics.css" _site/404.html
+          grep -qF "aria-current=\"page\">Scoring metrics</a>" _site/Scoring-Metrics.html
+          if grep -q "aria-current" _site/tx/index.html _site/404.html; then echo "A government page or the 404 page marks a header link as the current page."; exit 1; fi
+          if grep -qF "<!-- site header -->" _site/Scoring-Metrics.html _site/tx/index.html _site/404.html; then echo "A page is missing its header."; exit 1; fi
+          for f in scripts tests eslint.config.js; do if [ -e "_site/$f" ]; then echo "_site/$f should be left out of the site; see _config.yml."; exit 1; fi; done
+          echo "The built pages' script and stylesheet URLs end in $v, every page has the header and picker, there's a page not found page, and the repository's tooling is left out."

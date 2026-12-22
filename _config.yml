@@ -1,0 +1,17 @@
+# Jekyll settings for the published site. GitHub Pages builds the site with Jekyll; see
+# "Automatic checks" in README.md.
+#
+# Leave the repository's own tooling out of the site, so only the pages, their assets,
+# and the data files are published. Setting "exclude" replaces Jekyll's default list, so
+# the defaults are repeated here.
+exclude:
+  - scripts/
+  - tests/
+  - eslint.config.js
+  - README.md
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/

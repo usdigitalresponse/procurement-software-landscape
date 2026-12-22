@@ -6,7 +6,7 @@
 <!-- The template for each government's page, such as tx/index.html. Jekyll leaves out
      files whose names start with "_", so this file isn't published itself:
      scripts/government-pages.js fills in the {{ }} values and writes the pages when the
-     site is built. Keep the Content-Security-Policy and header in step with index.html;
+     site is built. The header is copied in from index.html. Keep the Content-Security-Policy in step with index.html;
      see "Changing the site or the scripts" in CONTRIBUTING.md. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <title>{{title}} | Procurement Software Landscape</title>
@@ -31,15 +31,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <nav class="topbar" aria-label="Site">
-    <div class="brand-wrap"><a class="brand" href="https://www.usdigitalresponse.org/"><img src="../assets/usdr-logo.svg" alt="U.S. Digital Response" width="101" height="32"></a> <span class="beta">Beta</span></div>
-    <ul class="site-nav">
-      <li><a href="../">Landscape</a></li>
-      <li><a href="../Scoring-Metrics.html">Scoring metrics</a></li>
-      <li><a href="https://github.com/usdigitalresponse/procurement-software-landscape">GitHub</a></li>
-      <li><form class="gov-pick" id="gov-pick" hidden><label for="government-picker">Government</label> <select id="government-picker"><option value="">Choose one</option>{{options}}</select> <button type="submit">Go</button></form></li>
-    </ul>
-  </nav>
+  <!-- site header -->
   <div class="hero">
   <h1>{{name}}</h1>
   <p>{{summary}}</p>
