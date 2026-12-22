@@ -7,13 +7,13 @@
      index.html; see "Changing the site or the scripts" in CONTRIBUTING.md. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <title>{{ page.title | default: "Procurement Software Landscape" }} | Procurement Software Landscape</title>
-<meta name="description" content="How each public solicitation website in the Procurement Software Landscape is scored.">
+<meta name="description" content="{{ page.description | default: 'How each public solicitation website in the Procurement Software Landscape is scored.' }}">
 <link rel="icon" href="{{ '/assets/favicon.jpeg' | relative_url }}" type="image/jpeg">
 <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.jpeg' | relative_url }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Procurement Software Landscape">
 <meta property="og:title" content="{{ page.title | default: 'Procurement Software Landscape' }}">
-<meta property="og:description" content="How each public solicitation website in the Procurement Software Landscape is scored.">
+<meta property="og:description" content="{{ page.description | default: 'How each public solicitation website in the Procurement Software Landscape is scored.' }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ '/assets/preview.png' | absolute_url }}">
 <meta property="og:image:width" content="1200">
@@ -27,15 +27,9 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <nav class="topbar" aria-label="Site">
-    <div class="brand-wrap"><a class="brand" href="https://www.usdigitalresponse.org/"><img src="{{ '/assets/usdr-logo.svg' | relative_url }}" alt="U.S. Digital Response" width="101" height="32"></a> <span class="beta">Beta</span></div>
-    <ul class="site-nav">
-      <li><a href="{{ '/' | relative_url }}">Landscape</a></li>
-      <li><a href="{{ '/Scoring-Metrics.html' | relative_url }}"{% if page.url == '/Scoring-Metrics.html' %} aria-current="page"{% endif %}>Scoring metrics</a></li>
-      <li><a href="https://github.com/usdigitalresponse/procurement-software-landscape">GitHub</a></li>
-      <li><form class="gov-pick" id="gov-pick" hidden><label for="government-picker">Government</label> <select id="government-picker"><option value="">Choose one</option><!-- government options --></select> <button type="submit">Go</button></form></li>
-    </ul>
-  </nav>
+  <!-- scripts/government-pages.js copies the header in from index.html here, when the
+       site is built. -->
+  <!-- site header -->
 </header>
 
 <main id="main">

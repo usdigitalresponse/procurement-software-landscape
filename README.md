@@ -15,7 +15,9 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | [`Procurement-Software-Landscape.yaml`](./Procurement-Software-Landscape.yaml) | The data: one record per government, with links and answers to each metric. The points are worked out from the answers. |
 | [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `data.json`, which the build writes, or, in a local preview where there's no `data.json`, `Procurement-Software-Landscape.yaml` itself. |
 | [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
-| `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md`. |
+| `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md` and `404.html`. |
+| `404.html` | The "page not found" page, shown for any address that has no page. |
+| `_config.yml` | Jekyll settings: leaves the scripts, tests, and other repository files out of the published site. |
 | `_government.html` | The template for each government's page, such as `tx/`. Not published itself. See [Government pages](#government-pages). |
 | `assets/js/scoring.js` | The scoring rules, which turn a record's answers into points. The landscape page and the scripts both use it. |
 | `assets/js/metrics.js` | The list of metrics: each one's answer field, points field, maximum points, label, and heading in `Scoring-Metrics.md`. The landscape page and the scripts both use it. See [Points](#points). |
@@ -32,7 +34,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/check-links.js` | Checks that every link in the data file works. See [Link check](#link-check). |
 | `scripts/sample-postings.js` | Lists the sample postings that have closed or close soon. See [Sample posting reminders](#sample-posting-reminders). |
 | `scripts/export-data.js` | Writes `data.json` and `data.csv` when the site is built. See [Using the data](#using-the-data). |
-| `scripts/government-pages.js` | Writes each government's page, and fills in the government picker, when the site is built. See [Government pages](#government-pages). |
+| `scripts/government-pages.js` | Writes each government's page, and copies the site header and government picker into every page, when the site is built. See [Government pages](#government-pages). |
 | `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
 | `scripts/version-assets.js` | Adds the commit to the pages' script and stylesheet URLs when the site is built, such as `assets/js/page.js?v=1a2b3c4`, so browsers never mix a new page with a cached old script or stylesheet. See [Asset versions](#asset-versions). |
 | `tests/` | Tests for the scoring rules, the scripts, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
@@ -105,7 +107,7 @@ Each government has its own page, named by its `Abbreviation` in lowercase, such
 
 The pages aren't stored in this repository. When the site is built, `scripts/government-pages.js` reads `data.json` and writes `<code>/index.html` for each government from the template `_government.html`. Jekyll leaves out files whose names start with `_`, so the template isn't published itself. The page loads the same scripts as the landscape, and `assets/js/page.js` shows only that government's details.
 
-The script also fills in the government picker in every page's header, where `index.html` and `_layouts/default.html` have `<!-- government options -->`. Choosing a government and pressing Go opens its page. The picker is hidden in a local preview, where there are no government pages.
+The site header is written once, in `index.html`. The script copies it to the other pages, where `_layouts/default.html` and `_government.html` have `<!-- site header -->`, changing its links to start with the site's path so they work from any address, and fills in the government picker where the header has `<!-- government options -->`. To change the header, edit it in `index.html`. Choosing a government and pressing Go opens its page. The picker is hidden in a local preview, where there are no government pages.
 
 ### The map
 
