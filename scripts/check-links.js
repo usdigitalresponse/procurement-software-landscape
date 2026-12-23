@@ -133,9 +133,10 @@ function isBotBlock(res) {
 
 // Loads a page, following redirects and keeping any cookies they set, as a browser
 // does. Some sites redirect in a loop to a client that doesn't send cookies back.
-// Returns null if the link works, or { problem, blocked, signIn }. signIn marks a link
-// that works but redirects to a sign-in page; it only counts for SIGN_IN_FIELDS.
-async function checkOnce(url) {
+// Returns { ok, finalUrl, problem, blocked, signIn }: ok is true if the page loaded,
+// finalUrl is where the redirects ended, if they got that far, and signIn marks a page
+// that loaded but is a sign-in page the link redirected to.
+async function inspect(url) {
   const start = url;
   const cookies = new Map();
   try {
@@ -157,15 +158,32 @@ async function checkOnce(url) {
         url = new URL(location, url).href;
         continue;
       }
-      if (res.ok) return isSignInRedirect(start, url) ? { problem: signInProblem(url), signIn: true } : null;
-      return { problem: `HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}`, blocked: isBotBlock(res) };
+      if (res.ok) return isSignInRedirect(start, url) ? { ok: true, finalUrl: url, problem: signInProblem(url), signIn: true } : { ok: true, finalUrl: url };
+      return { ok: false, finalUrl: url, problem: `HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}`, blocked: isBotBlock(res) };
     }
-    return { problem: `more than ${MAX_REDIRECTS} redirects` };
+    return { ok: false, finalUrl: url, problem: `more than ${MAX_REDIRECTS} redirects` };
   } catch (e) {
-    if (e.name === "TimeoutError") return { problem: `no response in ${TIMEOUT_MS / 1000} seconds` };
+    if (e.name === "TimeoutError") return { ok: false, finalUrl: url, problem: `no response in ${TIMEOUT_MS / 1000} seconds` };
     const code = e.cause?.code;
-    return { problem: ERROR_NAMES[code] || (code ? `${code}: ${e.cause.message}` : e.cause?.message || e.message) };
+    return { ok: false, finalUrl: url, problem: ERROR_NAMES[code] || (code ? `${code}: ${e.cause.message}` : e.cause?.message || e.message) };
   }
+}
+
+// null if the link works, or { problem, blocked, signIn }. signIn only counts for
+// SIGN_IN_FIELDS.
+async function checkOnce(url) {
+  const r = await inspect(url);
+  if (r.ok && !r.signIn) return null;
+  return r.signIn ? { problem: r.problem, signIn: true } : { problem: r.problem, blocked: r.blocked };
+}
+
+// Like inspect, but tries a page that didn't load, or loaded a sign-in page, a second
+// time before giving that result, since sites have brief outages.
+async function inspectTwice(url) {
+  const first = await inspect(url);
+  if (first.ok && !first.signIn) return first;
+  await sleep(RETRY_DELAY_MS);
+  return await inspect(url);
 }
 
 // Check twice before calling a link broken, since sites have brief outages.
@@ -386,4 +404,4 @@ if (require.main === module) {
     console.error(e);
   });
 }
-module.exports = { isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, github, tooManyBroken, SIGN_IN_FIELDS };
+module.exports = { inspectTwice, isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, github, tooManyBroken, SIGN_IN_FIELDS };

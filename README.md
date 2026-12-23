@@ -37,6 +37,7 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/render.js` | The HTML that `scripts/build-pages.js` writes: the landscape's map, summary figures, filters and list of sites, and each government's details. See [The pages](#the-pages). |
 | `scripts/preview.js` | Builds the site into `_preview/` and serves it on your computer. See [Previewing locally](#previewing-locally). |
 | `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
+| `scripts/link-history.js` | Keeps a record of all of each government's links over time, with the system each was for, and checks each replaced link weekly for three years to record what happened to it. See [Link history](#link-history). |
 | `scripts/version-assets.js` | Adds the commit to the pages' script and stylesheet URLs when the site is built, such as `assets/js/filters.js?v=1a2b3c4`, so browsers never mix a new page with a cached old script or stylesheet. See [Asset versions](#asset-versions). |
 | `tests/` | Tests for the scoring rules, the scripts, the pages' HTML, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
 | `eslint.config.js` | ESLint's settings for the "lint" check. It imports nothing, so ESLint runs with `npx` and the repository needs no installed packages. See [Automatic checks](#automatic-checks). |
@@ -152,6 +153,7 @@ The scores are stored on the repository's `lighthouse-scores` branch, not on `ma
 - `scores.json`, the stored scores, which every build reads. Its commit history is the history of every page's scores.
 - `history/<date>.json`, a copy of that day's published `data.json` (UTC), so the scores, points, and ranks can be compared over time. See [Score history](#score-history).
 - `history/sample-postings.json`, each government's sample posting links over time. See [Sample posting history](#sample-posting-history).
+- `history/links.json`, all of each government's links over time, and what happened to each after it was replaced. See [Link history](#link-history).
 
 Only the workflow should change the `lighthouse-scores` branch. Don't merge it into `main`, or `main` into it. If the branch is deleted, the next build rescans every page from scratch and starts the branch again, without its history. GitHub turns off the Monday schedule after 60 days with no activity in the repository. To rescan or rebuild without pushing a change, run the "Build and publish site" workflow from the repository's Actions tab.
 
@@ -198,7 +200,7 @@ To see the list yourself, run `node scripts/sample-postings.js` from the reposit
 Whenever a change that affects the data, the pages, the scripts, or the checks is pushed to `main` or opened as a pull request, the "Check data" workflow runs four checks:
 
 - **check:** runs `scripts/check-data.js` on the data file, described below.
-- **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores, checks, and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the HTML the build writes for the landscape and the government pages, the landscape page's filters, sorting, map colors and page address, the link check's handling of sign-in pages and issues, and the list of sample postings due for replacing. They don't need a network connection.
+- **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores, checks, and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the HTML the build writes for the landscape and the government pages, the landscape page's filters, sorting, map colors and page address, the link check's handling of sign-in pages and issues, the list of sample postings due for replacing, and the link history. They don't need a network connection.
 - **lint:** checks the JavaScript in `assets/js`, `scripts`, and `tests` with [ESLint](https://eslint.org/)'s recommended rules, which catch mistakes such as misspelled or unused variables and unreachable code. The settings are in `eslint.config.js`, and the ESLint version is `ESLINT_VERSION` in `check-data.yml`.
 - **build:** runs the same steps as the site build, with the latest stored Lighthouse scores but without scanning or publishing, so a change that would stop the site from being published fails on its pull request instead of after it's merged. It also checks that the built pages load versioned scripts and stylesheets (see [Asset versions](#asset-versions)).
 
@@ -265,6 +267,16 @@ The history starts in December 2026. Earlier scores weren't kept.
 Each time the site is published, `scripts/posting-history.js` updates `history/sample-postings.json` on the `lighthouse-scores` branch. It lists every sample posting link each government has had, oldest first, with the first and last day (UTC) it was published, its `Sample posting closes` date, and its latest Lighthouse scan: when it ran, the page it ended on, and its error, if it failed. A link that comes back after another one starts a new entry, and entries are never removed. Download it from https://raw.githubusercontent.com/usdigitalresponse/procurement-software-landscape/lighthouse-scores/history/sample-postings.json.
 
 The file starts with the links published in December 2026. Earlier links are only in the data file's commit history.
+
+### Link history
+
+`history/links.json` on the `lighthouse-scores` branch records every government's links over time, and what happens to each link after it's replaced. It's for documenting when governments change systems, and how that affects their old links: whether they keep working, redirect to the new system, or break. `scripts/link-history.js` keeps it, and explains the format.
+
+- **Each time the site is published,** the workflow adds the published links. For each government, it lists every `Public site URL`, `Notices list URL` and `Sample posting URL` the government has had, oldest first. Each link has the first and last day (UTC) it was published, and the system name, type and vendor on the last day. A system change shows as a new link with a different system.
+- **Each week, after the link check,** the workflow checks every replaced link that isn't published anywhere now, for three years after it was replaced. It records whether the link still works, where it redirects, whether it now goes to a sign-in page, or why it fails. A new result is added only when it changes, with the first and last day it was seen, so the file shows when an old link started redirecting or broke. First the check tries a few current links. If most of them fail, it assumes it can't reach the internet and records nothing that week.
+- **Nothing is ever removed.** The file grows by a few KB for each replaced link.
+
+The first time the workflow saves it, it builds the file from the dated copies of `data.json` in `history/`, so it starts with the links published on December 3, 2026. Download it from https://raw.githubusercontent.com/usdigitalresponse/procurement-software-landscape/lighthouse-scores/history/links.json.
 
 ## Previewing locally
 

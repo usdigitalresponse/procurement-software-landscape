@@ -140,7 +140,8 @@ jobs:
   # hand. Broken links never fail the run or hold up publishing; instead the job opens
   # (or updates) a GitHub issue labeled "broken links", and closes it once they work.
   # It also keeps a "sample postings" issue listing sample postings that have closed or
-  # close within two weeks, so they can be replaced in time.
+  # close within two weeks, so they can be replaced in time, and checks links that have
+  # been replaced, for the link history (see save-link-checks).
   links:
     name: Check links
     # After saving the scores, so it uses the ones from this run's scans. It runs even
@@ -174,6 +175,59 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sample-postings.js
+      # Links that have been replaced, from history/links.json on the lighthouse-scores
+      # branch, so the history shows what happens to old links, such as after a system
+      # change. See scripts/link-history.js.
+      - name: Check links that have been replaced
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/link-checks"
+          if git fetch --quiet --depth=1 origin lighthouse-scores 2>/dev/null && git cat-file -e FETCH_HEAD:history/links.json 2>/dev/null; then
+            git show FETCH_HEAD:history/links.json > "$RUNNER_TEMP/links.json"
+          fi
+          node scripts/link-history.js check "$RUNNER_TEMP/links.json" "$RUNNER_TEMP/link-checks/results.json"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: replaced-link-checks
+          path: ${{ runner.temp }}/link-checks/
+          retention-days: 7
+
+  # Adds the week's checks of replaced links to history/links.json on the
+  # lighthouse-scores branch. Like save-scores, it can write to the repository, and only
+  # writes to that branch.
+  save-link-checks:
+    name: Save replaced link checks
+    needs: links
+    if: ${{ !cancelled() && needs.links.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: replaced-link-checks
+          path: ${{ runner.temp }}/link-checks
+      - name: Add the checks to history/links.json on the lighthouse-scores branch
+        run: |
+          # The branch has none of main's files, so keep a copy of the script.
+          cp scripts/link-history.js "$RUNNER_TEMP/link-history.js"
+          if ! git fetch --quiet --depth=1 origin lighthouse-scores 2>/dev/null; then
+            echo "There's no lighthouse-scores branch yet."
+            exit 0
+          fi
+          git switch --quiet -c lighthouse-scores FETCH_HEAD
+          node "$RUNNER_TEMP/link-history.js" merge history/links.json "$RUNNER_TEMP/link-checks/results.json"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Save replaced link checks from run ${{ github.run_id }}"
+          git push --quiet origin lighthouse-scores
+          echo "Saved the replaced link checks to the lighthouse-scores branch."
 
   deploy:
     name: Publish to GitHub Pages
@@ -197,9 +251,10 @@ jobs:
   # the next run can use them, along with a copy of the published data.json as
   # history/<date>.json (UTC), so the scores can be compared over time, and updates
   # history/sample-postings.json, each government's sample posting links over time
-  # (see scripts/posting-history.js). It's the only job
-  # that can write to the repository, and it only writes to that branch. Pushes made
-  # with the workflow's token don't start other workflow runs.
+  # (see scripts/posting-history.js), and history/links.json, all of each government's
+  # links over time (see scripts/link-history.js). Along with save-link-checks, it's
+  # the only job that can write to the repository, and it only writes to that branch.
+  # Pushes made with the workflow's token don't start other workflow runs.
   save-scores:
     name: Save Lighthouse scores
     needs: deploy
@@ -219,6 +274,7 @@ jobs:
           # The branch has none of main's files, so keep a copy of the script that
           # updates the sample posting history.
           cp scripts/posting-history.js "$RUNNER_TEMP/posting-history.js"
+          cp scripts/link-history.js "$RUNNER_TEMP/link-history.js"
           if git fetch --quiet --depth=1 origin lighthouse-scores 2>/dev/null; then
             git switch --quiet -c lighthouse-scores FETCH_HEAD
           else
@@ -229,6 +285,16 @@ jobs:
           mkdir -p history
           cp "$RUNNER_TEMP/to-save/data.json" "history/$(date -u +%F).json"
           node "$RUNNER_TEMP/posting-history.js" history/sample-postings.json "$RUNNER_TEMP/to-save/data.json" scores.json "$(date -u +%F)"
+          # Every government's links over time (see scripts/link-history.js). The first
+          # time, it's built from every dated copy of data.json, oldest first, including
+          # today's.
+          if [ -f history/links.json ]; then
+            node "$RUNNER_TEMP/link-history.js" record history/links.json "$RUNNER_TEMP/to-save/data.json" "$(date -u +%F)"
+          else
+            for f in history/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].json; do
+              node "$RUNNER_TEMP/link-history.js" record history/links.json "$f" "$(basename "$f" .json)"
+            done
+          fi
           git add -A
           if git diff --cached --quiet; then
             echo "Nothing changed since the last save."
