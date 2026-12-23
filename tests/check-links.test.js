@@ -21,6 +21,17 @@ test("other redirects aren't", () => {
   assert.equal(isSignInRedirect("https://a.gov/bids", "https://a.gov/bids?command=login"), false, "only cmd=login counts");
 });
 
+test("a sign-in word counts only as a whole word in the path", () => {
+  const to = path => isSignInRedirect("https://a.gov/bids/123", `https://a.gov${path}`);
+  for (const path of ["/login", "/Login.aspx", "/UserLogin.aspx", "/USERLogin", "/auth/sign_in", "/sign-in/", "/a/LogOn", "/Account/SignIn?ReturnUrl=%2F"]) {
+    assert.equal(to(path), true, path);
+  }
+  // The letters of "logon" or "login" inside another word.
+  for (const path of ["/catalogonline", "/blogin", "/dialogon/bids", "/technologonomics"]) {
+    assert.equal(to(path), false, path);
+  }
+});
+
 test("a PeopleSoft sign-in page counts, though only its query says so", () => {
   // As when Kansas's notices list is opened without a session.
   const list = "https://a.gov/psc/prd/SUPPLIER/ERP/c/BIDS.GBL?&";
