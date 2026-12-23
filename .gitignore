@@ -7,7 +7,10 @@ scratch.*
 /data.csv
 /lighthouse-checks.json
 
-# Written when the site is built by scripts/government-pages.js: a page for each
+# Written when the site is built by scripts/build-pages.js: a page for each
 # government, such as tx/index.html, and the sitemap.
 /[a-z][a-z]/
 /sitemap.xml
+
+# A local preview of the site, written by scripts/preview.js.
+/_preview/

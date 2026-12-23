@@ -15,3 +15,7 @@ exclude:
   - Gemfile.lock
   - node_modules/
   - vendor/
+  # Used only when the site is built, by the scripts: the map's layout, and the library
+  # that reads the data file. The pages don't load them.
+  - assets/js/map-layout.js
+  - assets/js/js-yaml.min.js

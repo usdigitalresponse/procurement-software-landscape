@@ -43,25 +43,21 @@ test("a broken metric list stops the other checks", () => {
   assert.match(errors[0], /assets\/js\/metrics\.js: G1 needs a "field"/);
 });
 
-test("the landscape page loads the metric list and map layout instead of its own copies", () => {
+test("the landscape page's optional script loads last, after the files it uses", () => {
   const html = read("index.html");
-  for (const src of ["assets/js/scoring.js", "assets/js/export.js", "assets/js/page-logic.js", "assets/js/metrics.js", "assets/js/map-layout.js"]) {
-    assert.ok(html.includes(`<script src="${src}"></script>`), src);
-  }
-  // export.js and page-logic.js use scoring.js, so they have to load after it.
-  for (const src of ["export.js", "page-logic.js"]) {
-    assert.ok(html.indexOf("assets/js/scoring.js") < html.indexOf(`assets/js/${src}`), `scoring.js loads before ${src}`);
-  }
-  // page.js uses all of them, so it loads last. The page has no script of its own, so a
-  // Content-Security-Policy can leave out inline scripts.
   const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map(m => m[0]);
-  assert.equal(scripts.at(-1), '<script src="assets/js/page.js">');
-  assert.ok(scripts.every(s => / src="/.test(s)), "every script is loaded from a file");
+  assert.deepEqual(scripts, ["scoring.js", "metrics.js", "page-logic.js", "export.js", "filters.js"].map(f => `<script src="assets/js/${f}">`),
+    "page-logic.js and export.js use scoring.js, and filters.js uses them all");
   assert.doesNotMatch(html, / on[a-z]+="/, "no inline event handlers");
-  const page = read("assets/js/page.js");
-  for (const text of [html, page]) {
+  for (const text of [html, read("assets/js/filters.js")]) {
     assert.doesNotMatch(text, /const CRITERIA = \[/);
     assert.doesNotMatch(text, /const MAP_HEX = \{/);
+  }
+});
+
+test("the government pages, the scoring metrics page, and the page not found page load no scripts", () => {
+  for (const file of ["_government.html", "_layouts/default.html", "404.html"]) {
+    assert.doesNotMatch(read(file), /<script\b/, file);
   }
 });
 
@@ -80,7 +76,7 @@ test("every page has the same Content-Security-Policy, which allows scripts and 
   assert.deepEqual(directives["style-src"], ["'self'"]);
   assert.deepEqual(directives["base-uri"], ["'none'"]);
   // So the pages have no inline styles for the policy to block.
-  for (const file of ["index.html", "_layouts/default.html", "_government.html", "assets/js/page.js", "assets/js/nav.js"]) {
+  for (const file of ["index.html", "_layouts/default.html", "_government.html", "assets/js/filters.js", "scripts/render.js", "scripts/build-pages.js"]) {
     assert.doesNotMatch(read(file), /<style\b| style="/, `${file} has no inline styles`);
   }
 });

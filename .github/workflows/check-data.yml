@@ -105,30 +105,40 @@ jobs:
         run: node scripts/check-data.js
       - name: Write data.json and data.csv
         run: node scripts/export-data.js https://usdigitalresponse.github.io/procurement-software-landscape/
-      # A page for each government, such as tx/, and the government picker in each
-      # page's header. After data.json is written, which it reads.
-      - name: Write the government pages
-        run: node scripts/government-pages.js
+      # The landscape page's HTML, a page for each government, such as tx/, the sitemap,
+      # and the government menu in each page's header. After data.json and
+      # lighthouse-checks.json are written, which it reads.
+      - name: Write the pages
+        run: node scripts/build-pages.js
       - name: Add the version to the pages' script and stylesheet URLs
         run: node scripts/version-assets.js "${GITHUB_SHA::7}"
       - uses: actions/jekyll-build-pages@v1
-      - name: Check the built pages load versioned scripts and stylesheets
+      - name: Check the built pages
         run: |
           v="?v=${GITHUB_SHA::7}"
-          grep -qF "assets/js/page.js$v\"" _site/index.html
+          site="/procurement-software-landscape/"
+          grep -qF "assets/js/filters.js$v\"" _site/index.html
           grep -qF "assets/css/landscape.css$v\"" _site/index.html
           grep -qF "assets/css/scoring-metrics.css$v\"" _site/Scoring-Metrics.html
-          grep -qF "assets/js/page.js$v\"" _site/tx/index.html
-          grep -qF "<option value=\"tx\">Texas</option>" _site/index.html
-          grep -qF "<option value=\"tx\">Texas</option>" _site/Scoring-Metrics.html
-          grep -qF "<option value=\"tx\" selected>Texas</option>" _site/tx/index.html
-          grep -qF "<option value=\"tx\">Texas</option>" _site/404.html
+          grep -qF "assets/css/landscape.css$v\"" _site/tx/index.html
+          # The landscape and the government pages are written as HTML.
+          if grep -qF "<!-- build: " _site/index.html; then echo "index.html has a part the build didn't write."; exit 1; fi
+          grep -qF "<a class=\"state-link\" href=\"tx/\">Texas</a>" _site/index.html
+          grep -qF "<div class=\"map-view\" id=\"map-view-total\">" _site/index.html
+          grep -qF "Report a correction for Texas" _site/tx/index.html
+          grep -qF "<div class=\"government-detail\">" _site/tx/index.html
+          if grep -q "<script" _site/tx/index.html _site/Scoring-Metrics.html _site/404.html; then echo "A page other than the landscape loads a script."; exit 1; fi
+          # Every page has the header and the government menu.
+          grep -qF "<a href=\"tx/\">Texas</a>" _site/index.html
+          grep -qF "<a href=\"${site}tx/\">Texas</a>" _site/Scoring-Metrics.html
+          grep -qF "<a href=\"${site}tx/\" aria-current=\"page\">Texas</a>" _site/tx/index.html
+          grep -qF "<a href=\"${site}tx/\">Texas</a>" _site/404.html
           grep -q "href=\"/[^\"]*assets/css/scoring-metrics.css" _site/404.html
           grep -qF "aria-current=\"page\">Scoring metrics</a>" _site/Scoring-Metrics.html
-          if grep -q "aria-current" _site/tx/index.html _site/404.html; then echo "A government page or the 404 page marks a header link as the current page."; exit 1; fi
+          if grep -qE "aria-current=\"page\">(Landscape|Scoring metrics)</a>" _site/tx/index.html _site/404.html; then echo "A government page or the 404 page marks a header link as the current page."; exit 1; fi
           if grep -qF "<!-- site header -->" _site/Scoring-Metrics.html _site/tx/index.html _site/404.html; then echo "A page is missing its header."; exit 1; fi
-          for f in scripts tests eslint.config.js; do if [ -e "_site/$f" ]; then echo "_site/$f should be left out of the site; see _config.yml."; exit 1; fi; done
+          for f in scripts tests eslint.config.js assets/js/map-layout.js assets/js/js-yaml.min.js; do if [ -e "_site/$f" ]; then echo "_site/$f should be left out of the site; see _config.yml."; exit 1; fi; done
           grep -qF "<loc>https://usdigitalresponse.github.io/procurement-software-landscape/tx/</loc>" _site/sitemap.xml
           grep -q "<link rel=\"canonical\" href=\"https\?://[^\"]*/Scoring-Metrics.html\">" _site/Scoring-Metrics.html
           if grep -q "rel=\"canonical\"" _site/404.html; then echo "The page not found page shouldn't name a canonical address."; exit 1; fi
-          echo "The built pages' script and stylesheet URLs end in $v, every page has the header and picker, there's a page not found page and a sitemap, and the repository's tooling is left out."
+          echo "The pages are written as HTML, with versioned scripts and stylesheets ($v), every page has the header and government menu, there's a page not found page and a sitemap, and the repository's tooling is left out."

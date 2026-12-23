@@ -1,7 +1,7 @@
-// The landscape page's logic that doesn't touch the page itself: turning a record into a
-// row, filtering and sorting, the summary figures, the map's colors, and the filters
-// saved in the page address. assets/js/page.js calls these, and tests/page-logic.test.js
-// tests them, since the page's own code can't run outside a browser.
+// The landscape's logic that doesn't write HTML: turning a record into a row, filtering
+// and sorting, the summary figures, the map's colors, and the filters saved in the page
+// address. scripts/render.js uses it when the site is built, the landscape page's optional
+// script (assets/js/filters.js) uses it in the browser, and tests/page-logic.test.js tests it.
 //
 // In the browser this file defines window.pageLogic, and needs assets/js/scoring.js
 // loaded first. In Node.js, require() it.
@@ -111,7 +111,7 @@
     p: "P1", q: "P2", r: "P3", s: "P4", t: "P5", u: "P6", v: "P7", w: "P8" };
 
   // The page address's hash for the page's state, such as
-  // "#vendor=Ivalua&metrics=P1,-P8&map=P1&state=Alabama", or "" when nothing is set.
+  // "#vendor=Ivalua&metrics=P1,-P8&map=P1&state=AL", or "" when nothing is set.
   // state has the filters (as for matches, but each metric as { key, yes }), map (the
   // key of the map's chosen metric; the total is the default, so it's left out), and
   // open (the governments whose details are open; saved only when there's one).
@@ -130,7 +130,8 @@
 
   // The page's state from a hash made by encodeHash, or by older versions of the page.
   // Metrics and a map choice that aren't in criteria are left out; the map falls back
-  // to the total. state is the government whose details to open, or null.
+  // to the total. state is the government whose details to open, as written in the
+  // hash, such as "AL" or, from earlier versions of the page, "Alabama", or null.
   function decodeHash(hash, criteria) {
     const p = new URLSearchParams(String(hash || "").replace(/^#/, ""));
     const keys = new Set(criteria.map(c => c.key));
@@ -153,12 +154,6 @@
   // "Answers checked" date, 'YYYY-MM-DD' or "".
   function answersOld(checked, now = new Date()) {
     return /^\d{4}-\d{2}-\d{2}$/.test(String(checked || "")) && now - new Date(checked + "T00:00:00Z") > 365 * DAY;
-  }
-
-  // True if a sample posting's closing date, 'YYYY-MM-DD' or "", has passed. A posting
-  // closes during its last day, so it counts as closed from the day after.
-  function postingClosed(closes, now = new Date()) {
-    return /^\d{4}-\d{2}-\d{2}$/.test(String(closes || "")) && now - new Date(closes + "T00:00:00Z") > DAY;
   }
 
   // Each Lighthouse-scored page of a record: its label and its URL field.
@@ -208,7 +203,7 @@
     }, []);
   }
 
-  Object.assign(pageLogic, { normalize, fromExport, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, postingClosed, lighthouseChecks, noteParts });
+  Object.assign(pageLogic, { normalize, fromExport, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, lighthouseChecks, noteParts });
 })(
   typeof module !== "undefined" && module.exports ? module.exports : (window.pageLogic = {}),
   typeof module !== "undefined" && module.exports ? require("./scoring.js") : window.scoring,

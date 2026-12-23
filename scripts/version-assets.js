@@ -1,9 +1,9 @@
 // Adds a version to the scripts and stylesheets the published pages load, such as
-// assets/js/page.js?v=1a2b3c4, so each deploy's pages load that deploy's files.
+// assets/js/filters.js?v=1a2b3c4, so each deploy's pages load that deploy's files.
 //
 // GitHub Pages lets browsers keep every file for 10 minutes. Without a version, a
 // visitor who loaded the site just before a deploy can get the new index.html with the
-// old, cached page.js or stylesheet, which may not work with it (or may be blocked by
+// old, cached script or stylesheet, which may not work with it (or may be blocked by
 // its Content-Security-Policy). With the version in the URL, a new deploy's pages ask
 // for new URLs, which the browser hasn't cached.
 //
@@ -28,7 +28,7 @@ const path = require("path");
 
 const FILES = ["index.html", "_layouts/default.html"];
 
-// The government pages, such as tx/index.html, which scripts/government-pages.js writes
+// The government pages, such as tx/index.html, which scripts/build-pages.js writes
 // before this runs: every two-letter folder with an index.html.
 const governmentPages = root => fs.readdirSync(root)
   .filter(d => /^[a-z]{2}$/.test(d) && fs.existsSync(path.join(root, d, "index.html")))

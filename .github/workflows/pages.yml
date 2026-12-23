@@ -113,10 +113,11 @@ jobs:
       # After the Lighthouse scores and dates are written, so the files match the site.
       - name: Write data.json and data.csv
         run: node scripts/export-data.js "${{ steps.pages.outputs.base_url }}/"
-      # A page for each government, such as tx/, and the government picker in each
-      # page's header. After data.json is written, which it reads.
-      - name: Write the government pages
-        run: node scripts/government-pages.js
+      # The landscape page's HTML, a page for each government, such as tx/, the sitemap,
+      # and the government menu in each page's header. After data.json and
+      # lighthouse-checks.json are written, which it reads.
+      - name: Write the pages
+        run: node scripts/build-pages.js
       # So each deploy's pages load that deploy's scripts and stylesheets, never copies
       # a browser cached from the last deploy. Only this build's copy of the pages changes.
       - name: Add the version to the pages' script and stylesheet URLs

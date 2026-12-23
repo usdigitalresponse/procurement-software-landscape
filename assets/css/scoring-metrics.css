@@ -27,6 +27,20 @@ a:hover { color: var(--accent-dark); }
 .site-nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: .1rem; }
 .site-nav a:hover { color: var(--button); }
 .site-nav a[aria-current="page"] { font-weight: 700; border-bottom-color: var(--button); }
+/* The government menu in the header: a list of links to each government's page, which
+   opens and closes with no script. scripts/build-pages.js fills it in. Keep in step with
+   assets/css/landscape.css. */
+.gov-pick { position: relative; }
+.gov-pick summary { cursor: pointer; list-style: none; color: var(--ink); border-bottom: 2px solid transparent; padding-bottom: .1rem; }
+.gov-pick summary::-webkit-details-marker { display: none; }
+.gov-pick summary::after { content: " \25BE"; color: var(--muted); }
+.gov-pick summary:hover { color: var(--button); }
+.gov-pick:has([aria-current="page"]) summary { font-weight: 700; border-bottom-color: var(--button); }
+.gov-list { position: absolute; z-index: 10; top: calc(100% + .5rem); left: 0; width: 16rem; max-height: 60vh; overflow-y: auto; margin: 0; padding: .4rem 0; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: .375rem; box-shadow: 0 4px 12px rgba(0,0,0,.15); font-weight: 400; }
+@media (min-width: 700px) { .gov-list { left: auto; right: 0; } }
+.site-nav .gov-list a { display: block; padding: .25rem 1rem; border-bottom: 0; }
+.site-nav .gov-list a:hover { background: #f0f7fd; }
+.site-nav .gov-list a[aria-current="page"] { font-weight: 700; color: var(--button); }
 main { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1rem; }
 main h1 { font-family: var(--heading); font-weight: 600; font-size: 2rem; line-height: 1.25; color: var(--accent-dark); margin: 0 0 1rem; }
 main h2 { font-family: var(--heading); font-weight: 600; font-size: 1.3rem; color: var(--accent-dark); margin: 2.25rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -45,11 +59,3 @@ footer a { color: #fff; }
 footer a:hover { color: var(--sky); }
 footer :focus-visible { outline-color: #fff; }
 
-/* The government picker in the header, filled in by scripts/government-pages.js and shown
-   by assets/js/nav.js. Keep in step with assets/css/landscape.css. */
-.gov-pick { display: flex; align-items: center; gap: .4rem; margin: 0; font-weight: 400; }
-.gov-pick[hidden] { display: none; }
-.gov-pick label { font-size: .875rem; color: var(--muted); }
-.gov-pick select, .gov-pick button { font: inherit; font-size: .875rem; padding: .2rem .45rem; border: 1px solid var(--line); border-radius: .25rem; background: #fff; color: var(--ink); }
-.gov-pick select { max-width: 13rem; }
-.gov-pick button { background: var(--button); border-color: var(--button); color: #fff; font-weight: 600; cursor: pointer; }
