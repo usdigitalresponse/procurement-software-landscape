@@ -13,7 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 const yaml = require("../assets/js/js-yaml.min.js");
-const { github } = require("./check-links.js");
+const { syncIssues, mdEscape, dataFileLink } = require("./issues.js");
 
 const DATA_FILE = path.join(__dirname, "..", "Procurement-Software-Landscape.yaml");
 // How far ahead to list sample postings: two weeks, so there's time to replace them.
@@ -23,7 +23,6 @@ const TITLE = "Sample postings to replace";
 const MARKER = "<!-- sample-postings -->";
 const DAY_MS = 86400000;
 
-const mdEscape = s => String(s).replace(/\|/g, "\\|");
 const isoDay = d => d.toISOString().slice(0, 10);
 
 // The sample postings that closed before today, or close within DAYS_AHEAD days, soonest
@@ -46,12 +45,9 @@ const table = list => [
 ].join("\n");
 
 function issueBody(list, today = new Date()) {
-  const dataLink = process.env.GITHUB_REPOSITORY
-    ? `[the data file](https://github.com/${process.env.GITHUB_REPOSITORY}/blob/main/Procurement-Software-Landscape.yaml)`
-    : "the data file";
   return [
     MARKER,
-    `As of ${isoDay(today)}, ${list.length === 1 ? "this sample posting has" : `these ${list.length} sample postings have`} closed or ${list.length === 1 ? "closes" : "close"} within ${DAYS_AHEAD} days, according to "Sample posting closes" in ${dataLink}.`,
+    `As of ${isoDay(today)}, ${list.length === 1 ? "this sample posting has" : `these ${list.length} sample postings have`} closed or ${list.length === 1 ? "closes" : "close"} within ${DAYS_AHEAD} days, according to "Sample posting closes" in ${dataFileLink()}.`,
     "",
     table(list),
     "",
@@ -61,38 +57,25 @@ function issueBody(list, today = new Date()) {
   ].join("\n");
 }
 
-// Keep one open issue in step with the list. People watching the repository are
-// notified when it's opened, when more sample postings come due, and when it's closed.
+// Keep one open issue in step with the list (see scripts/issues.js), or close it once
+// the list is empty.
 async function updateIssue(list, today = new Date()) {
-  const open = await github("GET", `/issues?state=open&labels=${encodeURIComponent(LABEL)}&per_page=100`);
-  const issue = open.find(i => !i.pull_request && (i.body || "").includes(MARKER));
-
-  if (!list.length) {
-    if (issue) {
-      await github("POST", `/issues/${issue.number}/comments`, { body: "No sample postings are due for replacing now." });
-      await github("PATCH", `/issues/${issue.number}`, { state: "closed", state_reason: "completed" });
-      console.log(`Closed issue #${issue.number}.`);
-    }
-    return;
-  }
-
-  const body = issueBody(list, today);
-  if (!issue) {
-    // Make sure the label exists. GitHub answers 422 if it already does.
-    await github("POST", "/labels", { name: LABEL, color: "fbca04", description: "Sample postings that have closed or close soon" })
-      .catch(e => { if (!/HTTP 422/.test(e.message)) throw e; });
-    const created = await github("POST", "/issues", { title: TITLE, body, labels: [LABEL] });
-    console.log(`Opened issue #${created.number}.`);
-    return;
-  }
-  const added = list.filter(p => !(issue.body || "").includes(`<${p.url}>`));
-  await github("PATCH", `/issues/${issue.number}`, { body });
-  if (added.length) {
-    await github("POST", `/issues/${issue.number}/comments`, {
-      body: `${added.length === 1 ? "Another sample posting is" : `${added.length} more sample postings are`} due for replacing: ${added.map(p => `${p.government} (${p.closes})`).join(", ")}.`,
-    });
-  }
-  console.log(`Updated issue #${issue.number}${added.length ? `, noting ${added.length} more` : ""}.`);
+  const items = new Map(list.length ? [[MARKER, {
+    title: TITLE,
+    body: issueBody(list, today),
+    added: oldBody => {
+      const added = list.filter(p => !oldBody.includes(`<${p.url}>`));
+      return added.length
+        ? `${added.length === 1 ? "Another sample posting is" : `${added.length} more sample postings are`} due for replacing: ${added.map(p => `${p.government} (${p.closes})`).join(", ")}.`
+        : null;
+    },
+  }]] : []);
+  await syncIssues({
+    label: { name: LABEL, color: "fbca04", description: "Sample postings that have closed or close soon" },
+    keyOf: body => (body.includes(MARKER) ? MARKER : null),
+    items,
+    closing: () => "No sample postings are due for replacing now.",
+  });
 }
 
 async function main() {
