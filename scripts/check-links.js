@@ -31,6 +31,7 @@ const fs = require("fs");
 const path = require("path");
 const yaml = require("../assets/js/js-yaml.min.js");
 const { noteParts } = require("../assets/js/page-logic.js");
+const { syncIssues, mdEscape, dataFileLink } = require("./issues.js");
 
 const DATA_FILE = path.join(__dirname, "..", "Procurement-Software-Landscape.yaml");
 const URL_FIELDS = ["Public site URL", "Notices list URL", "Sample posting URL"];
@@ -61,10 +62,6 @@ const ERROR_NAMES = {
 };
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const DATA_LINK = process.env.GITHUB_REPOSITORY
-  ? `[the data file](https://github.com/${process.env.GITHUB_REPOSITORY}/blob/main/Procurement-Software-Landscape.yaml)`
-  : "the data file";
-const mdEscape = s => String(s).replace(/\|/g, "\\|");
 
 // Every link in the data file, with where it appears: the three link fields, and any
 // link written in a note.
@@ -220,7 +217,7 @@ const MARKER_RE = /<!-- broken-links: (.+?) -->/;
 function issueBody(government, list) {
   return [
     marker(government),
-    `${list.length === 1 ? "This link" : `These ${list.length} links`} for ${government} in ${DATA_LINK} didn't work when they were last checked, on ${new Date().toUTCString()}.`,
+    `${list.length === 1 ? "This link" : `These ${list.length} links`} for ${government} in ${dataFileLink()} didn't work when they were last checked, on ${new Date().toUTCString()}.`,
     "",
     table(list),
     "",
@@ -231,72 +228,31 @@ function issueBody(government, list) {
   ].join("\n");
 }
 
-async function github(method, endpoint, body) {
-  const res = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}${endpoint}`, {
-    method,
-    headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-    body: body && JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(`GitHub API ${method} ${endpoint}: HTTP ${res.status} ${await res.text()}`);
-  return res.status === 204 ? null : res.json();
-}
-
-// Keep one open issue per government in step with its broken links. People watching
-// the repository are notified when an issue is opened, when more of that government's
-// links break, and when the issue is closed.
+// Keep one open issue per government in step with its broken links (see
+// scripts/issues.js).
 async function updateIssues(broken) {
-  const open = [];
-  for (let page = 1; ; page++) {
-    const batch = await github("GET", `/issues?state=open&labels=${encodeURIComponent(LABEL)}&per_page=100&page=${page}`);
-    open.push(...batch.filter(i => !i.pull_request));
-    if (batch.length < 100) break;
-  }
-  const issues = new Map();
-  for (const issue of open) {
-    const m = (issue.body || "").match(MARKER_RE);
-    if (m) issues.set(m[1], issue);
-  }
   const byGovernment = new Map();
   for (const b of broken) {
     if (!byGovernment.has(b.government)) byGovernment.set(b.government, []);
     byGovernment.get(b.government).push(b);
   }
-
-  for (const [government, issue] of issues) {
-    if (byGovernment.has(government)) continue;
-    await github("POST", `/issues/${issue.number}/comments`, { body: `None of the links for ${government} are broken now.` });
-    await github("PATCH", `/issues/${issue.number}`, { state: "closed", state_reason: "completed" });
-    console.log(`Closed issue #${issue.number} (${government}).`);
-  }
-
-  if ([...byGovernment.keys()].some(g => !issues.has(g))) {
-    // Make sure the label exists. GitHub answers 422 if it already does.
-    await github("POST", "/labels", { name: LABEL, color: "d93f0b", description: "Links in the data file that stopped working" })
-      .catch(e => { if (!/HTTP 422/.test(e.message)) throw e; });
-  }
-
-  for (const [government, list] of byGovernment) {
-    const body = issueBody(government, list);
-    const issue = issues.get(government);
-    if (!issue) {
-      const created = await github("POST", "/issues", { title: `Broken links: ${government}`, body, labels: [LABEL] });
-      console.log(`Opened issue #${created.number} (${government}).`);
-      continue;
-    }
-    const added = list.filter(b => !(issue.body || "").includes(`<${b.url}>`));
-    await github("PATCH", `/issues/${issue.number}`, { body });
-    if (added.length) {
+  const items = new Map([...byGovernment].map(([government, list]) => [government, {
+    title: `Broken links: ${government}`,
+    body: issueBody(government, list),
+    added: oldBody => {
+      const added = list.filter(b => !oldBody.includes(`<${b.url}>`));
+      if (!added.length) return null;
       const lines = added.map(b => `- ${b.field}: <${b.url}> (${b.problem})`).join("\n");
-      await github("POST", `/issues/${issue.number}/comments`, {
-        body: `${added.length === 1 ? "Another link has" : `${added.length} more links have`} stopped working:\n\n${lines}`,
-      });
-    }
-    console.log(`Updated issue #${issue.number} (${government})${added.length ? `, noting ${added.length} newly broken links` : ""}.`);
-  }
+      return `${added.length === 1 ? "Another link has" : `${added.length} more links have`} stopped working:\n\n${lines}`;
+    },
+  }]));
+  await syncIssues({
+    label: { name: LABEL, color: "d93f0b", description: "Links in the data file that stopped working" },
+    keyOf: body => body.match(MARKER_RE)?.[1] ?? null,
+    items,
+    closing: government => `None of the links for ${government} are broken now.`,
+    describe: government => ` (${government})`,
+  });
 }
 
 // Some sites only send visitors to sign-in after a script runs, which a plain request
@@ -404,4 +360,4 @@ if (require.main === module) {
     console.error(e);
   });
 }
-module.exports = { inspectTwice, isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, github, tooManyBroken, SIGN_IN_FIELDS };
+module.exports = { inspectTwice, isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, tooManyBroken, SIGN_IN_FIELDS };
