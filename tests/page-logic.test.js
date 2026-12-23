@@ -98,15 +98,15 @@ test("the map colors Lighthouse scores by Lighthouse's bands, and yes-or-no answ
 });
 
 test("the page address saves the filters, map, and one open government", () => {
-  const state = { q: "new york", types: ["ERP"], vendors: ["Oracle", "Bonfire"], metrics: [{ key: "P1", yes: true }, { key: "P8", yes: false }], map: "P1", open: ["Alabama"] };
+  const state = { q: "new york", types: ["ERP"], vendors: ["Oracle", "Bonfire"], metrics: [{ key: "P1", yes: true }, { key: "P8", yes: false }], map: "P1", open: ["AL"] };
   const hash = page.encodeHash(state);
-  assert.equal(hash, "#q=new+york&type=ERP&vendor=Oracle&vendor=Bonfire&metrics=P1%2C-P8&map=P1&state=Alabama");
-  assert.deepEqual(page.decodeHash(hash, criteria), { q: "new york", types: ["ERP"], vendors: ["Oracle", "Bonfire"], metrics: state.metrics, map: "P1", state: "Alabama" });
+  assert.equal(hash, "#q=new+york&type=ERP&vendor=Oracle&vendor=Bonfire&metrics=P1%2C-P8&map=P1&state=AL");
+  assert.deepEqual(page.decodeHash(hash, criteria), { q: "new york", types: ["ERP"], vendors: ["Oracle", "Bonfire"], metrics: state.metrics, map: "P1", state: "AL" });
 });
 
 test("the page address leaves out the defaults", () => {
   assert.equal(page.encodeHash({}), "");
-  assert.equal(page.encodeHash({ map: "total", open: ["Alabama", "Alaska"] }), "", "the total map and several open governments aren't saved");
+  assert.equal(page.encodeHash({ map: "total", open: ["AL", "AK"] }), "", "the total map and several open governments aren't saved");
   assert.deepEqual(page.decodeHash("", criteria), { q: "", types: [], vendors: [], metrics: [], map: "total", state: null });
 });
 
@@ -118,13 +118,6 @@ test("old links, unknown metrics, and unknown map choices still open", () => {
   for (const old of Object.keys(page.OLD_KEYS)) assert.ok(metric(page.OLD_KEYS[old]), `${old} maps to a metric`);
 });
 
-test("a sample posting counts as closed from the day after its closing date", () => {
-  const now = new Date("2027-02-05T12:00:00Z");
-  assert.equal(page.postingClosed("2027-02-04", now), true);
-  assert.equal(page.postingClosed("2027-02-05", now), false, "closes today");
-  assert.equal(page.postingClosed("2027-03-01", now), false);
-  assert.equal(page.postingClosed("", now), false);
-});
 
 test("answers checked over a year ago are old", () => {
   const now = new Date("2027-12-01T12:00:00Z");

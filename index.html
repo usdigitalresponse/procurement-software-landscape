@@ -27,6 +27,11 @@
 <link rel="stylesheet" href="assets/css/landscape.css">
 </head>
 <body>
+<!-- The page is written as plain HTML when the site is built: scripts/build-pages.js puts
+     the map, the summary figures, the filters' choices, and the list of sites where the
+     "build:" markers are. To preview it, run node scripts/preview.js. The
+     optional script at the end, assets/js/filters.js, adds search, filters, sorting, and each
+     government's details in the list. -->
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <nav class="topbar" aria-label="Site">
@@ -35,7 +40,7 @@
       <li><a href="./" aria-current="page">Landscape</a></li>
       <li><a href="Scoring-Metrics.html">Scoring metrics</a></li>
       <li><a href="https://github.com/usdigitalresponse/procurement-software-landscape">GitHub</a></li>
-      <li><form class="gov-pick" id="gov-pick" hidden><label for="government-picker">Government</label> <select id="government-picker"><option value="">Choose one</option><!-- government options --></select> <button type="submit">Go</button></form></li>
+      <li><details class="gov-pick"><summary>Governments</summary><ul class="gov-list"><!-- government options --></ul></details></li>
     </ul>
   </nav>
   <div class="hero">
@@ -48,12 +53,13 @@
   <section class="map-band" aria-labelledby="map-heading">
     <h2 class="section" id="map-heading">Map</h2>
     <p class="intro">Each circle is one state, DC, or territory. Choose a metric to color the map by each government's answer, and select a circle to see its scores.</p>
+    <!-- A map for each metric, and the buttons that choose one. CSS shows the chosen map
+         (see .map-layout in assets/css/landscape.css), so they work without JavaScript. -->
     <div class="map-layout">
-      <div class="map-controls" id="map-controls" role="group" aria-label="Color the map by a metric"></div>
-      <div>
+      <!-- build: map-controls -->
+      <div class="map-views" id="map-views">
         <p class="map-hint">Swipe sideways to see the whole map.</p>
-        <div class="map" id="map"></div>
-        <div class="map-legend" id="map-legend" aria-live="polite"></div>
+        <!-- build: map-views -->
       </div>
     </div>
   </section>
@@ -63,32 +69,27 @@
     <p class="intro">Scored with the same metrics for comparison. Not included in the rankings or summary figures.</p>
     <div class="table-wrap">
       <table>
-        <caption class="sr-only">Benchmark sites. Select a site to see its scoring detail.</caption>
+        <caption class="sr-only">Benchmark sites. Select a site to see its scores.</caption>
         <thead>
           <tr>
             <th class="num">Rank</th><th>Government</th><th class="hide-sm">System</th><th class="hide-sm">Vendor</th>
             <th class="num hide-sm">General</th><th class="num hide-sm">Notices list</th><th class="num hide-sm">Posting</th><th class="num">Total</th>
           </tr>
         </thead>
-        <tbody></tbody>
+        <tbody><!-- build: benchmarks --></tbody>
       </table>
     </div>
   </section>
 
   <section class="stats-band" aria-labelledby="summary-heading">
     <h2 id="summary-heading" class="sr-only">Summary</h2>
-    <!-- Placeholders the size of the summary figures, until the data loads, so the page
-         doesn't jump when they're drawn. -->
-    <div class="stats" id="stats">
-      <div class="stat"><div class="v">&nbsp;</div><div class="l">Sites reviewed</div></div>
-      <div class="stat"><div class="v">&nbsp;</div><div class="l">Average score</div></div>
-      <div class="stat"><div class="v">&nbsp;</div><div class="l">Median score</div></div>
-      <div class="stat"><div class="v">&nbsp;</div><div class="l">Top score</div></div>
-    </div>
+    <div class="stats"><!-- build: stats --></div>
   </section>
 
   <h2 class="section" id="sites-heading">All sites</h2>
-  <form class="controls" role="search" aria-labelledby="sites-heading">
+  <!-- Search and filters, which need assets/js/filters.js. Hidden until it shows them, so
+       there are no controls that don't work without it. -->
+  <form class="controls" role="search" aria-labelledby="sites-heading" hidden>
     <label>Search
       <input type="search" id="q" placeholder="Government, system, or vendor">
     </label>
@@ -98,7 +99,7 @@
         <summary><span class="sr-only">System type: </span><span id="type-summary">All types</span></summary>
         <div class="menu-panel">
           <p>Show sites with any of the checked types.</p>
-          <div class="check-list" id="type-list"></div>
+          <div class="check-list" id="type-list"><!-- build: type-list --></div>
           <button type="button" class="btn menu-clear">Clear</button>
         </div>
       </details>
@@ -109,7 +110,7 @@
         <summary><span class="sr-only">Vendor: </span><span id="vendor-summary">All vendors</span></summary>
         <div class="menu-panel">
           <p>Show sites that use any of the checked vendors.</p>
-          <div class="check-list" id="vendor-list"></div>
+          <div class="check-list" id="vendor-list"><!-- build: vendor-list --></div>
           <button type="button" class="btn menu-clear">Clear</button>
         </div>
       </details>
@@ -121,7 +122,7 @@
         <div class="menu-panel">
           <p>Check <strong>Yes</strong> for sites that earn full points on a metric, or <strong>No</strong> for sites that don't. Sites must match every box you check.</p>
           <div class="metric-row metric-head" aria-hidden="true"><span></span><span>Yes</span><span>No</span></div>
-          <div id="metric-list"></div>
+          <div id="metric-list"><!-- build: metric-list --></div>
           <button type="button" class="btn menu-clear">Clear</button>
         </div>
       </details>
@@ -133,45 +134,45 @@
     </div>
   </form>
 
-  <p id="count" aria-live="polite"></p>
+  <p id="count" aria-live="polite"><!-- build: count --></p>
 
   <div class="table-wrap">
     <table id="tbl">
-      <caption class="sr-only">Procurement websites by government, sortable. Select a government to see its scoring detail.</caption>
+      <caption class="sr-only">Procurement websites by government, by score. Select a government to see its scores.</caption>
       <thead>
         <tr>
-          <th data-key="rank" class="num"><button type="button">Rank</button></th>
-          <th data-key="state"><button type="button">Government</button></th>
-          <th data-key="name" class="hide-sm"><button type="button">System</button></th>
-          <th data-key="vendor" class="hide-sm"><button type="button">Vendor</button></th>
-          <th data-key="generalScore" class="num hide-sm"><button type="button">General</button></th>
-          <th data-key="noticeScore" class="num hide-sm"><button type="button">Notices list</button></th>
-          <th data-key="postingScore" class="num hide-sm"><button type="button">Posting</button></th>
-          <th data-key="total" class="num"><button type="button">Total</button></th>
+          <th data-key="rank" class="num">Rank</th>
+          <th data-key="state">Government</th>
+          <th data-key="name" class="hide-sm">System</th>
+          <th data-key="vendor" class="hide-sm">Vendor</th>
+          <th data-key="generalScore" class="num hide-sm">General</th>
+          <th data-key="noticeScore" class="num hide-sm">Notices list</th>
+          <th data-key="postingScore" class="num hide-sm">Posting</th>
+          <th data-key="total" class="num">Total</th>
         </tr>
       </thead>
-      <tbody></tbody>
+      <tbody><!-- build: sites --></tbody>
     </table>
   </div>
 
   <details class="method">
     <summary><h2>How sites are scored</h2></summary>
-    <div id="method"></div>
+    <!-- build: method -->
   </details>
 </main>
 
 <footer>
-  <p>A <a href="https://www.usdigitalresponse.org/">U.S. Digital Response</a> project. Data: <a href="data.json">data.json</a>, <a href="data.csv">data.csv</a>, or the source, <a href="Procurement-Software-Landscape.yaml">Procurement-Software-Landscape.yaml</a><span id="updated"></span>. Each has every government, with the current scores.</p>
-  <p>Yes-or-no answers are checked by hand, and each site's details show when they were last checked. Lighthouse scores (0–100) from <a href="https://developer.chrome.com/docs/lighthouse/overview">Google Lighthouse</a> are measured automatically each week. "Not tested" means the page hasn't been scanned, or its last scan stopped on a sign-in page or a bot check, such as a CAPTCHA. See <a href="Scoring-Metrics.html">the scoring metrics</a>.</p>
+  <p>A <a href="https://www.usdigitalresponse.org/">U.S. Digital Response</a> project. Data: <a href="data.json">data.json</a>, <a href="data.csv">data.csv</a>, or the source, <a href="Procurement-Software-Landscape.yaml">Procurement-Software-Landscape.yaml</a><!-- build: updated -->. Each has every government, with the current scores.</p>
+  <p>Yes-or-no answers are checked by hand, and each site's page shows when they were last checked. Lighthouse scores (0–100) from <a href="https://developer.chrome.com/docs/lighthouse/overview">Google Lighthouse</a> are measured automatically each week. "Not tested" means the page hasn't been scanned, or its last scan stopped on a sign-in page or a bot check, such as a CAPTCHA. See <a href="Scoring-Metrics.html">the scoring metrics</a>.</p>
   <p>See something wrong? <a href="https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml">Report a correction on GitHub</a>.</p>
 </footer>
 
-<script src="assets/js/nav.js"></script>
+<!-- Optional: search, filters, sorting, a CSV download of the filtered list, and each
+     government's details in the list. The page works without them. filters.js uses the files before it. -->
 <script src="assets/js/scoring.js"></script>
-<script src="assets/js/export.js"></script>
-<script src="assets/js/page-logic.js"></script>
 <script src="assets/js/metrics.js"></script>
-<script src="assets/js/map-layout.js"></script>
-<script src="assets/js/page.js"></script>
+<script src="assets/js/page-logic.js"></script>
+<script src="assets/js/export.js"></script>
+<script src="assets/js/filters.js"></script>
 </body>
 </html>

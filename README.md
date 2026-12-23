@@ -13,20 +13,19 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | File | Purpose |
 |---|---|
 | [`Procurement-Software-Landscape.yaml`](./Procurement-Software-Landscape.yaml) | The data: one record per government, with links and answers to each metric. The points are worked out from the answers. |
-| [`index.html`](./index.html) | The landscape page, with the map and the list of sites. It reads `data.json`, which the build writes, or, in a local preview where there's no `data.json`, `Procurement-Software-Landscape.yaml` itself. |
+| [`index.html`](./index.html) | The landscape page, with the map and the list of sites. The build writes them in as HTML, where the page has `<!-- build: … -->` markers, so the page works without JavaScript. See [The pages](#the-pages). |
 | [`Scoring-Metrics.md`](./Scoring-Metrics.md) | The scoring methodology, published as the site's Scoring metrics page. |
 | `_layouts/default.html` | The page layout GitHub Pages uses for `Scoring-Metrics.md` and `404.html`. |
 | `404.html` | The "page not found" page, shown for any address that has no page. |
 | `_config.yml` | Jekyll settings: leaves the scripts, tests, and other repository files out of the published site. |
-| `_government.html` | The template for each government's page, such as `tx/`. Not published itself. See [Government pages](#government-pages). |
-| `assets/js/scoring.js` | The scoring rules, which turn a record's answers into points. The landscape page and the scripts both use it. |
-| `assets/js/metrics.js` | The list of metrics: each one's answer field, points field, maximum points, label, and heading in `Scoring-Metrics.md`. The landscape page and the scripts both use it. See [Points](#points). |
+| `_government.html` | The template for each government's page, such as `tx/`. Not published itself. See [The pages](#the-pages). |
+| `assets/js/scoring.js` | The scoring rules, which turn a record's answers into points. The build, the scripts, and the landscape page's optional script all use it. |
+| `assets/js/metrics.js` | The list of metrics: each one's answer field, points field, maximum points, label, and heading in `Scoring-Metrics.md`. The build, the scripts, and the landscape page's optional script all use it. See [Points](#points). |
 | `assets/js/export.js` | Ranks the governments and writes the rows of `data.json` and `data.csv`. The build and the landscape page's Download CSV button both use it. See [Using the data](#using-the-data). |
-| `assets/js/page-logic.js` | The landscape page's logic that doesn't touch the page itself: filtering and sorting the list, the summary figures, the map's colors, and the filters saved in the page address. It's kept apart from `assets/js/page.js` so the tests can check it. |
-| `assets/js/page.js` | The landscape page's script: it loads the data file and draws the map, the summary figures, and the list of sites. `index.html` loads it last, after the other files in `assets/js`. |
-| `assets/js/nav.js` | The government picker in every page's header. See [Government pages](#government-pages). |
-| `assets/js/map-layout.js` | Each government's position on the landscape page's map. See [The map](#the-map). |
-| `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2 (MIT license), used by the scripts and tests to read the data file, and by the landscape page in a local preview, where there's no `data.json`. See [Automatic checks](#automatic-checks) for how to update it. |
+| `assets/js/page-logic.js` | The landscape's logic that doesn't write HTML: filtering and sorting the list, the summary figures, the map's colors, and the filters saved in the page address. The build and `assets/js/filters.js` both use it, and the tests check it. |
+| `assets/js/filters.js` | The landscape page's only script, and an optional one: it adds search, filters, sorting, a CSV download of the filtered list, and each government's details opened in the list, loaded from its page. The page works without it. See [The pages](#the-pages). |
+| `assets/js/map-layout.js` | Each government's position on the landscape page's map. Used only by the build, so it isn't published. See [The map](#the-map). |
+| `assets/js/js-yaml.min.js` | [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2 (MIT license), used by the scripts and tests to read the data file. It isn't published. See [Automatic checks](#automatic-checks) for how to update it. |
 | `assets/css/` | The pages' styles: `landscape.css` for the landscape page and `scoring-metrics.css` for the Scoring metrics page. Keep the parts they share, such as the colors, fonts, header, and footer, in step. |
 | `assets/fonts/` | [Inter](https://github.com/rsms/inter) and [Lora](https://github.com/cyrealtype/Lora-Cyrillic), the site's fonts, Latin characters only, from Google Fonts. Both are under the SIL Open Font License; the license files are in the same folder. |
 | `scripts/check-data.js` | Checks the data file against the scoring rules. See [Automatic checks](#automatic-checks). |
@@ -34,10 +33,12 @@ Each site is scored out of 100 points on whether its notices are easy to find, s
 | `scripts/check-links.js` | Checks that every link in the data file works. See [Link check](#link-check). |
 | `scripts/sample-postings.js` | Lists the sample postings that have closed or close soon. See [Sample posting reminders](#sample-posting-reminders). |
 | `scripts/export-data.js` | Writes `data.json` and `data.csv` when the site is built. See [Using the data](#using-the-data). |
-| `scripts/government-pages.js` | Writes each government's page and the sitemap, and copies the site header and government picker into every page, when the site is built. See [Government pages](#government-pages). |
+| `scripts/build-pages.js` | Writes the landscape page's HTML, each government's page, and the sitemap, and copies the site header and government menu into every page, when the site is built. See [The pages](#the-pages). |
+| `scripts/render.js` | The HTML that `scripts/build-pages.js` writes: the landscape's map, summary figures, filters and list of sites, and each government's details. See [The pages](#the-pages). |
+| `scripts/preview.js` | Builds the site into `_preview/` and serves it on your computer. See [Previewing locally](#previewing-locally). |
 | `scripts/posting-history.js` | Keeps a record of each government's sample posting links over time. See [Sample posting history](#sample-posting-history). |
-| `scripts/version-assets.js` | Adds the commit to the pages' script and stylesheet URLs when the site is built, such as `assets/js/page.js?v=1a2b3c4`, so browsers never mix a new page with a cached old script or stylesheet. See [Asset versions](#asset-versions). |
-| `tests/` | Tests for the scoring rules, the scripts, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
+| `scripts/version-assets.js` | Adds the commit to the pages' script and stylesheet URLs when the site is built, such as `assets/js/filters.js?v=1a2b3c4`, so browsers never mix a new page with a cached old script or stylesheet. See [Asset versions](#asset-versions). |
+| `tests/` | Tests for the scoring rules, the scripts, the pages' HTML, and the landscape page's logic. See [Automatic checks](#automatic-checks). |
 | `eslint.config.js` | ESLint's settings for the "lint" check. It imports nothing, so ESLint runs with `npx` and the repository needs no installed packages. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/check-data.yml` | Checks the data, runs the tests, checks the JavaScript with ESLint, and tries the site build on every pull request. See [Automatic checks](#automatic-checks). |
 | `.github/workflows/pages.yml` | Builds and publishes the site, with fresh Lighthouse scores, saves the scores and a dated copy of `data.json` to the `lighthouse-scores` branch, checks links weekly, and scores the site's own pages with Lighthouse. |
@@ -49,7 +50,7 @@ The site is built and published to GitHub Pages by a GitHub Actions workflow eac
 
 ### Asset versions
 
-GitHub Pages lets browsers keep each file for 10 minutes. So that a visitor who loaded the site just before a change is published doesn't get the new page with an old, cached script or stylesheet, the build runs `scripts/version-assets.js` just before the site is built. It adds the commit's short SHA to every `<script src>` and `<link rel="stylesheet">` URL in the published `index.html` and `_layouts/default.html`, such as `assets/js/page.js?v=1a2b3c4`, so each publish's pages ask for URLs the browser hasn't cached. The files in this repository keep plain paths, so local previews work as they are.
+GitHub Pages lets browsers keep each file for 10 minutes. So that a visitor who loaded the site just before a change is published doesn't get the new page with an old, cached script or stylesheet, the build runs `scripts/version-assets.js` just before the site is built. It adds the commit's short SHA to every `<script src>` and `<link rel="stylesheet">` URL in the published `index.html`, `_layouts/default.html`, and government pages, such as `assets/js/filters.js?v=1a2b3c4`, so each publish's pages ask for URLs the browser hasn't cached. The files in this repository keep plain paths.
 
 The fonts aren't versioned. A font `<link rel="preload">` is only used if its URL exactly matches the one the stylesheet's `@font-face` asks for (`url("../fonts/…")`), and the fonts rarely change, so both keep plain URLs. If you change a font, give the file a new name. Icons and images aren't versioned either.
 
@@ -62,7 +63,7 @@ Edit `Procurement-Software-Landscape.yaml` directly. Each record has these kinds
 - **Dates:** `Answers checked` is the date a person last checked the record's yes-or-no answers, as a quoted date like `'2026-11-12'`, or `""` when it isn't known. Update it whenever you check a record's answers, even if none of them change. `Lighthouse measured, notices list` and `Lighthouse measured, posting page` are filled in when the site is built; see [Lighthouse scores](#lighthouse-scores). In a new record, use `""` for both. The site shows these dates in each entry's details, with a note on what each one covers.
 - **Benchmark:** `Benchmark: true` marks a site scored for comparison only, such as the United Kingdom. Benchmark sites appear in their own section and are left out of the rankings, the summary figures, the filters, and the CSV download. Leave the field out for every other record.
 - **Links:** `Public site URL`, `Notices list URL`, and `Sample posting URL`. Use `N/A` when there is none.
-- **Sample posting closes:** the date the sample posting closes, as a quoted date like `'2027-02-04'`, or `""` when it isn't known or there's no sample posting. It can be in the future. Many sites take a posting down, or put it behind a sign-in or an error, once it closes, and some do it without the link breaking. Once the date has passed, the site notes it in the entry's details. The [data check](#automatic-checks) also warns, so the link can be replaced with an open posting. It warns even when `Closed postings stay public` is `Yes`, since the posting's Lighthouse scores are then no longer for a current posting. When you replace the link, update the date too.
+- **Sample posting closes:** the date the sample posting closes, as a quoted date like `'2027-02-04'`, or `""` when it isn't known or there's no sample posting. It can be in the future. Many sites take a posting down, or put it behind a sign-in or an error, once it closes, and some do it without the link breaking. The government's page shows the date. The [data check](#automatic-checks) also warns, so the link can be replaced with an open posting. It warns even when `Closed postings stay public` is `Yes`, since the posting's Lighthouse scores are then no longer for a current posting. When you replace the link, update the date too.
 - **Closed postings stay public:** `Yes` if a posting's page stays public after it closes, `No` if it's taken down or needs a sign-in, or `""` when it hasn't been checked. It isn't scored yet, so the answers can be filled in before deciding its points. The site shows it in each entry's details.
 - **Answers:** one field per metric, named for the metric, such as `Contact name and email: Yes`, or a Lighthouse score from 0 to 100, or `""` when the page hasn't been tested. Lighthouse scores are collected automatically when the site is built; see [Lighthouse scores](#lighthouse-scores).
 
@@ -101,28 +102,33 @@ To change a rule, change `assets/js/scoring.js` and the matching definition in `
 
 If you rename a heading in `Scoring-Metrics.md`, update the matching `anchor` value in the `CRITERIA` list in `assets/js/metrics.js`, because the landscape page links each metric to its heading.
 
-### Government pages
+### The pages
 
-Each government has its own page, named by its `Abbreviation` in lowercase, such as https://usdigitalresponse.github.io/procurement-software-landscape/tx/. It has the government's name, rank, and score, its own title, description, and link preview, and the same details as its row on the landscape. A government's details on the landscape link to its page.
+Every page is plain HTML, written when the site is built, so it works without JavaScript. When the site is built, `scripts/build-pages.js` reads `data.json` and `lighthouse-checks.json` and writes:
 
-The pages aren't stored in this repository. When the site is built, `scripts/government-pages.js` reads `data.json` and writes `<code>/index.html` for each government from the template `_government.html`. Jekyll leaves out files whose names start with `_`, so the template isn't published itself. The page loads the same scripts as the landscape, and `assets/js/page.js` shows only that government's details.
+- **The landscape page**, `index.html`: the map, the summary figures, the filters' choices, and the list of sites, where the page has `<!-- build: … -->` markers. Each government's name in the list, and its circle on the map, links to its page, or with the optional script, opens its details in the list.
+- **A page for each government**, named by its `Abbreviation` in lowercase, such as https://usdigitalresponse.github.io/procurement-software-landscape/tx/, from the template `_government.html`. It has the government's name, rank, and score, its own title, description, and link preview, and all its details: its scores, links, system, dates, and Lighthouse scans. Jekyll leaves out files whose names start with `_`, so the template isn't published itself. The government pages load no scripts.
 
-The script also writes `sitemap.xml`, which lists the landscape, the Scoring metrics page, and every government's page, so search engines can find them: https://usdigitalresponse.github.io/procurement-software-landscape/sitemap.xml. Search engines only look for a site's `robots.txt` at the root of its domain, not in this project's folder, so they won't find the sitemap on their own. Submit its address to them, such as in Google Search Console. Every page except the "page not found" page names its own address as canonical, so search engines treat it as the main address for that page.
+The HTML itself comes from `scripts/render.js`. None of what the build writes is stored in this repository, so opening `index.html` directly shows an empty landscape; see [Previewing locally](#previewing-locally). Dates that depend on the day, such as whether a sample posting has closed, are as of the build, which runs at least weekly.
 
-The site header is written once, in `index.html`. The script copies it to the other pages, where `_layouts/default.html` and `_government.html` have `<!-- site header -->`, changing its links to start with the site's path so they work from any address, and fills in the government picker where the header has `<!-- government options -->`. To change the header, edit it in `index.html`. Choosing a government and pressing Go opens its page. The picker is hidden in a local preview, where there are no government pages.
+The landscape page's one script, `assets/js/filters.js`, is optional. It adds search, the system type, vendor, and metric filters, sorting by any column, a Download CSV button for the filtered list, and each government's details opened in the list, with an Expand all button. Without it, the filters stay hidden, the list stays in rank order, and each government's name and map circle link to its page. Every row of the list carries what the filters need in its `data-` attributes. A government's details aren't written into the landscape page: the first time they're opened, the script loads them from the government's page, from its `<div class="government-detail">`, so they're always the same as the page's. It saves the filters, the map's metric, and a government whose details are open in the page address, such as `#vendor=Ivalua&metrics=P1` or `#state=TX`, using the same two-letter code as the government's page. Links that name the government, such as `#state=Texas`, from earlier versions of the page, still work.
+
+The build also writes `sitemap.xml`, which lists the landscape, the Scoring metrics page, and every government's page, so search engines can find them: https://usdigitalresponse.github.io/procurement-software-landscape/sitemap.xml. Search engines only look for a site's `robots.txt` at the root of its domain, not in this project's folder, so they won't find the sitemap on their own. Submit its address to them, such as in Google Search Console. Every page except the "page not found" page names its own address as canonical, so search engines treat it as the main address for that page.
+
+The site header is written once, in `index.html`. The script copies it to the other pages, where `_layouts/default.html` and `_government.html` have `<!-- site header -->`, changing its links to start with the site's path so they work from any address, and fills in the Governments menu where the header has `<!-- government options -->`. To change the header, edit it in `index.html`. The menu is an HTML `<details>` element with a link to each government's page, so it opens and closes without a script.
 
 ### The map
 
 The landscape page opens with a map that shows each state, DC, and territory as an equal circle, labeled with its `Abbreviation`. Benchmark sites, such as the United Kingdom, aren't on the map.
 
 - **Layout:** the circles sit on a hex grid, so each is the same distance from its neighbors. The states follow [PresentationGO's circle tile grid map of the USA](https://www.presentationgo.com/), with DC to the right and the territories near Hawaii and Florida. Each position is set in the `MAP_HEX` list in `assets/js/map-layout.js`, keyed by abbreviation, as `[x, row]`. Odd rows are shifted half a step, so their `x` values end in `.5`.
-- **Colors:** the map uses the USDR palette: navy, USDR Blue, and peach, getting lighter as the answer gets worse, so the order reads even without color. It opens colored by total score. Readers can choose any metric instead, with the buttons beside the map, or the dropdown on narrow screens.
+- **Colors:** the map uses the USDR palette: navy, USDR Blue, and peach, getting lighter as the answer gets worse, so the order reads even without color. It opens colored by total score. Readers can choose any metric instead, with the buttons beside the map, or above it on narrow screens. The build writes a map for each choice, and the buttons are radio buttons that show the chosen map with CSS alone, so they work without a script. Each metric needs a rule for this in `assets/css/landscape.css`; the tests check that every metric has one.
   - Total score uses the same bands as the list's score bars: 75–100 navy, 50–74 blue, and 0–49 peach. In the list, low-score bars are USDR orange, because peach is too faint for a thin bar.
   - Yes-or-no metrics show Yes in navy, No in peach, and N/A as a white circle with a dashed outline.
   - Lighthouse metrics use Lighthouse's own bands: 90–100 navy, 50–89 blue, 0–49 peach, and "Not tested" as a dashed white circle.
-- **Legend:** below the map, it counts how many of the governments the filters show have each answer.
-- **Links:** a chosen metric is saved in the page address, such as `#map=P1` for the direct URL to an individual posting, so shared links open with the same coloring. Total score is the default, so it doesn't appear in the address.
-- **Selecting a circle** opens that government's details in the list.
+- **Legend:** below the map, it counts how many governments have each answer. With the optional script, it counts only the ones the filters show, and fades the others' circles.
+- **Links:** with the optional script, a chosen metric is saved in the page address, such as `#map=P1` for the direct URL to an individual posting, so shared links open with the same coloring. Total score is the default, so it doesn't appear in the address.
+- **Selecting a circle** opens that government's page, or with the optional script, its details in the list, clearing the filters if they hide it.
 
 When you add a government, give it an `Abbreviation` and add a position for it to `MAP_HEX` in `assets/js/map-layout.js`. The [automatic checks](#automatic-checks) fail if a government other than a benchmark has no position on the map.
 
@@ -137,7 +143,7 @@ The four Lighthouse scores and the two `Lighthouse measured` dates are not taken
 - If a page can't be scanned, it keeps its last good score, and the run's summary lists it with the reason. A page that has never been scanned keeps the score in the data file, such as one from an earlier manual test. If that score is `""`, the site shows "Not tested", and the page earns no Lighthouse points.
 - If a page's last scan ended on a sign-in page, its scores don't count, since the scan scored the sign-in page instead of the notices list or posting. This usually means a sample posting has closed. The page shows "Not tested" and earns no Lighthouse points until the link is replaced, the build's log lists it, and the [link check](#link-check) reports the link as broken. A sign-in page is one whose path has "login", "signin" or "logon" in it, or a PeopleSoft page with `?cmd=login`, which is where a PeopleSoft link goes when it needs a session the visitor doesn't have yet.
 - If a page's last scan ended on a bot check, such as the `browser_check` page some procurement platforms show first or Radware Bot Manager's page on `validate.perfdrive.com`, its scores don't count either, since the scan scored the check. In a visitor's browser, the check passes them on to the page, but the scan stops on it. The page shows "Not tested", and the build's log lists it, but the link check doesn't report the link, since it works. The scan doesn't try to get past these checks, so the page earns no Lighthouse points for as long as the site shows the check. This is deliberate: a page that automated tools can't reach loses its Lighthouse points, but the check doesn't change any yes-or-no answers, such as whether the page has a direct URL.
-- Each scan also keeps why the page got its scores: the accessibility checks it failed, and the main measurements Lighthouse bases the performance score on, such as how long the main content takes to appear. They come from the run whose score is nearest the median. The build publishes them in `lighthouse-checks.json`, with each page's weekly scans, where a scan that didn't count ended, and any failed scan. Each government's details, in its row on the landscape and on its own page, show this under "Lighthouse": a table of each score and the weekly scans behind it, then what the latest scan found, with each failed check linked to Lighthouse's explanation.
+- Each scan also keeps why the page got its scores: the accessibility checks it failed, and the main measurements Lighthouse bases the performance score on, such as how long the main content takes to appear. They come from the run whose score is nearest the median. The build publishes them in `lighthouse-checks.json`, with each page's weekly scans, where a scan that didn't count ended, and any failed scan. Each government's page shows this under "Lighthouse": a table of each score and the weekly scans behind it, then what the latest scan found, with each failed check linked to Lighthouse's explanation.
 - Pages are split into groups that are scanned at the same time, so a full rescan takes about 10 minutes.
 - After each publish, the workflow also scans three of the landscape's own pages, the landscape, the scoring metrics, and one government page (Texas), with the same settings. Their scores are listed in the run's summary, with the measurements behind each performance score and any failed accessibility checks, and a warning for any score below 90. They never fail the run.
 
@@ -192,7 +198,7 @@ To see the list yourself, run `node scripts/sample-postings.js` from the reposit
 Whenever a change that affects the data, the pages, the scripts, or the checks is pushed to `main` or opened as a pull request, the "Check data" workflow runs four checks:
 
 - **check:** runs `scripts/check-data.js` on the data file, described below.
-- **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores, checks, and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the landscape page's filters, sorting, map colors and page address, the link check's handling of sign-in pages and issues, and the list of sample postings due for replacing. They don't need a network connection.
+- **test:** runs the tests in `tests/`, which cover the scoring rules, the data checks, writing the Lighthouse scores, checks, and points into the data file, `data.json` and `data.csv`, versioning the pages' script and stylesheet URLs, the HTML the build writes for the landscape and the government pages, the landscape page's filters, sorting, map colors and page address, the link check's handling of sign-in pages and issues, and the list of sample postings due for replacing. They don't need a network connection.
 - **lint:** checks the JavaScript in `assets/js`, `scripts`, and `tests` with [ESLint](https://eslint.org/)'s recommended rules, which catch mistakes such as misspelled or unused variables and unreachable code. The settings are in `eslint.config.js`, and the ESLint version is `ESLINT_VERSION` in `check-data.yml`.
 - **build:** runs the same steps as the site build, with the latest stored Lighthouse scores but without scanning or publishing, so a change that would stop the site from being published fails on its pull request instead of after it's merged. It also checks that the built pages load versioned scripts and stylesheets (see [Asset versions](#asset-versions)).
 
@@ -211,7 +217,7 @@ Whenever a change that affects the data, the pages, the scripts, or the checks i
 If a check fails, GitHub marks the commit or pull request with a red X, and the run's details list each problem. It also warns, without failing:
 
 - when a direct URL answer is `Yes` but the record has no link for that page;
-- when a record's `Answers checked` date is `""`, or more than a year ago, so the answers are due for a recheck. Each site's details on the landscape page also note answers checked over a year ago;
+- when a record's `Answers checked` date is `""`, or more than a year ago, so the answers are due for a recheck. Each government's page also notes answers checked over a year ago;
 - when a record's `Sample posting closes` date has passed, so the sample posting is due for replacing.
 
 To run the checks and the tests yourself, install [Node.js](https://nodejs.org/) 22 or later and run these from the repository folder:
@@ -262,17 +268,19 @@ The file starts with the links published in December 2026. Earlier links are onl
 
 ## Previewing locally
 
-The landscape page loads the data with `fetch`, so it needs to be served over HTTP rather than opened as a file. From the repository folder, run any static file server, for example:
+The pages are written when the site is built, so opening `index.html` directly shows an empty landscape. To see them, install [Node.js](https://nodejs.org/) 22 or later and run this from the repository folder:
 
 ```bash
-python -m http.server 8000
+node scripts/preview.js
 ```
 
-Then open http://localhost:8000/. The Scoring metrics page is rendered by GitHub Pages (Jekyll), so locally you can read `Scoring-Metrics.md` directly instead. The government pages are only written when the site is built, so a local preview has no government picker and no links to them.
+Then open http://localhost:8000/. It copies the site's files to `_preview/`, builds the pages there the way the site's build does, and serves them. Nothing in the repository changes. Run it again after a change, and stop it with Ctrl+C. To use another port, add it, such as `node scripts/preview.js 8080`.
+
+The preview uses the Lighthouse scores in `Procurement-Software-Landscape.yaml`, which may be older than the site's, and has no scan log, so the government pages show no weekly scans. The Scoring metrics page is rendered by GitHub Pages (Jekyll), so its link doesn't work in the preview; read `Scoring-Metrics.md` instead.
 
 ## Reporting a correction
 
-If a score or link looks wrong, fill in the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml). Each government's details on the landscape page also link to it, with the government filled in. The form asks what's wrong, what it should be, and for evidence, and labels the issue "correction". See [CONTRIBUTING.md](./CONTRIBUTING.md#reporting-a-correction) for what makes a correction easy to confirm.
+If a score or link looks wrong, fill in the [correction form](https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml). Each government's page also links to it, with the government filled in. The form asks what's wrong, what it should be, and for evidence, and labels the issue "correction". See [CONTRIBUTING.md](./CONTRIBUTING.md#reporting-a-correction) for what makes a correction easy to confirm.
 
 The form's list of metrics, in `.github/ISSUE_TEMPLATE/correction.yml`, must name every metric by its answer field. If you add or rename a metric, update the form too; the [automatic checks](#automatic-checks) fail if a metric is missing from it.
 

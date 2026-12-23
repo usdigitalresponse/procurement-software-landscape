@@ -30,8 +30,8 @@ const RECOMMENDED = Object.fromEntries([
 const readonly = names => Object.fromEntries(names.map(n => [n, "readonly"]));
 
 module.exports = [
-  // A copy of a published library, kept as it is.
-  { ignores: ["assets/js/js-yaml.min.js"] },
+  // A copy of a published library, kept as it is, and the local preview (scripts/preview.js).
+  { ignores: ["assets/js/js-yaml.min.js", "_preview/"] },
 
   { rules: RECOMMENDED },
 
@@ -44,11 +44,11 @@ module.exports = [
       sourceType: "script",
       globals: readonly([
         // The browser.
-        "window", "document", "location", "history", "fetch", "URL", "URLSearchParams", "Blob", "CSS",
+        "window", "document", "location", "history", "fetch", "URL", "URLSearchParams", "Blob", "setTimeout", "DOMParser",
         // Node.js, where these files are also used.
         "module", "require",
-        // Defined by the files loaded before page.js.
-        "jsyaml", "scoring", "metrics", "mapLayout", "dataExport", "pageLogic",
+        // Defined by the files loaded before filters.js.
+        "scoring", "metrics", "dataExport", "pageLogic",
       ]),
     },
   },

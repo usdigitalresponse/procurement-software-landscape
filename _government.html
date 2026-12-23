@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The template for each government's page, such as tx/index.html. Jekyll leaves out
      files whose names start with "_", so this file isn't published itself:
-     scripts/government-pages.js fills in the {{ }} values and writes the pages when the
-     site is built. The header is copied in from index.html. Keep the Content-Security-Policy in step with index.html;
-     see "Changing the site or the scripts" in CONTRIBUTING.md. -->
+     scripts/build-pages.js fills in the {{ }} values, including the government's details
+     from scripts/render.js, and writes the pages when the site is built. The pages are
+     plain HTML, with no scripts. The landscape's optional script loads the
+     government-detail box into its list, so keep its class. The header is copied in from index.html. Keep the
+     Content-Security-Policy in step with index.html; see "Changing the site or the
+     scripts" in CONTRIBUTING.md. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <title>{{title}} | Procurement Software Landscape</title>
 <meta name="description" content="{{description}}">
@@ -40,7 +43,7 @@
 
 <main id="main">
   <section class="government" id="government" data-code="{{code}}" aria-label="Scores and links">
-    <div class="government-detail" id="government-detail"><p>Loading the scores…</p></div>
+    <div class="government-detail">{{details}}</div>
   </section>
 </main>
 
@@ -48,13 +51,5 @@
   <p>A <a href="https://www.usdigitalresponse.org/">U.S. Digital Response</a> project. <a href="../">See every government on the landscape</a>, or how each metric is scored in <a href="../Scoring-Metrics.html">the scoring metrics</a>.</p>
   <p>See something wrong? <a href="https://github.com/usdigitalresponse/procurement-software-landscape/issues/new?template=correction.yml">Report a correction on GitHub</a>.</p>
 </footer>
-
-<script src="../assets/js/nav.js"></script>
-<script src="../assets/js/scoring.js"></script>
-<script src="../assets/js/export.js"></script>
-<script src="../assets/js/page-logic.js"></script>
-<script src="../assets/js/metrics.js"></script>
-<script src="../assets/js/map-layout.js"></script>
-<script src="../assets/js/page.js"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@ test("the landscape page's scripts and stylesheet get the version", () => {
   const scripts = tags(html, /<script\b[^>]*>/g);
   assert.ok(scripts.length > 0);
   assert.ok(scripts.every(s => s.includes(`.js?v=${V}"`)), "every script is versioned");
-  assert.equal(scripts.at(-1), `<script src="assets/js/page.js?v=${V}">`);
+  assert.equal(scripts.at(-1), `<script src="assets/js/filters.js?v=${V}">`);
   assert.deepEqual(tags(html, /<link rel="stylesheet"[^>]*>/g), [`<link rel="stylesheet" href="assets/css/landscape.css?v=${V}">`]);
   assert.equal(count, scripts.length + 1);
   // Nothing else changes.
@@ -44,8 +44,8 @@ test("font preloads keep the exact URL the stylesheet's @font-face asks for", ()
 });
 
 test("only local URLs without a query string are versioned", () => {
-  assert.equal(versionUrl("assets/js/page.js", V), `assets/js/page.js?v=${V}`);
-  assert.equal(versionUrl("/assets/js/page.js", V), `/assets/js/page.js?v=${V}`);
+  assert.equal(versionUrl("assets/js/filters.js", V), `assets/js/filters.js?v=${V}`);
+  assert.equal(versionUrl("/assets/js/filters.js", V), `/assets/js/filters.js?v=${V}`);
   for (const url of ["https://example.org/x.js", "//cdn.example.org/x.js", "data:text/css,x", "x.js?v=old", "x.css#a", ""]) {
     assert.equal(versionUrl(url, V), url);
   }

@@ -32,6 +32,20 @@ a:hover { color: var(--accent-dark); }
 .site-nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: .1rem; }
 .site-nav a:hover { color: var(--button); }
 .site-nav a[aria-current="page"] { font-weight: 700; border-bottom-color: var(--button); }
+/* The government menu in the header: a list of links to each government's page, which
+   opens and closes with no script. scripts/build-pages.js fills it in. Keep in step with
+   assets/css/scoring-metrics.css. */
+.gov-pick { position: relative; }
+.gov-pick summary { cursor: pointer; list-style: none; color: var(--ink); border-bottom: 2px solid transparent; padding-bottom: .1rem; }
+.gov-pick summary::-webkit-details-marker { display: none; }
+.gov-pick summary::after { content: " \25BE"; color: var(--muted); }
+.gov-pick summary:hover { color: var(--button); }
+.gov-pick:has([aria-current="page"]) summary { font-weight: 700; border-bottom-color: var(--button); }
+.gov-list { position: absolute; z-index: 10; top: calc(100% + .5rem); left: 0; width: 16rem; max-height: 60vh; overflow-y: auto; margin: 0; padding: .4rem 0; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: .375rem; box-shadow: 0 4px 12px rgba(0,0,0,.15); font-weight: 400; }
+@media (min-width: 700px) { .gov-list { left: auto; right: 0; } }
+.site-nav .gov-list a { display: block; padding: .25rem 1rem; border-bottom: 0; }
+.site-nav .gov-list a:hover { background: #f0f7fd; }
+.site-nav .gov-list a[aria-current="page"] { font-weight: 700; color: var(--button); }
 .hero { background: var(--cream); padding: 2rem var(--gutter) 2.25rem; }
 .hero h1 { margin: 0 0 .5rem; font-family: var(--heading); font-weight: 600; font-size: 2.25rem; line-height: 1.2; color: var(--accent-dark); }
 .hero p { margin: 0; max-width: 60rem; font-size: 1.05rem; }
@@ -63,13 +77,29 @@ main > .map-band:first-child { margin-top: -1rem; }
   .map svg { min-width: 30rem; }
   .map-hint { display: block; }
 }
-/* Room for the map and the list before the data loads, so the page doesn't jump when
-   they're drawn. The map's shape comes from assets/js/map-layout.js: 13.5 circles wide
-   by 8.79 tall, counting the space between rows. The placeholder is sized like the map's
-   <svg> above, including its minimum width on phones. */
-.map:empty::before { content: ""; display: block; width: 100%; max-width: 48rem; margin: 0 auto; aspect-ratio: 13.5 / 8.79; }
-@media (max-width: 599px) { .map:empty::before { min-width: 30rem; } }
-.table-wrap:has(> #tbl > tbody:empty) { min-height: 100vh; }
+/* The build writes a map for each metric (see mapViews in scripts/render.js), and the
+   radio buttons beside it choose which one shows, with no script: the total score's map,
+   unless another button is checked. Each metric needs a rule here; tests/render.test.js
+   checks that every metric in assets/js/metrics.js has one. Without :has(), the total
+   score's map stays. */
+.map-view { display: none; }
+#map-view-total { display: block; }
+.map-layout:has(.map-controls input:checked:not(#map-pick-total)) #map-view-total { display: none; }
+.map-layout:has(#map-pick-G1:checked) #map-view-G1,
+.map-layout:has(#map-pick-G2:checked) #map-view-G2,
+.map-layout:has(#map-pick-N1:checked) #map-view-N1,
+.map-layout:has(#map-pick-N2:checked) #map-view-N2,
+.map-layout:has(#map-pick-N3:checked) #map-view-N3,
+.map-layout:has(#map-pick-N4:checked) #map-view-N4,
+.map-layout:has(#map-pick-N5:checked) #map-view-N5,
+.map-layout:has(#map-pick-P1:checked) #map-view-P1,
+.map-layout:has(#map-pick-P2:checked) #map-view-P2,
+.map-layout:has(#map-pick-P3:checked) #map-view-P3,
+.map-layout:has(#map-pick-P4:checked) #map-view-P4,
+.map-layout:has(#map-pick-P5:checked) #map-view-P5,
+.map-layout:has(#map-pick-P6:checked) #map-view-P6,
+.map-layout:has(#map-pick-P7:checked) #map-view-P7,
+.map-layout:has(#map-pick-P8:checked) #map-view-P8 { display: block; }
 .map a circle { fill: var(--accent-dark); transition: fill .15s, opacity .15s; }
 .map a text { fill: #fff; font: 600 .36px Inter, system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .map a:hover circle { stroke: var(--ink); stroke-width: .06; }
@@ -88,28 +118,34 @@ main > .map-band:first-child { margin-top: -1rem; }
 .map a.na text { fill: var(--muted); }
 .map a.no:hover circle, .map a.na:hover circle { stroke: var(--ink); stroke-width: .06; stroke-dasharray: none; }
 .map a.out { opacity: .25; }
-/* Metric buttons: a column beside the map on wider screens, and a compact wrapped
-   list above it on narrow ones. */
+/* The metric buttons: radio buttons that look like buttons. A column beside the map on
+   wider screens, and a compact wrapped list above it on narrow ones. */
 .map-layout { display: grid; gap: 1.25rem; }
 .map-layout > * { min-width: 0; }  /* lets the map scroll inside its box instead of widening the page */
-.map-controls { display: grid; gap: .9rem; align-content: start; }
+.map-controls { display: grid; gap: .9rem; align-content: start; margin: 0; padding: 0; border: 0; min-width: 0; }
 .map-controls h3 { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 .3rem; }
 .map-controls div { display: flex; flex-wrap: wrap; gap: .3rem; }
-.map-controls button { font: inherit; font-size: .8rem; line-height: 1.3; padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--button); background: #fff; color: var(--button); cursor: pointer; text-align: left; }
-.map-controls button:hover { background: #eef4ff; }
-.map-controls button[aria-pressed="true"] { background: var(--button); color: #fff; }
-.map-select { display: flex; flex-direction: column; gap: .3rem; font-size: .875rem; font-weight: 600; }
-.map-select select { font: inherit; font-weight: 400; font-size: 1rem; padding: .45rem .5rem; border: 1px solid #71767a; border-radius: .25rem; background: #fff; max-width: 24rem; }
-.map-controls section { display: none; }
+.map-controls label { position: relative; display: block; }
+.map-controls input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.map-controls label span { display: block; font-size: .8rem; line-height: 1.3; padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--button); background: #fff; color: var(--button); text-align: left; }
+.map-controls label:hover span { background: #eef4ff; }
+.map-controls input:checked + span { background: var(--button); color: #fff; }
+.map-controls input:focus-visible + span { outline: 3px solid #2491ff; outline-offset: 2px; }
+/* On narrow screens, one row that scrolls sideways, so the map stays in view when a
+   button is chosen. The padding leaves room for the focus ring. */
+@media (max-width: 899px) {
+  .map-controls { display: flex; gap: 1rem; overflow-x: auto; padding: .25rem .25rem .5rem; }
+  .map-controls section { flex: none; }
+  .map-controls div { flex-wrap: nowrap; }
+  .map-controls label span { white-space: nowrap; }
+}
 @media (min-width: 900px) {
-  .map-select { display: none; }
-  .map-controls section { display: block; }
   .map-layout { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; gap: 2rem; }
   .map-controls div { flex-direction: column; }
-  .map-controls button { width: 100%; }
 }
 .map-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.25rem; min-height: 1.5rem; margin: .5rem 0 0; font-size: .875rem; }
-.map-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.map-legend > span { display: inline-flex; align-items: center; gap: .4rem; }
+.map-legend > span[hidden] { display: none; }
 .swatch { display: inline-block; width: .9rem; height: .9rem; border-radius: 50%; }
 .controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; background: var(--panel); border: 1px solid var(--line); border-radius: .375rem; padding: 1rem; }
 .controls label { display: flex; flex-direction: column; font-size: .875rem; font-weight: 600; gap: .25rem; }
@@ -136,7 +172,9 @@ button.btn:hover, a.btn:hover { background: var(--button); color: #fff; }
 button.btn.primary { background: var(--button); color: #fff; }
 button.btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
 #count { margin: .75rem 0; color: var(--muted); }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .375rem; }
+/* position: relative keeps the hidden text for screen readers (.sr-only) inside the box,
+   so it can't widen the page past the screen. */
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: .375rem; }
 /* A box that scrolls sideways also keeps the header from sticking to the window. On wide
    screens the table fits, so let it overflow normally and keep the header in view. */
 @media (min-width: 1100px) {
@@ -152,28 +190,39 @@ th button::after { content: " \2195"; color: #a9aeb1; }
 th[aria-sort="ascending"] button::after { content: " \2191"; color: var(--ink); }
 th[aria-sort="descending"] button::after { content: " \2193"; color: var(--ink); }
 td.num, th.num { text-align: right; white-space: nowrap; }
-tbody tr.row:hover { background: #f0f7fd; }
+#tbl tbody tr:not(.detail):hover, #benchmark tbody tr:not(.detail):hover { background: #f0f7fd; }
+.state-link { font-weight: 600; text-decoration: none; }
+.state-link:hover { text-decoration: underline; }
+/* With assets/js/filters.js, each government's name is a button that opens its details
+   in the list. */
 .state-btn { all: unset; cursor: pointer; font-weight: 600; color: var(--accent); display: inline-flex; align-items: baseline; }
 .state-btn:hover { text-decoration: underline; }
-/* "all: unset" on these buttons also removes the global focus ring; restore it. */
-th button:focus-visible, .state-btn:focus-visible { outline: 3px solid #2491ff; outline-offset: 2px; border-radius: 2px; }
 .state-btn::before { content: "\25B8  "; flex: none; width: 1em; color: var(--muted); }
 .state-btn[aria-expanded="true"]::before { content: "\25BE  "; }
+/* "all: unset" on these buttons also removes the global focus ring; restore it. */
+th button:focus-visible, .state-btn:focus-visible { outline: 3px solid #2491ff; outline-offset: 2px; border-radius: 2px; }
+/* A government's details in its row, loaded from its page by assets/js/filters.js: the
+   scores in one column and the rest in another, on wide enough screens, at .92rem. Its
+   headings are a level lower than on its page. */
+tr.detail > td { background: #fbfcfd; padding: 1rem 1.25rem 1.5rem; font-size: .92rem; }
+tr.detail .government-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: 1.25rem 2.5rem; align-items: start; }
+tr.detail .government-detail > section:first-child { grid-row: span 4; }
+tr.detail h3 { font-size: 1rem; margin: 0 0 .5rem; }
+tr.detail h4 { font-size: 1em; margin: 1rem 0 .4rem; }
+tr.detail .gov-group h4 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 .5rem; }
+tr.detail .gov-group h4 small { font-weight: 400; color: var(--muted); }
+tr.detail .report, tr.detail .page-link { margin: 0; }
+tr.detail .page-link { margin-top: .75rem; font-weight: 600; }
+tr.detail .error { background: var(--bad-bg); border-left: 4px solid var(--bad); padding: .75rem 1rem; margin: 0; }
 .score { display: flex; align-items: center; gap: .5rem; justify-content: flex-end; }
-.bar { width: 6rem; height: .6rem; background: var(--line); border-radius: 1rem; overflow: hidden; }
-.bar > span { display: block; height: 100%; width: 0; }
-.bar > span.good { background: var(--score-good); }
-.bar > span.mid { background: var(--score-mid); }
-.bar > span.bad { background: var(--score-bad-bar); }
-tr.detail > td { background: #fbfcfd; padding: 1rem 1.25rem 1.5rem; }
-/* A government's details, in its row on the landscape and on its own page (below). Both
-   use one type size throughout, apart from the answer pills: in a row, .92rem. */
-.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: 1.25rem 2.5rem; font-size: .92rem; }
-.detail-grid h3 { font-size: 1rem; margin: 0 0 .5rem; display: flex; justify-content: space-between; }
-.detail-grid h3 small { font-weight: 400; color: var(--muted); }
-.detail-info h3 { margin-top: 1.25rem; }
-.detail-info > :first-child { margin-top: 0; }
-.detail-grid h4 { font-size: 1em; margin: 1rem 0 .4rem; }
+/* A score bar: an SVG whose second rectangle's width is the score (see scoreCell in
+   scripts/render.js). */
+.bar { display: block; flex: none; width: 6rem; height: .6rem; border-radius: 1rem; overflow: hidden; }
+.bar rect { fill: var(--line); }
+.bar rect.good { fill: var(--score-good); }
+.bar rect.mid { fill: var(--score-mid); }
+.bar rect.bad { fill: var(--score-bad-bar); }
+/* A government's details, on its own page (below). */
 .crit { list-style: none; margin: 0; padding: 0; }
 .crit li { display: flex; justify-content: space-between; gap: .75rem; padding: .3rem 0; border-bottom: 1px dashed var(--line); }
 .crit + h3 { margin-top: 1.25rem; }
@@ -205,7 +254,6 @@ details.method { margin: 1.5rem 0; border: 1px solid var(--line); border-radius:
 details.method summary { cursor: pointer; }
 details.method summary h2 { display: inline; font-family: var(--heading); font-weight: 600; font-size: 1.25rem; color: var(--accent-dark); margin: 0; }
 details.method table { font-size: .9rem; margin-top: .5rem; }
-.error { background: var(--bad-bg); border-left: 4px solid var(--bad); padding: 1rem; }
 footer { margin-top: 2.5rem; padding: 1.75rem var(--gutter) 1.25rem; background: var(--accent-dark); color: #fff; font-size: .875rem; }
 footer p { margin: 0 0 .5rem; }
 footer a { color: #fff; }
@@ -219,14 +267,6 @@ footer :focus-visible { outline-color: #fff; }
   tr.detail > td { padding: .75rem .5rem 1rem; }
 }
 
-/* The government picker in the header, filled in by scripts/government-pages.js and shown
-   by assets/js/nav.js. Keep in step with assets/css/scoring-metrics.css. */
-.gov-pick { display: flex; align-items: center; gap: .4rem; margin: 0; font-weight: 400; }
-.gov-pick[hidden] { display: none; }
-.gov-pick label { font-size: .875rem; color: var(--muted); }
-.gov-pick select, .gov-pick button { font: inherit; font-size: .875rem; padding: .2rem .45rem; border: 1px solid var(--line); border-radius: .25rem; background: #fff; color: var(--ink); }
-.gov-pick select { max-width: 13rem; }
-.gov-pick button { background: var(--button); border-color: var(--button); color: #fff; font-weight: 600; cursor: pointer; }
 
 /* A government's page, such as tx/: the same details as full-width sections, at the
    page's 1rem. */
