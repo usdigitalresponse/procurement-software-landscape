@@ -8,5 +8,6 @@ scratch.*
 /lighthouse-checks.json
 
 # Written when the site is built by scripts/government-pages.js: a page for each
-# government, such as tx/index.html.
+# government, such as tx/index.html, and the sitemap.
 /[a-z][a-z]/
+/sitemap.xml

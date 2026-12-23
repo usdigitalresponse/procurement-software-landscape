@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody } = require("../scripts/check-links.js");
+const { isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, tooManyBroken } = require("../scripts/check-links.js");
 
 test("a link that ends up on a sign-in page is a sign-in redirect", () => {
   assert.equal(isSignInRedirect("https://a.gov/bids/123", "https://a.gov/login?next=/bids/123"), true);
@@ -137,4 +137,12 @@ test("each issue carries its government's marker and suggests a fix for sign-in 
   assert.match(body, /<https:\/\/a\.gov\/bids\/1>/);
   assert.match(body, /Replace it with a current one/);
   assert.doesNotMatch(issueBody("Alpha", [{ ...list[0], problem: "HTTP 404", signIn: false }]), /Replace it/);
+});
+
+test("when most links fail, the check has probably failed, so the issues are left alone", () => {
+  assert.equal(tooManyBroken(5, 170), false);
+  assert.equal(tooManyBroken(85, 170), false, "exactly half still counts as broken links");
+  assert.equal(tooManyBroken(86, 170), true);
+  assert.equal(tooManyBroken(170, 170), true);
+  assert.equal(tooManyBroken(3, 4), false, "too few links to tell");
 });

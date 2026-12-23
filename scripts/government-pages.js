@@ -14,6 +14,11 @@
 // <!-- government options -->. index.html keeps its own header, so a local preview of the
 // landscape still shows it.
 //
+// It also writes sitemap.xml, listing the landscape, the scoring metrics page, and every
+// government's page, so search engines can find the government pages. GitHub Pages
+// serves this project from a folder, where search engines don't look for robots.txt, so
+// submit the sitemap's address to them, such as in Google Search Console.
+//
 // Both workflows run this in their copy of the repository when the site is built, after
 // scripts/export-data.js, since it reads data.json, and before scripts/version-assets.js,
 // which versions the pages' script and stylesheet URLs. None of the files it writes or
@@ -29,6 +34,7 @@ const TEMPLATE = path.join(ROOT, "_government.html");
 const DATA = path.join(ROOT, "data.json");
 const LANDSCAPE = path.join(ROOT, "index.html");
 const LAYOUT = path.join(ROOT, "_layouts", "default.html");
+const SITEMAP = path.join(ROOT, "sitemap.xml");
 const MARK = "<!-- government options -->";
 const HEADER_MARK = "<!-- site header -->";
 
@@ -102,6 +108,17 @@ function governmentPage(template, r, { ranked, site, governments, header }) {
   return html.replace(HEADER_MARK, headerFor(header, { root: new URL(site).pathname, governments, current: code }));
 }
 
+// The sitemap: the landscape, the scoring metrics page, and each government's page, in
+// alphabetical order. site is the published site's address, ending in "/".
+function sitemap(site, governments) {
+  const urls = [site, `${site}Scoring-Metrics.html`, ...[...governments]
+    .filter(r => /^[a-z]{2}$/.test(slug(r)))
+    .sort((a, b) => String(a.Government).localeCompare(String(b.Government)))
+    .map(r => `${site}${slug(r)}/`)];
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map(u => `  <url><loc>${esc(u)}</loc></url>\n`).join("") + "</urlset>\n";
+}
+
 function main() {
   if (!fs.existsSync(DATA)) {
     console.error("data.json is missing. Run scripts/export-data.js first.");
@@ -122,6 +139,8 @@ function main() {
     count++;
   }
   console.log(`Wrote ${count} government pages.`);
+  fs.writeFileSync(SITEMAP, sitemap(site, governments));
+  console.log("Wrote sitemap.xml.");
   fs.writeFileSync(LANDSCAPE, landscape.replace(header, header.replace(MARK, pickerOptions(governments))));
   console.log("index.html: filled in the government picker.");
   const layout = fs.readFileSync(LAYOUT, "utf8");
@@ -132,4 +151,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { slug, pickerOptions, summary, siteHeader, headerFor, governmentPage, MARK, HEADER_MARK };
+module.exports = { slug, pickerOptions, summary, siteHeader, headerFor, governmentPage, sitemap, MARK, HEADER_MARK };

@@ -36,8 +36,9 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const isUrl = v => /^https?:\/\//i.test(String(v || "").trim());
 const extLink = u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}<span class="sr-only"> (opens in a new tab)</span></a>`;
-// Escape note text, then turn any bare URLs in it into links.
-const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => extLink(u.replace(/&amp;/g, "&")));
+// Note text, escaped, with any bare URLs in it turned into links. Punctuation that ends
+// a sentence stays out of the link; see noteParts in assets/js/page-logic.js.
+const linkify = s => pageLogic.noteParts(s).map(p => p.url ? extLink(p.url) : esc(p.text)).join("");
 
 let rows = [];        // ranked sites
 let benchmarks = [];  // shown separately, not ranked
