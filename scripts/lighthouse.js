@@ -398,9 +398,29 @@ function apply(scoresFile) {
   if (botCheck.length) console.log(`${botCheck.length} pages ended on a bot check in their last scan, so they show as not tested:\n${botCheck.map(u => `- ${u} (${pages[u].finalUrl})`).join("\n")}`);
 }
 
+// Why each scanned page got its scores, as Markdown lines for the run summary: the
+// measurements behind its performance score, and the accessibility checks it failed,
+// each linked to Lighthouse's explanation. Pages that couldn't be scanned are left out.
+function reportDetails(results) {
+  const named = c => c.url ? `[${c.title}](${c.url})` : c.title;
+  return Object.entries(results).filter(([, r]) => !r.error && r.checks).flatMap(([url, r]) => {
+    const performance = r.checks.performance || [];
+    const accessibility = r.checks.accessibility || [];
+    return [
+      `### ${url}`,
+      "",
+      performance.length ? `Performance measurements: ${performance.map(m => `${named(m)} ${m.value}`).join(", ")}.` : "No performance measurements.",
+      "",
+      accessibility.length ? `Failed accessibility checks: ${accessibility.map(named).join("; ")}.` : "No failed accessibility checks.",
+      "",
+    ];
+  });
+}
+
 // Reports scan results for the landscape's own pages: prints each page's scores, adds a
-// table to the GitHub Actions run summary, and warns about any score below 90, the
-// score this landscape counts as good. It never fails, so it can't hold anything up.
+// table to the GitHub Actions run summary, with why each page got its scores, and warns
+// about any score below 90, the score this landscape counts as good. It never fails, so
+// it can't hold anything up.
 function report(resultsFile) {
   const results = readJson(resultsFile, {});
   const warn = msg => {
@@ -414,6 +434,8 @@ function report(resultsFile) {
       return `| ${url} | Not tested | Not tested |`;
     }
     console.log(`${url}: performance ${r.performance}, accessibility ${r.accessibility}`);
+    for (const m of r.checks?.performance || []) console.log(`  ${m.title}: ${m.value}`);
+    for (const c of r.checks?.accessibility || []) console.log(`  Failed: ${c.title}`);
     for (const kind of ["performance", "accessibility"]) {
       if (r[kind] < 90) warn(`${url} scored ${r[kind]} for Lighthouse ${kind}, below 90.`);
     }
@@ -429,6 +451,7 @@ function report(resultsFile) {
       "|---|---|---|",
       ...rows,
       "",
+      ...reportDetails(results),
     ].join("\n"));
   }
 }
@@ -442,4 +465,4 @@ if (require.main === module) {
   }
   steps[cmd](file, rest);
 }
-module.exports = { applyScores, merge, median, weekStart, checksFromReport, medianChecks, checksFile };
+module.exports = { applyScores, merge, median, weekStart, checksFromReport, medianChecks, checksFile, reportDetails };

@@ -76,7 +76,14 @@
 
   <section class="stats-band" aria-labelledby="summary-heading">
     <h2 id="summary-heading" class="sr-only">Summary</h2>
-    <div class="stats" id="stats"></div>
+    <!-- Placeholders the size of the summary figures, until the data loads, so the page
+         doesn't jump when they're drawn. -->
+    <div class="stats" id="stats">
+      <div class="stat"><div class="v">&nbsp;</div><div class="l">Sites reviewed</div></div>
+      <div class="stat"><div class="v">&nbsp;</div><div class="l">Average score</div></div>
+      <div class="stat"><div class="v">&nbsp;</div><div class="l">Median score</div></div>
+      <div class="stat"><div class="v">&nbsp;</div><div class="l">Top score</div></div>
+    </div>
   </section>
 
   <h2 class="section" id="sites-heading">All sites</h2>

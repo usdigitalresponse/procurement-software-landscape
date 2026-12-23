@@ -434,6 +434,9 @@ async function init() {
   // The filters update the list as they change, so pressing Enter in the search box
   // shouldn't submit the form and reload the page. Set up before the data loads.
   $("form.controls").addEventListener("submit", e => e.preventDefault());
+  // The map's buttons don't depend on the data, so draw them now, before it loads, so the
+  // page doesn't jump when the rest is drawn.
+  mapControls();
   try {
     const { records, updated } = await loadData();
     const all = records.map(normalize).filter(d => d.state);
@@ -455,7 +458,6 @@ async function init() {
   $("#benchmark").hidden = !benchmarks.length;
   readHash();
   stats();
-  mapControls();
   map();
   methodology();
   render();

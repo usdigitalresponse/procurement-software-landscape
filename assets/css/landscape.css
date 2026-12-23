@@ -63,6 +63,13 @@ main > .map-band:first-child { margin-top: -1rem; }
   .map svg { min-width: 30rem; }
   .map-hint { display: block; }
 }
+/* Room for the map and the list before the data loads, so the page doesn't jump when
+   they're drawn. The map's shape comes from assets/js/map-layout.js: 13.5 circles wide
+   by 8.79 tall, counting the space between rows. The placeholder is sized like the map's
+   <svg> above, including its minimum width on phones. */
+.map:empty::before { content: ""; display: block; width: 100%; max-width: 48rem; margin: 0 auto; aspect-ratio: 13.5 / 8.79; }
+@media (max-width: 599px) { .map:empty::before { min-width: 30rem; } }
+.table-wrap:has(> #tbl > tbody:empty) { min-height: 100vh; }
 .map a circle { fill: var(--accent-dark); transition: fill .15s, opacity .15s; }
 .map a text { fill: #fff; font: 600 .36px Inter, system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .map a:hover circle { stroke: var(--ink); stroke-width: .06; }
