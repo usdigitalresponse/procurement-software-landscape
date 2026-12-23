@@ -8,6 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <title>{{ page.title | default: "Procurement Software Landscape" }} | Procurement Software Landscape</title>
 <meta name="description" content="{{ page.description | default: 'How each public solicitation website in the Procurement Software Landscape is scored.' }}">
+{% unless page.url == '/404.html' %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endunless %}
 <link rel="icon" href="{{ '/assets/favicon.jpeg' | relative_url }}" type="image/jpeg">
 <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.jpeg' | relative_url }}">
 <meta property="og:type" content="website">

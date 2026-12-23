@@ -10,7 +10,8 @@
 // date for each government with broken links: it opens the issue when that
 // government's links break, comments on it when more break, and closes it once they
 // all work again. That needs GITHUB_TOKEN, with permission to write issues, and
-// GITHUB_REPOSITORY.
+// GITHUB_REPOSITORY. If more than half the links fail, the check has probably lost its
+// internet connection, so it warns and leaves the issues as they are.
 //
 // Links that a site's bot protection blocks (such as a Cloudflare challenge) can't be
 // checked automatically. They're listed in the run summary, but don't count as broken.
@@ -29,6 +30,7 @@
 const fs = require("fs");
 const path = require("path");
 const yaml = require("../assets/js/js-yaml.min.js");
+const { noteParts } = require("../assets/js/page-logic.js");
 
 const DATA_FILE = path.join(__dirname, "..", "Procurement-Software-Landscape.yaml");
 const URL_FIELDS = ["Public site URL", "Notices list URL", "Sample posting URL"];
@@ -79,7 +81,8 @@ function collectLinks() {
       const v = String(r[f] ?? "").trim();
       if (/^https?:\/\//.test(v)) add(v, r.Government, f);
     }
-    for (const m of String(r.Note ?? "").matchAll(/https?:\/\/[^\s<>"']+/g)) add(m[0], r.Government, "Note");
+    // The same links the landscape page makes from the note.
+    for (const p of noteParts(r.Note)) if (p.url) add(p.url, r.Government, "Note");
   }
   return links;
 }
@@ -346,8 +349,21 @@ async function main() {
       fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
     }
   }
+  const brokenCount = new Set(broken.map(b => b.url)).size;
+  if (tooManyBroken(brokenCount, links.size)) {
+    const msg = `${brokenCount} of ${links.size} links didn't work, which more likely means the check couldn't reach the internet than that the sites broke, so the broken links issues weren't changed. Run the workflow again to recheck.`;
+    console.log(`::warning title=Link check skipped the issues::${msg}`);
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n**${msg}**\n`);
+    return;
+  }
   if (process.env.GITHUB_TOKEN && process.env.GITHUB_REPOSITORY) await updateIssues(broken);
 }
+
+// True if so many links are broken that the check itself has probably failed, such as
+// when the runner's network is down. Then the issues are left alone, rather than opening
+// one for nearly every government and notifying everyone watching the repository.
+const MAX_BROKEN_SHARE = 0.5;
+const tooManyBroken = (broken, total) => total >= 10 && broken > total * MAX_BROKEN_SHARE;
 
 if (require.main === module) {
   main().catch(e => {
@@ -356,4 +372,4 @@ if (require.main === module) {
     console.error(e);
   });
 }
-module.exports = { isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, github, SIGN_IN_FIELDS };
+module.exports = { isSignInRedirect, addSignInFromScans, excuseLoadedInScans, whereProblems, issueBody, github, tooManyBroken, SIGN_IN_FIELDS };

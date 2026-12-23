@@ -148,3 +148,18 @@ test("a record's Lighthouse scan log lists each of its pages in the published fi
   assert.deepEqual(page.lighthouseChecks(r, {}), []);
   assert.deepEqual(page.lighthouseChecks(r, undefined), []);
 });
+
+test("a note's links leave out the punctuation that ends a sentence", () => {
+  assert.deepEqual(page.noteParts("Bids move to https://a.gov/bids?tab=open. (checked November 2026)"), [
+    { text: "Bids move to " }, { url: "https://a.gov/bids?tab=open" }, { text: ". (checked November 2026)" },
+  ]);
+  assert.deepEqual(page.noteParts("(see https://a.gov/x), then https://b.gov/y"), [
+    { text: "(see " }, { url: "https://a.gov/x" }, { text: "), then " }, { url: "https://b.gov/y" },
+  ]);
+  assert.deepEqual(page.noteParts("Links stop at quotes: 'https://a.gov/q'"), [
+    { text: "Links stop at quotes: '" }, { url: "https://a.gov/q" }, { text: "'" },
+  ]);
+  assert.deepEqual(page.noteParts("No links here."), [{ text: "No links here." }]);
+  assert.deepEqual(page.noteParts(""), []);
+  assert.deepEqual(page.noteParts(undefined), []);
+});

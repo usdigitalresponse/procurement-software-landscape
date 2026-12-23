@@ -185,7 +185,30 @@
     });
   }
 
-  Object.assign(pageLogic, { normalize, fromExport, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, postingClosed, lighthouseChecks });
+  // A note's text split into plain text and links, as a list of { text } and { url }
+  // parts, in order. Punctuation at the end of a link, such as the period that ends a
+  // sentence, stays in the text, so "see https://example.gov/bids." links to
+  // https://example.gov/bids. The landscape page links the notes this way, and the link
+  // check (scripts/check-links.js) checks the same links.
+  function noteParts(note) {
+    const parts = [];
+    const text = s => { if (s) parts.push({ text: s }); };
+    String(note ?? "").split(/(https?:\/\/[^\s<>"']+)/).forEach((s, i) => {
+      if (i % 2 === 0) return text(s);
+      const [, url, trailing] = s.match(/^(.*?)([.,;:)\]]*)$/);
+      parts.push({ url });
+      text(trailing);
+    });
+    // Join neighboring text parts, such as a link's trailing period and the text after it.
+    return parts.reduce((out, p) => {
+      const last = out[out.length - 1];
+      if (p.text !== undefined && last?.text !== undefined) last.text += p.text;
+      else out.push(p);
+      return out;
+    }, []);
+  }
+
+  Object.assign(pageLogic, { normalize, fromExport, matches, compareRows, summary, MAP_TOTAL, mapAnswer, OLD_KEYS, encodeHash, decodeHash, answersOld, postingClosed, lighthouseChecks, noteParts });
 })(
   typeof module !== "undefined" && module.exports ? module.exports : (window.pageLogic = {}),
   typeof module !== "undefined" && module.exports ? require("./scoring.js") : window.scoring,

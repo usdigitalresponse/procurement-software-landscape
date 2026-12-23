@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
-const { slug, pickerOptions, summary, siteHeader, headerFor, governmentPage, MARK, HEADER_MARK } = require("../scripts/government-pages.js");
+const { slug, pickerOptions, summary, siteHeader, headerFor, governmentPage, sitemap, MARK, HEADER_MARK } = require("../scripts/government-pages.js");
 const { data, read } = require("./helpers.js");
 
 const SITE = "https://example.org/landscape/";
@@ -96,4 +96,15 @@ test("every government gets its own page folder, which no folder in the reposito
   assert.ok(slugs.every(s => /^[a-z]{2}$/.test(s)), "every record has a two-letter abbreviation");
   assert.equal(new Set(slugs).size, slugs.length, "no two share a page");
   assert.deepEqual(slugs.filter(s => folders.has(s)), []);
+});
+
+test("the sitemap lists the landscape, the scoring metrics page, and each government's page", () => {
+  assert.equal(sitemap(SITE, governments),
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "  <url><loc>https://example.org/landscape/</loc></url>\n" +
+    "  <url><loc>https://example.org/landscape/Scoring-Metrics.html</loc></url>\n" +
+    "  <url><loc>https://example.org/landscape/al/</loc></url>\n" +
+    "  <url><loc>https://example.org/landscape/tx/</loc></url>\n" +
+    "  <url><loc>https://example.org/landscape/uk/</loc></url>\n" +
+    "</urlset>\n");
 });
