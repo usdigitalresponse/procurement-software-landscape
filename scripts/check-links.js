@@ -91,11 +91,25 @@ function collectLinks() {
 // closed or moved, even though the link still "works". Other links, such as a public
 // site that is itself a sign-in page, aren't checked for this.
 const SIGN_IN_FIELDS = ["Notices list URL", "Sample posting URL"];
-const SIGN_IN_PATH = /log-?in|sign-?in|log-?on/i;
+// A sign-in page's path has "login", "signin" or "logon" as a word, such as /login,
+// /Account/SignIn, /user/log-on, or /UserLogin.aspx. Each part of the path is split into
+// words at punctuation and where a lowercase letter meets a capital, so the letters
+// inside a longer word, such as /catalogonline or /blogin, don't count.
+const SIGN_IN_WORDS = new Set(["login", "signin", "logon"]);
+function signInPath(pathname) {
+  let path = pathname;
+  try {
+    path = decodeURIComponent(pathname);
+  } catch {
+    // Keep it as it is.
+  }
+  const words = path.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  return words.some((w, i) => SIGN_IN_WORDS.has(w) || SIGN_IN_WORDS.has(w + (words[i + 1] || "")));
+}
 // A PeopleSoft sign-in page keeps the site's path and adds "?cmd=login", as when a link
 // into the site needs a session the visitor doesn't have yet.
 const signInQuery = u => /^log-?in$/i.test(u.searchParams.get("cmd") || "");
-const isSignInPage = u => SIGN_IN_PATH.test(u.pathname) || signInQuery(u);
+const isSignInPage = u => signInPath(u.pathname) || signInQuery(u);
 // True if a link that wasn't a sign-in page ended up on one.
 function isSignInRedirect(original, final) {
   try {
@@ -108,7 +122,7 @@ function isSignInRedirect(original, final) {
 // Names the sign-in page by its path, and its query when that's what makes it one.
 const signInProblem = final => {
   const u = new URL(final);
-  return `goes to a sign-in page (${SIGN_IN_PATH.test(u.pathname) ? u.pathname : u.pathname + u.search})`;
+  return `goes to a sign-in page (${signInPath(u.pathname) ? u.pathname : u.pathname + u.search})`;
 };
 
 // A refusal from bot protection, rather than from the page itself.
