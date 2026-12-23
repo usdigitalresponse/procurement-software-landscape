@@ -1,0 +1,2325 @@
+{
+  "about": "Each government's links over time, oldest first, and what happened to each link after it was replaced. Written by scripts/link-history.js.",
+  "updated": "2026-12-23",
+  "governments": {
+    "United Kingdom": {
+      "Public site URL": [
+        {
+          "url": "https://www.find-tender.service.gov.uk/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Find a Tender",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.find-tender.service.gov.uk/search/opportunities",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Find a Tender",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://www.find-tender.service.gov.uk/Notice/071922-2026",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "Find a Tender",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://www.find-tender.service.gov.uk/Notice/121079-2026",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Find a Tender",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Alabama": {
+      "Public site URL": [
+        {
+          "url": "https://alabamabuys.gov/page.aspx/en/usr/login?ReturnUrl=%2fpage.aspx%2fen%2fbuy%2fhomepage",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Alabama Buys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://alabamabuys.gov/page.aspx/en/rfp/request_browse_public",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Alabama Buys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46007",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-03",
+          "system": {
+            "name": "Alabama Buys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://alabamabuys.gov/page.aspx/en/bpm/process_manage_extranet/46200",
+          "firstSeen": "2026-12-07",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Alabama Buys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Alaska": {
+      "Public site URL": [
+        {
+          "url": "https://iris-vss.alaska.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "IRIS (Integrated Resource Information System)",
+            "type": "ERP",
+            "vendor": "Advantage by CGI"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "American Samoa": {
+      "Public site URL": [
+        {
+          "url": "https://www.americansamoa.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Office of Procurement announcements",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Arizona": {
+      "Public site URL": [
+        {
+          "url": "https://app.az.gov/page.aspx/en/usr/login?ReturnUrl=%2Fpage.aspx%2Fen%2Fbuy%2Fhomepage",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "APP (Arizona Procurement Portal)",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://app.az.gov/page.aspx/en/rfp/request_browse_public",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "APP (Arizona Procurement Portal)",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://app.az.gov/page.aspx/en/bpm/process_manage_extranet/13800",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-08",
+          "system": {
+            "name": "APP (Arizona Procurement Portal)",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://app.az.gov/page.aspx/en/bpm/process_manage_extranet/13979",
+          "firstSeen": "2026-12-10",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "APP (Arizona Procurement Portal)",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Arkansas": {
+      "Public site URL": [
+        {
+          "url": "https://sas.arkansas.gov/procurement/bid-opportunities/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Bid Opportunities",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://sas.arkansas.gov/procurement/bid-opportunities/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Bid Opportunities",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110027718?anId=ANONYMOUS",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "Bid Opportunities",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110034100?anId=ANONYMOUS",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Bid Opportunities",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "California": {
+      "Public site URL": [
+        {
+          "url": "https://caleprocure.ca.gov/pages/index.aspx",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Cal eProcure",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://caleprocure.ca.gov/pages/Events-BS3/event-search.aspx",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Cal eProcure",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://caleprocure.ca.gov/event/3860/0000039630",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "Cal eProcure",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://caleprocure.ca.gov/event/7760/0000041212",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Cal eProcure",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Colorado": {
+      "Public site URL": [
+        {
+          "url": "https://prd.co.cgiadvantage.com/PRDVSS1X1/Advantage4",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "CORE VSS (Colorado Operations Resource Engine Vendor Self Service)",
+            "type": "ERP",
+            "vendor": "Advantage by CGI"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Connecticut": {
+      "Public site URL": [
+        {
+          "url": "https://portal.ct.gov/DAS/CTSource/CTSource",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "CT Source",
+            "type": "eProcurement",
+            "vendor": "Proactis WebProcure"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://portal.ct.gov/das/ctsource/bidboard?language=en_US",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "CT Source",
+            "type": "eProcurement",
+            "vendor": "Proactis WebProcure"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/145825?customerid=51",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-03",
+          "system": {
+            "name": "CT Source",
+            "type": "eProcurement",
+            "vendor": "Proactis WebProcure"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147164?customerid=51",
+          "firstSeen": "2026-12-07",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "CT Source",
+            "type": "eProcurement",
+            "vendor": "Proactis WebProcure"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Delaware": {
+      "Public site URL": [
+        {
+          "url": "https://mymarketplace.delaware.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MyMarketplace",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://mmp.delaware.gov/Bids/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MyMarketplace",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://mmp.delaware.gov/Bids/Details/9246",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "MyMarketplace",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://mmp.delaware.gov/Bids/Details/9416",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MyMarketplace",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "District of Columbia": {
+      "Public site URL": [
+        {
+          "url": "https://contracts.ocp.dc.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Contracts and Procurement Transparency Portal",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://contracts.ocp.dc.gov/solicitations/search",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Contracts and Procurement Transparency Portal",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://contracts.ocp.dc.gov/solicitations/details?id=DCKA-2026-B-0073",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "Contracts and Procurement Transparency Portal",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://contracts.ocp.dc.gov/solicitations/details?id=DCKA-2027-R-0002",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Contracts and Procurement Transparency Portal",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Florida": {
+      "Public site URL": [
+        {
+          "url": "https://vendor.myfloridamarketplace.com/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MyFloridaMarketplace",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://vendor.myfloridamarketplace.com/search/bids",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MyFloridaMarketplace",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/16318",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-14",
+          "system": {
+            "name": "MyFloridaMarketplace",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17277",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MyFloridaMarketplace",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Georgia": {
+      "Public site URL": [
+        {
+          "url": "https://app01.jaggaer.com/apps/Router/SupplierLogin?CustOrg=Georgia",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "GA@Work",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://ssl.doas.state.ga.us/gpr/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "GA@Work",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41900-eRFP-001835-2027&sourceSystemType=jag",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "GA@Work",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=SWC-eRFP-00024-2027&sourceSystemType=jag",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "GA@Work",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Guam": {
+      "Public site URL": [
+        {
+          "url": "https://gsa.doa.guam.gov/invitation-for-bid/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Invitation for Bid",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://gsa.doa.guam.gov/invitation-for-bid/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Invitation for Bid",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Hawaii": {
+      "Public site URL": [
+        {
+          "url": "https://hiepro.ehawaii.gov/solicitation-notices.html",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "HIePRO",
+            "type": "ERP",
+            "vendor": "Tyler Technologies"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://hands.ehawaii.gov/hands/opportunities",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "HIePRO",
+            "type": "ERP",
+            "vendor": "Tyler Technologies"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://hiepro.ehawaii.gov/public-display-solicitation.html?rfid=26003293",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "HIePRO",
+            "type": "ERP",
+            "vendor": "Tyler Technologies"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://hiepro.ehawaii.gov/public-display-solicitation.html?rfid=27000968",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "HIePRO",
+            "type": "ERP",
+            "vendor": "Tyler Technologies"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Idaho": {
+      "Public site URL": [
+        {
+          "url": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/page/XiSupplyManagementSupplierPage?csk.SupplierGroup=LUMA",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "IPRO, powered by Luma",
+            "type": "eProcurement",
+            "vendor": "Infor"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiOpenForBid?navigation=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%29.OpenEventsNav&csk.SupplierGroup=LUMA",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "IPRO, powered by Luma",
+            "type": "eProcurement",
+            "vendor": "Infor"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%28230,1301%29.XiSupplierPortalSummary?action=_open&navigation=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%29.OpenEventsNav&fromlist=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=LUMA&sortOrderName=SourcingEvent.ByCompany&previousDisabled=true&fk=SourcingEvent%5BByCompany%5D%28190,1418%7CNotificationStatus%3D2%29&firstDisabled=true&hasPrevious=false&pageSize=10&hasNext=true&isAscending=true&lk=SourcingEvent%5BByCompany%5D%28270,1411%7CNotificationStatus%3D2%29&pk=SourcingEvent%5BByCompany%5D%28230,1301%7CNotificationStatus%3D2%29&selectedPanel=Lines",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "IPRO, powered by Luma",
+            "type": "eProcurement",
+            "vendor": "Infor"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://sms-idaho-prd.tam.inforgov.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%28200,1316%29.XiSupplierPortalSummary?action=_open&csk.SupplierGroup=LUMA",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "IPRO, powered by Luma",
+            "type": "eProcurement",
+            "vendor": "Infor"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Illinois": {
+      "Public site URL": [
+        {
+          "url": "https://www.bidbuy.illinois.gov/bso/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Illinois BidBuy",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.bidbuy.illinois.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Illinois BidBuy",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://www.bidbuy.illinois.gov/bso/external/bidDetail.sda?docId=26-551HDA-FINAN-B-53072&external=true&parentUrl=close",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "Illinois BidBuy",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://www.bidbuy.illinois.gov/bso/external/bidDetail.sda?docId=27-586SBE-CHFED-B-55344&external=true&parentUrl=close",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Illinois BidBuy",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Indiana": {
+      "Public site URL": [
+        {
+          "url": "https://www.in.gov/idoa/procurement/supplier-resource-center/requirements-to-do-business-with-the-state/bidder-profile-registration/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Current Business Opportunities",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.in.gov/idoa/procurement/current-business-opportunities/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Current Business Opportunities",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Iowa": {
+      "Public site URL": [
+        {
+          "url": "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=DASIowa",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "IMPACS (Iowa Management of Procurement and Contracts System)",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=DASIowa",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "IMPACS (Iowa Management of Procurement and Contracts System)",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Kansas": {
+      "Public site URL": [
+        {
+          "url": "https://smartweb.ks.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "SMART (Statewide Management, Accounting and Reporting Tool)",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://supplier.sok.ks.gov/psc/sokfsprdsup/SUPPLIER/ERP/c/KS_FSCM_APP_PK.KS_SCP_PUB_BIDLST.GBL?Page=KS_SCP_PUB_BIDLST&Action=&&AUC_ID=EVT0011007",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "SMART (Statewide Management, Accounting and Reporting Tool)",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Kentucky": {
+      "Public site URL": [
+        {
+          "url": "https://vss.ky.gov/vssprod-ext/Advantage4",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Vendor Self Service",
+            "type": "ERP",
+            "vendor": "Advantage by CGI"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Louisiana": {
+      "Public site URL": [
+        {
+          "url": "https://wwwcfprd.doa.louisiana.gov/osp/lapac/pubmain.cfm",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "LaPAC (Louisiana Procurement and Contract Network)",
+            "type": "ERP",
+            "vendor": "SAP"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://wwwcfprd.doa.louisiana.gov/osp/lapac/srchopen.cfm?deptno=all&catno=all&dateStart=&dateEnd=&compareDate=O&keywords=&keywordsCheck=all",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "LaPAC (Louisiana Procurement and Contract Network)",
+            "type": "ERP",
+            "vendor": "SAP"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Maine": {
+      "Public site URL": [
+        {
+          "url": "https://mevss.hostams.com/PRDVSS1X1/Advantage4",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MeVSS (Maine Vendor Self Service)",
+            "type": "ERP",
+            "vendor": "Advantage by CGI"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Maryland": {
+      "Public site URL": [
+        {
+          "url": "https://emma.maryland.gov/page.aspx/en/usr/login?ReturnUrl=%2fpage.aspx%2fen%2fbuy%2fhomepage",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eMMA (eMaryland Marketplace Advantage)",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://emma.maryland.gov/page.aspx/en/rfp/request_browse_public",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eMMA (eMaryland Marketplace Advantage)",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://emma.maryland.gov/page.aspx/en/bpm/process_manage_extranet/93305",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-14",
+          "system": {
+            "name": "eMMA (eMaryland Marketplace Advantage)",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://emma.maryland.gov/page.aspx/en/bpm/process_manage_extranet/97321",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eMMA (eMaryland Marketplace Advantage)",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Massachusetts": {
+      "Public site URL": [
+        {
+          "url": "https://www.commbuys.com/bso/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "COMMBUYS",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.commbuys.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "COMMBUYS",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1026-DOE02-DOE01-130975",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "COMMBUYS",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1030-0H100-0H002-136380",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "COMMBUYS",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Michigan": {
+      "Public site URL": [
+        {
+          "url": "https://sigma.michigan.gov/PRDVSS1X1/Advantage4",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "SIGMA VSS (Statewide Integrated Governmental Management Applications Vendor Self Service)",
+            "type": "ERP",
+            "vendor": "Advantage by CGI"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Minnesota": {
+      "Public site URL": [
+        {
+          "url": "https://mn.gov/mmb/accounting/swift/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "SWIFT (Statewide Integrated Financial Tools)",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://guest.supplier.systems.state.mn.us/psc/fmssupap/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "SWIFT (Statewide Integrated Financial Tools)",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Mississippi": {
+      "Public site URL": [
+        {
+          "url": "https://www.dfa.ms.gov/magic-finance-and-grants-management",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MAGIC (Mississippi's Accountability System for Government Information and Collaboration)",
+            "type": "ERP",
+            "vendor": "SAP"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Bid",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MAGIC (Mississippi's Accountability System for Government Information and Collaboration)",
+            "type": "ERP",
+            "vendor": "SAP"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Bid/Details/45855?AppId=1",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "MAGIC (Mississippi's Accountability System for Government Information and Collaboration)",
+            "type": "ERP",
+            "vendor": "SAP"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Bid/Details/47216?AppId=1",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MAGIC (Mississippi's Accountability System for Government Information and Collaboration)",
+            "type": "ERP",
+            "vendor": "SAP"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Missouri": {
+      "Public site URL": [
+        {
+          "url": "https://missouribuys.mo.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MissouriBUYS, powered by Movers",
+            "type": "ERP",
+            "vendor": "Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://ewqg.fa.us8.oraclecloud.com/fscmUI/redwood/negotiation-abstracts/view/abstractlisting?prcBuId=300000005255687",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "MissouriBUYS, powered by Movers",
+            "type": "ERP",
+            "vendor": "Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Montana": {
+      "Public site URL": [
+        {
+          "url": "https://spb.mt.gov/eMACS-Resources",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eMACS (electronic Montana Acquisition and Contracting System)",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=StateOfMontana",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eMACS (electronic Montana Acquisition and Contracting System)",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Nebraska": {
+      "Public site URL": [
+        {
+          "url": "https://das.nebraska.gov/materiel/vendor-information.html",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Bid Opportunities",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://das.nebraska.gov/materiel/bid-opportunities.html#current-bid-opportunities",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Bid Opportunities",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://das.nebraska.gov/materiel/purchasing/124528%20ON/124528%20ON.html",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "Bid Opportunities",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://das.nebraska.gov/materiel/purchasing/127274%20O5/127274%20O5.html",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Bid Opportunities",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Nevada": {
+      "Public site URL": [
+        {
+          "url": "https://nevadaepro.com/bso/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NevadaEPro",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://nevadaepro.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NevadaEPro",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://nevadaepro.com/bso/external/bidDetail.sda?docId=41NHA-S3922&external=true&parentUrl=close",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "NevadaEPro",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://nevadaepro.com/bso/external/bidDetail.sda?docId=44DOC-S4101&external=true&parentUrl=close",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NevadaEPro",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "New Hampshire": {
+      "Public site URL": [
+        {
+          "url": "https://apps.das.nh.gov/NHProcurement/Bid",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NH Procurement Portal",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://apps.das.nh.gov/NHProcurement/Bid",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NH Procurement Portal",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://apps.das.nh.gov/NHProcurement/Bid/rfp-nhlc-202606",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "NH Procurement Portal",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://apps.das.nh.gov/NHProcurement/Bid/bid-317227",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NH Procurement Portal",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "New Jersey": {
+      "Public site URL": [
+        {
+          "url": "https://www.njstart.gov/bso/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NJSTART (New Jersey State-of-the-Art Requisition Technology)",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.njstart.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NJSTART (New Jersey State-of-the-Art Requisition Technology)",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://www.njstart.gov/bso/external/bidDetail.sda?docId=26DPP01212&external=true&parentUrl=close",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "NJSTART (New Jersey State-of-the-Art Requisition Technology)",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://www.njstart.gov/bso/external/bidDetail.sda?docId=27DPP01356&external=true&parentUrl=close",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NJSTART (New Jersey State-of-the-Art Requisition Technology)",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "New Mexico": {
+      "Public site URL": [
+        {
+          "url": "https://www.generalservices.state.nm.us/state-purchasing/online-procurement/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eProNM",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=StateOfNewMexico&tab=PHX_NAV_SourcingOpenForBid&tmstmp=1467214109161",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eProNM",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "New York": {
+      "Public site URL": [
+        {
+          "url": "https://www.nyscr.ny.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "New York State Contract Reporter",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.nyscr.ny.gov/Ads/Search",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "New York State Contract Reporter",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "North Carolina": {
+      "Public site URL": [
+        {
+          "url": "https://eprocurement.nc.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eVP (electronic Vendor Portal)",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://evp.nc.gov/solicitations/?status=0",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eVP (electronic Vendor Portal)",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://evp.nc.gov/solicitations/details/?id=1290880c-067b-f111-ab0e-001dd80db495",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "eVP (electronic Vendor Portal)",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://evp.nc.gov/solicitations/details/?id=d36cecdc-57fd-f111-a2d0-001dd803db57",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eVP (electronic Vendor Portal)",
+            "type": "ERP",
+            "vendor": "SAP Ariba"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "North Dakota": {
+      "Public site URL": [
+        {
+          "url": "https://public.ndbuys.nd.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NDBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://public.ndbuys.nd.gov/page.aspx/en/rfp/request_browse_public",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NDBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://public.ndbuys.nd.gov/page.aspx/en/bpm/process_manage_extranet/3545",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "NDBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://public.ndbuys.nd.gov/page.aspx/en/bpm/process_manage_extranet/3854",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "NDBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Northern Mariana Islands": {
+      "Public site URL": [
+        {
+          "url": "https://selfservice.dof.gov.mp/vss/default.aspx",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Munis",
+            "type": "ERP",
+            "vendor": "Tyler Technologies"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://selfservice.dof.gov.mp/vss/Vendors/VBids/SearchResults.aspx",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Munis",
+            "type": "ERP",
+            "vendor": "Tyler Technologies"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Ohio": {
+      "Public site URL": [
+        {
+          "url": "https://procure.ohio.gov/state-and-local-agencies/resources/ohiobuys-overview",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OhioBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://ohiobuys.ohio.gov/page.aspx/en/rfp/request_browse_public",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OhioBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://ohiobuys.ohio.gov/page.aspx/en/bpm/process_manage_extranet/59438",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-07",
+          "system": {
+            "name": "OhioBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://ohiobuys.ohio.gov/page.aspx/en/bpm/process_manage_extranet/59992",
+          "firstSeen": "2026-12-08",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OhioBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Oklahoma": {
+      "Public site URL": [
+        {
+          "url": "https://oklahoma.gov/omes/divisions/central-purchasing/suppliers-and-payees/supplier-portal.html",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Oklahoma Supplier Portal",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://financials.ok.gov/psc/SOKLFP1DS/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Oklahoma Supplier Portal",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Oregon": {
+      "Public site URL": [
+        {
+          "url": "https://www.oregon.gov/das/orbuys/Pages/index.aspx",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OregonBuys",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://oregonbuys.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OregonBuys",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-R09145-00017514&external=true&parentUrl=close",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "OregonBuys",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://oregonbuys.gov/bso/external/bidDetail.sda?docId=S-24800-00018668&external=true&parentUrl=close",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OregonBuys",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Pennsylvania": {
+      "Public site URL": [
+        {
+          "url": "https://www.emarketplace.state.pa.us/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "PA - eMarketplace",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.emarketplace.state.pa.us/Search.aspx",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "PA - eMarketplace",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://www.emarketplace.state.pa.us/Solicitations.aspx?SID=6100066036",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "PA - eMarketplace",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://www.emarketplace.state.pa.us/Solicitations.aspx?SID=6100067191",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "PA - eMarketplace",
+            "type": "eProcurement",
+            "vendor": "Jaggaer"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Puerto Rico": {
+      "Public site URL": [
+        {
+          "url": "https://asg.pr.gov/miasg",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "JEDI (Joint E-procurement Digital Intelligence)",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://asg.pr.gov/subastas",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "JEDI (Joint E-procurement Digital Intelligence)",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://asg.pr.gov/subastas26J-22671",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "JEDI (Joint E-procurement Digital Intelligence)",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://asg.pr.gov/subastas/27J-09190",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "JEDI (Joint E-procurement Digital Intelligence)",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Rhode Island": {
+      "Public site URL": [
+        {
+          "url": "https://ridop.ri.gov/ocean-state-procures-osp",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OSP (Ocean State Procures)",
+            "type": "eProcurement",
+            "vendor": "Proactis WebProcure"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://ridop.ri.gov/vendors/bidding-opportunities",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OSP (Ocean State Procures)",
+            "type": "eProcurement",
+            "vendor": "Proactis WebProcure"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/146282?customerid=46",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-03",
+          "system": {
+            "name": "OSP (Ocean State Procures)",
+            "type": "eProcurement",
+            "vendor": "Proactis WebProcure"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147020?customerid=46",
+          "firstSeen": "2026-12-07",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "OSP (Ocean State Procures)",
+            "type": "eProcurement",
+            "vendor": "Proactis WebProcure"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "South Carolina": {
+      "Public site URL": [
+        {
+          "url": "https://www.procurement.sc.gov/scpro",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "SCPro",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://scpro.sc.gov/page.aspx/en/rfp/request_browse_public",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "SCPro",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://scpro.sc.gov/page.aspx/en/bpm/process_manage_extranet/30",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "SCPro",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://scpro.sc.gov/page.aspx/en/bpm/process_manage_extranet/280",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "SCPro",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "South Dakota": {
+      "Public site URL": [
+        {
+          "url": "https://www.sd.gov/bhra?id=cs_kb_article_view&sysparm_article=KB0044779&sys_kb_id=a9c554f787aecf14a086bae9cebb356d&spa=1",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Posting Board",
+            "type": "eProcurement",
+            "vendor": "ESM Solutions"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/events",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Posting Board",
+            "type": "eProcurement",
+            "vendor": "ESM Solutions"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/19882",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-03",
+          "system": {
+            "name": "Posting Board",
+            "type": "eProcurement",
+            "vendor": "ESM Solutions"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://postingboard.esmsolutions.com/3444a404-3818-494f-84c5-2a850acd7779/eventDetail/22040",
+          "firstSeen": "2026-12-07",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Posting Board",
+            "type": "eProcurement",
+            "vendor": "ESM Solutions"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Tennessee": {
+      "Public site URL": [
+        {
+          "url": "https://hub.edison.tn.gov/psp/paprd/SUPPLIER/SUPP/h/?tab=PAPP_GUEST",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Edison",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.tn.gov/content/tn/generalservices/procurement/central-procurement-office--cpo-/supplier-information/request-for-proposals--rfp--opportunities1.html",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Edison",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Texas": {
+      "Public site URL": [
+        {
+          "url": "https://www.txsmartbuy.com/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "TXSmartBuy",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.txsmartbuy.gov/esbd",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "TXSmartBuy",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://www.txsmartbuy.gov/esbd/304-27-0790MS-1",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "TXSmartBuy",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://www.txsmartbuy.gov/esbd/3202700032",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "TXSmartBuy",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "US Virgin Islands": {
+      "Public site URL": [
+        {
+          "url": "https://gvibuy.buyspeed.com/bso/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "GVIBUY",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://gvibuy.buyspeed.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "GVIBUY",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://gvibuy.buyspeed.com/bso/external/bidDetail.sda?docId=BD-26-720-7201-646&external=true&parentUrl=close",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-19",
+          "system": {
+            "name": "GVIBUY",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://gvibuy.buyspeed.com/bso/external/bidDetail.sda?docId=BD-27-360-3602-4222&external=true&parentUrl=close",
+          "firstSeen": "2026-12-21",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "GVIBUY",
+            "type": "eProcurement",
+            "vendor": "SOVRA (Periscope/MDF)"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Utah": {
+      "Public site URL": [
+        {
+          "url": "https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=StateOfUtah",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-14",
+          "system": {
+            "name": "U3P (Utah Public Procurement Place)",
+            "type": "eProcurement",
+            "vendor": "Euna"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://utah.bonfirehub.com/portal/",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "U3P (Utah Public Procurement Place)",
+            "type": "eProcurement",
+            "vendor": "Euna"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://utah.bonfirehub.com/portal/?tab=openOpportunities",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "U3P (Utah Public Procurement Place)",
+            "type": "eProcurement",
+            "vendor": "Euna"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://utah.bonfirehub.com/opportunities/237998",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-14",
+          "system": {
+            "name": "U3P (Utah Public Procurement Place)",
+            "type": "eProcurement",
+            "vendor": "Euna"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://utah.bonfirehub.com/opportunities/263586",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "U3P (Utah Public Procurement Place)",
+            "type": "eProcurement",
+            "vendor": "Euna"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Vermont": {
+      "Public site URL": [
+        {
+          "url": "https://vtbuysprocurement.vermont.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "VTBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://vtbuys.suppliers.vermont.gov/page.aspx/en/rfp/request_browse_public",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "VTBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Sample posting URL": [
+        {
+          "url": "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bpm/process_manage_extranet/942",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-14",
+          "system": {
+            "name": "VTBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://vtbuys.suppliers.vermont.gov/page.aspx/en/bpm/process_manage_extranet/1038",
+          "firstSeen": "2026-12-15",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "VTBuys",
+            "type": "eProcurement",
+            "vendor": "Ivalua"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Virginia": {
+      "Public site URL": [
+        {
+          "url": "https://eva.virginia.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eVA (Electronic Virginia)",
+            "type": "ERP",
+            "vendor": "Advantage by CGI"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://mvendor.cgieva.com/Vendor/public/AllOpportunities.jsp",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "eVA (Electronic Virginia)",
+            "type": "ERP",
+            "vendor": "Advantage by CGI"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Washington": {
+      "Public site URL": [
+        {
+          "url": "https://pr-webs-vendor.des.wa.gov/",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "WEBS (Washington's Electronic Business Solution)",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://pr-webs-vendor.des.wa.gov/BidCalendar.aspx",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "WEBS (Washington's Electronic Business Solution)",
+            "type": "Custom",
+            "vendor": "Government owned"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "West Virginia": {
+      "Public site URL": [
+        {
+          "url": "https://prd311.wvoasis.gov/PRDVSS1X1ERP/Advantage4",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "wvOASIS (Our Advanced Solution with Integrated Systems)",
+            "type": "ERP",
+            "vendor": "Advantage by CGI"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Wisconsin": {
+      "Public site URL": [
+        {
+          "url": "https://esupplier.wi.gov/psp/esupplier/SUPPLIER/ERP/h/?tab=WI_BIDDER",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-16",
+          "system": {
+            "name": "WISBuy",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        },
+        {
+          "url": "https://esupplier.wi.gov/",
+          "firstSeen": "2026-12-17",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "WISBuy",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://esupplier.wi.gov/psp/esupplier/SUPPLIER/ERP/c/WI_SS_BIDDER_FLU.WI_SS_BDR_BIDS_FLU.GBL",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "WISBuy",
+            "type": "ERP",
+            "vendor": "PeopleSoft by Oracle"
+          },
+          "afterReplaced": []
+        }
+      ]
+    },
+    "Wyoming": {
+      "Public site URL": [
+        {
+          "url": "https://www.publicpurchase.com/gems/browse/home",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Public Purchase",
+            "type": "eProcurement",
+            "vendor": "Public Purchase"
+          },
+          "afterReplaced": []
+        }
+      ],
+      "Notices list URL": [
+        {
+          "url": "https://www.publicpurchase.com/gems/wyominggsd,wy/buyer/public/publicInfo",
+          "firstSeen": "2026-12-03",
+          "lastSeen": "2026-12-23",
+          "system": {
+            "name": "Public Purchase",
+            "type": "eProcurement",
+            "vendor": "Public Purchase"
+          },
+          "afterReplaced": []
+        }
+      ]
+    }
+  }
+}
